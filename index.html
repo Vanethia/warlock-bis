@@ -10,6 +10,10 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
+    window.whTooltips = { colorLinks: true, iconizeLinks: true, renameLinks: false, iconSize: 'medium' };
+  </script>
+  <script src="https://wow.zamimg.com/js/tooltips.js"></script>
+  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -45,6 +49,22 @@
     ::-webkit-scrollbar-track { background: #0b0a10; }
     ::-webkit-scrollbar-thumb { background: #2c2642; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #433a63; }
+    .wow-item-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+    }
+    .wow-item-link:hover {
+      text-decoration: underline;
+    }
+    .wow-item-link ins {
+      border-radius: 0.35rem;
+      flex-shrink: 0;
+    }
+    .quality-epic { color: #c084fc !important; }
+    .quality-rare { color: #38bdf8 !important; }
+    .quality-uncommon { color: #4ade80 !important; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-100">
@@ -297,6 +317,8 @@
       // 8 Shared Core Items (5/5)
       {
         id: 'spellweavers-turban',
+        itemId: 22267,
+        quality: 'rare',
         name: "Spellweaver's Turban",
         slot: 'Head',
         category: 'dungeon',
@@ -309,6 +331,8 @@
       },
       {
         id: 'nacreous-shell',
+        itemId: 22403,
+        quality: 'rare',
         name: 'Nacreous Shell Necklace',
         slot: 'Neck',
         category: 'dungeon',
@@ -322,6 +346,8 @@
       },
       {
         id: 'mantle-timbermaw',
+        itemId: 19050,
+        quality: 'rare',
         name: 'Mantle of the Timbermaw',
         slot: 'Shoulder',
         category: 'crafted',
@@ -332,6 +358,8 @@
       },
       {
         id: 'arcanoweave-cloak',
+        itemId: 272411,
+        quality: 'rare',
         name: 'Arcanoweave Cloak',
         slot: 'Back',
         category: 'vendor',
@@ -342,6 +370,8 @@
       },
       {
         id: 'channelers-ring',
+        itemId: 272406,
+        quality: 'rare',
         name: "Channeler's Ring",
         slot: 'Finger 1',
         category: 'vendor',
@@ -352,6 +382,8 @@
       },
       {
         id: 'royal-seal',
+        itemId: 18467,
+        quality: 'rare',
         name: "Royal Seal of Eldre'Thalas",
         slot: 'Trinket 1',
         category: 'quest',
@@ -363,6 +395,8 @@
       },
       {
         id: 'weakness-analyzer',
+        itemId: 272438,
+        quality: 'rare',
         name: 'Weakness Analyzer',
         slot: 'Trinket 2',
         category: 'vendor',
@@ -373,6 +407,8 @@
       },
       {
         id: 'headmasters-charge',
+        itemId: 13937,
+        quality: 'epic',
         name: "Headmaster's Charge",
         slot: 'Main Hand',
         category: 'dungeon',
@@ -387,6 +423,8 @@
       // 16 Variable Slot Items (8 slots x 2 items)
       {
         id: 'robes-of-dark-summons',
+        itemId: 280057,
+        quality: 'rare',
         name: 'Robes of Dark Summons',
         slot: 'Chest',
         category: 'dungeon',
@@ -399,6 +437,8 @@
       },
       {
         id: 'robe-winter-night',
+        itemId: 14136,
+        quality: 'rare',
         name: 'Robe of Winter Night',
         slot: 'Chest',
         category: 'crafted',
@@ -411,6 +451,8 @@
       },
       {
         id: 'sublime-wristguards',
+        itemId: 18497,
+        quality: 'rare',
         name: 'Sublime Wristguards',
         slot: 'Wrist',
         category: 'dungeon',
@@ -423,6 +465,8 @@
       },
       {
         id: 'tearfall-bracers',
+        itemId: 13409,
+        quality: 'rare',
         name: 'Tearfall Bracers of Shadow Wrath',
         slot: 'Wrist',
         category: 'dungeon',
@@ -435,6 +479,8 @@
       },
       {
         id: 'sandworm-gloves',
+        itemId: 20716,
+        quality: 'rare',
         name: 'Sandworm Skin Gloves',
         slot: 'Hands',
         category: 'quest',
@@ -449,6 +495,8 @@
       },
       {
         id: 'felcloth-gloves',
+        itemId: 18407,
+        quality: 'rare',
         name: 'Felcloth Gloves',
         slot: 'Hands',
         category: 'crafted',
@@ -461,6 +509,8 @@
       },
       {
         id: 'banthok-sash',
+        itemId: 11662,
+        quality: 'rare',
         name: "Ban'thok Sash",
         slot: 'Waist',
         category: 'dungeon',
@@ -471,6 +521,8 @@
       },
       {
         id: 'masters-belt',
+        itemId: 10255,
+        quality: 'uncommon',
         name: "Master's Belt of Shadow Wrath",
         slot: 'Waist',
         category: 'ah',
@@ -481,6 +533,8 @@
       },
       {
         id: 'skyshroud-leggings',
+        itemId: 13170,
+        quality: 'rare',
         name: 'Skyshroud Leggings',
         slot: 'Legs',
         category: 'dungeon',
@@ -493,6 +547,8 @@
       },
       {
         id: 'leggings-of-torment',
+        itemId: 22342,
+        quality: 'rare',
         name: 'Leggings of Torment',
         slot: 'Legs',
         category: 'dungeon',
@@ -505,6 +561,8 @@
       },
       {
         id: 'omnicast-boots',
+        itemId: 11822,
+        quality: 'rare',
         name: 'Omnicast Boots',
         slot: 'Feet',
         category: 'dungeon',
@@ -517,6 +575,8 @@
       },
       {
         id: 'masters-boots',
+        itemId: 10247,
+        quality: 'uncommon',
         name: "Master's Boots of Shadow Wrath",
         slot: 'Feet',
         category: 'ah',
@@ -529,6 +589,8 @@
       },
       {
         id: 'rune-band',
+        itemId: 22339,
+        quality: 'rare',
         name: 'Rune Band of Wizardry',
         slot: 'Finger 2',
         category: 'dungeon',
@@ -539,6 +601,8 @@
       },
       {
         id: 'don-mauricio',
+        itemId: 22433,
+        quality: 'rare',
         name: "Don Mauricio's Band of Domination",
         slot: 'Finger 2',
         category: 'dungeon',
@@ -549,6 +613,8 @@
       },
       {
         id: 'bonecreeper-stylus',
+        itemId: 13938,
+        quality: 'rare',
         name: 'Bonecreeper Stylus',
         slot: 'Wand',
         category: 'dungeon',
@@ -559,6 +625,8 @@
       },
       {
         id: 'skuls-ghastly-touch',
+        itemId: 13396,
+        quality: 'rare',
         name: "Skul's Ghastly Touch",
         slot: 'Wand',
         category: 'dungeon',
@@ -733,6 +801,18 @@
         .replace(/"/g, '&quot;');
     }
 
+    function wowItemLinkHtml(item, extraClass = '') {
+      const url = `https://www.wowhead.com/forever/item=${item.itemId}`;
+      const qClass = `quality-${item.quality || 'rare'}`;
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" data-wowhead="item=${item.itemId}&domain=forever" data-stop-label="1" class="wow-item-link ${qClass} ${extraClass}">${escapeHtml(item.name)}</a>`;
+    }
+
+    function refreshWowhead() {
+      if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === 'function') {
+        try { window.$WowheadPower.refreshLinks(); } catch (e) {}
+      }
+    }
+
     function categoryBadgeHtml(cat) {
       const styles = {
         dungeon: 'bg-purple-500/15 text-purple-300 border-purple-500/25',
@@ -879,7 +959,7 @@
               <div class="flex items-center gap-2.5 min-w-0">
                 <input type="checkbox" data-toggle-item="${item.id}" ${owned ? 'checked' : ''} class="w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold truncate ${owned ? 'line-through text-emerald-300/80' : 'text-white'}">${escapeHtml(item.name)}</div>
+                  <div class="text-xs font-semibold truncate">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
                   <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.slot)} · ${escapeHtml(item.source.replace(/^[^—]+—\s*/, ''))}</div>
                 </div>
               </div>
@@ -1007,7 +1087,7 @@
               <input type="checkbox" data-toggle-item="${item.id}" ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-bold ${owned ? 'line-through text-emerald-300/80' : 'text-white'}">${escapeHtml(item.name)}</span>
+                  ${wowItemLinkHtml(item, 'text-sm font-bold' + (owned ? ' line-through opacity-75' : ''))}
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${escapeHtml(item.slot)}</span>
                   ${categoryBadgeHtml(item.category)}
                 </div>
@@ -1076,7 +1156,7 @@
                   <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300">${escapeHtml(item.slot)}</span>
                   ${categoryBadgeHtml(item.category)}
                 </div>
-                <div class="text-sm font-semibold mt-0.5 ${owned ? 'line-through text-emerald-300/80' : 'text-white'}">${escapeHtml(item.name)}</div>
+                <div class="text-sm font-semibold mt-0.5">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
                 <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.source)}</div>
                 ${enchant !== 'Yok' ? `<div class="text-[11px] text-emerald-300/90 mt-0.5">Enchant: ${escapeHtml(enchant)}${state.enchantedItems[item.id] ? ' <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 ml-1">Basıldı</span>' : ''}</div>` : ''}
               </div>
@@ -1171,7 +1251,7 @@
                   ${enchantSourceBadgeHtml(item.enchantSource)}
                 </div>
                 <div class="text-xs text-slate-300">
-                  <span class="text-slate-400">Item:</span> <strong class="text-slate-100">${escapeHtml(item.name)}</strong>
+                  <span class="text-slate-400">Item:</span> ${wowItemLinkHtml(item, 'font-semibold')}
                   <span class="text-slate-600">·</span>
                   <span class="text-purple-300">${escapeHtml(item.slot)}</span>
                 </div>
@@ -1201,10 +1281,15 @@
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
+      refreshWowhead();
     }
 
     // Event Delegation & Handlers
     document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-stop-label]')) {
+        e.stopPropagation();
+        return;
+      }
       const tabBtn = e.target.closest('[data-tab]');
       if (tabBtn) {
         state.activeTab = tabBtn.dataset.tab;
@@ -1263,6 +1348,7 @@
       if (catPill) {
         state.filterCategory = catPill.dataset.catPill;
         renderItemsTab();
+        refreshWowhead();
         return;
       }
 
@@ -1278,6 +1364,7 @@
       if (enchPill) {
         state.filterEnchantSource = enchPill.dataset.enchantSrcPill;
         renderEnchantsTab();
+        refreshWowhead();
         return;
       }
     });
@@ -1296,6 +1383,7 @@
         state.sortDoneLast = e.target.checked;
         saveState();
         renderDailyDungeons();
+        refreshWowhead();
         return;
       }
 
@@ -1318,12 +1406,14 @@
       if (e.target.id === 'filter-status') {
         state.filterStatus = e.target.value;
         renderItemsTab();
+        refreshWowhead();
         return;
       }
 
       if (e.target.id === 'filter-enchant-status') {
         state.filterEnchantStatus = e.target.value;
         renderEnchantsTab();
+        refreshWowhead();
         return;
       }
     });
@@ -1331,6 +1421,7 @@
     document.getElementById('filter-search').addEventListener('input', (e) => {
       state.filterSearch = e.target.value;
       renderItemsTab();
+      refreshWowhead();
     });
 
     document.getElementById('input-reals').addEventListener('input', (e) => {
