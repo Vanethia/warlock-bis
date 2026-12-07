@@ -65,6 +65,82 @@
     .quality-epic { color: #c084fc !important; }
     .quality-rare { color: #38bdf8 !important; }
     .quality-uncommon { color: #4ade80 !important; }
+    .wowhead-tooltip {
+      background-color: #110f1a !important;
+      border: 1px solid #4c3d75 !important;
+      border-radius: 10px !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88) !important;
+      z-index: 9999 !important;
+    }
+    .wowhead-tooltip table,
+    .wowhead-tooltip td,
+    .wowhead-tooltip th {
+      background-color: #110f1a !important;
+    }
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(7, 46px);
+      gap: 8px;
+    }
+    .talent-node {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      margin: auto;
+      border-radius: 7px;
+      overflow: visible;
+      background: #0d0b14;
+      border: 2px solid #2e2942;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.7);
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+    .talent-node:hover {
+      transform: scale(1.08);
+      z-index: 20;
+    }
+    .talent-node img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+    .talent-node.talent-max {
+      border-color: #eab308;
+      box-shadow: 0 0 10px rgba(234, 179, 8, 0.35);
+    }
+    .talent-node.talent-partial {
+      border-color: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.32);
+    }
+    .talent-node.talent-zero img {
+      filter: grayscale(100%) brightness(0.45);
+    }
+    .talent-rank {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: #0b0a10;
+      border: 1px solid #3f3859;
+    }
+    .talent-max .talent-rank {
+      color: #facc15;
+      border-color: #eab308;
+    }
+    .talent-partial .talent-rank {
+      color: #4ade80;
+      border-color: #22c55e;
+    }
+    .talent-zero .talent-rank {
+      color: #64748b;
+      border-color: #2e2942;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-100">
@@ -154,7 +230,7 @@
             <button data-real-delta="5" type="button" class="px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-200 transition">+5</button>
           </div>
         </div>
-        <p class="text-[11px] text-slate-400 truncate">Booty Bay (28.4, 75.8) · Arcanoweave, Channeler's, Weakness Analyzer</p>
+        <p class="text-[11px] text-slate-400 leading-snug">Booty Bay (28.4, 75.8) · Arcanoweave Cloak, Channeler's Ring, Weakness Analyzer</p>
       </div>
     </section>
 
@@ -169,19 +245,19 @@
 
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-1.5 p-1 rounded-xl bg-surface border border-borderDark overflow-x-auto" role="tablist">
-      <button data-tab="daily" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+      <button data-tab="daily" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="calendar-check" class="w-4 h-4"></i>
         <span>Günlük 7 Zindan</span>
       </button>
-      <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+      <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="list-checks" class="w-4 h-4"></i>
         <span>24 Item Listesi</span>
       </button>
-      <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+      <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="layers" class="w-4 h-4"></i>
         <span>Build Detayları (16 Slot)</span>
       </button>
-      <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+      <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="sparkles" class="w-4 h-4"></i>
         <span>Enchant Takibi</span>
         <span id="tab-enchant-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black/25">0/13</span>
@@ -191,7 +267,7 @@
     <!-- TAB 1: DAILY 7 DUNGEONS -->
     <section id="panel-daily" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
-        <p>Her zindanı döndüğünde <strong class="text-slate-200">Bugün Döndüm</strong> butonuna bas; düşen itemleri doğrudan kart üzerinden tikle.</p>
+        <p>Her zindanı döndüğünde <strong class="text-slate-200">Bugün İşaretle</strong> butonuna bas; düşen itemleri doğrudan kart üzerinden tikle.</p>
         <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-300">
           <input id="toggle-hide-completed-dungeons" type="checkbox" class="rounded border-borderDark bg-obsidian text-purple-500 focus:ring-purple-500/40" />
           <span>Bugün dönülenleri alta al</span>
@@ -230,6 +306,8 @@
     <section id="panel-builds" class="hidden space-y-4">
       <div id="build-selector-pills" class="flex flex-wrap items-center gap-2"></div>
       <div id="build-detail-header" class="glass-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+      <div id="build-pet-card" class="glass-card rounded-xl p-4"></div>
+      <div id="build-talent-card" class="glass-card rounded-xl p-4 space-y-3"></div>
       <div id="build-slots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
     </section>
 
@@ -296,11 +374,56 @@
     const STORAGE_KEY = 'wow_forever_warlock_bis_tracker_v1';
 
     const BUILDS = [
-      { id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '955.8', color: 'purple' },
-      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '942.2', color: 'orange' },
-      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '931.9', color: 'violet' },
-      { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '904.1', color: 'amber' },
-      { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '883.9', color: 'rose' }
+      {
+        id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '955.8', talents: '35/11/5', color: 'purple',
+        pet: {
+          mode: 'sacrifice',
+          badge: 'Sac: Imp (+15% Shadow)',
+          petOut: 'Yok (Aktif pet yok)',
+          sacrificed: 'Imp (+15% Shadow Damage)',
+          breakdown: ['Demonic Sacrifice (1/1) aktif — Pet hasarı: %0']
+        }
+      },
+      {
+        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '942.2', talents: '2/31/18', color: 'orange',
+        pet: {
+          mode: 'active',
+          badge: 'Pet: Imp',
+          petOut: 'Imp (Aktif)',
+          sacrificed: 'Kullanılmıyor (0/1)',
+          breakdown: ['Firebolt (Imp): %12.4 · 116.8 DPS', 'Demonic Brand (pet bonus): %9.1 · 85.3 DPS']
+        }
+      },
+      {
+        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '931.9', talents: '2/31/18', color: 'violet',
+        pet: {
+          mode: 'active',
+          badge: 'Pet: Succubus',
+          petOut: 'Succubus (Aktif)',
+          sacrificed: 'Kullanılmıyor (0/1)',
+          breakdown: ['Demonic Brand (pet bonus): %10.3 · 95.6 DPS', 'Pet Melee: %7.6 · 71.1 DPS', 'Lash of Pain: %1.7 · 15.4 DPS']
+        }
+      },
+      {
+        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '904.1', talents: '18/0/33', color: 'amber',
+        pet: {
+          mode: 'active',
+          badge: 'Pet: Succubus',
+          petOut: 'Succubus (Aktif)',
+          sacrificed: 'Yok (Demonology 0 puan)',
+          breakdown: ['Pet Melee: %6.8 · 61.8 DPS', 'Lash of Pain: %0.9 · 8.0 DPS']
+        }
+      },
+      {
+        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '883.9', talents: '8/11/32', color: 'rose',
+        pet: {
+          mode: 'sacrifice',
+          badge: 'Sac: Succubus (+15% Fire)',
+          petOut: 'Yok (Aktif pet yok)',
+          sacrificed: 'Succubus (+15% Fire Damage)',
+          breakdown: ['Demonic Sacrifice (1/1) aktif — Pet hasarı: %0']
+        }
+      }
     ];
 
     const ALL_BUILD_IDS = BUILDS.map(b => b.id);
@@ -702,7 +825,8 @@
       { id: 'vendor', label: 'Pix Xizzix' },
       { id: 'crafted', label: 'Craft' },
       { id: 'quest', label: 'Quest' },
-      { id: 'ah', label: 'AH / World Drop' }
+      { id: 'ah', label: 'AH / World Drop' },
+      { id: 'upgrades', label: '▲ Max BiS Upgrades' }
     ];
 
     const ENCHANT_SOURCES = [
@@ -712,18 +836,275 @@
       { id: 'libram', label: 'Arcanum / Libram' }
     ];
 
+
+
+    const BLIZZ_ICON_BASE = 'https://render.worldofwarcraft.com/us/icons/56/';
+
+    const TALENT_TREES = {
+      affliction: {
+        name: 'Affliction',
+        accent: 'text-purple-300',
+        border: 'border-purple-500/30',
+        bg: 'from-purple-950/35 to-obsidian/90',
+        nodes: [
+          { id: 'imp-life-tap', name: 'Improved Life Tap', row: 1, col: 1, max: 2, icon: 'spell_shadow_burningspirit' },
+          { id: 'suppression', name: 'Suppression', row: 1, col: 2, max: 5, icon: 'spell_shadow_unsummonbuilding' },
+          { id: 'imp-corruption', name: 'Improved Corruption', row: 1, col: 3, max: 5, icon: 'spell_shadow_abominationexplosion' },
+          { id: 'imp-agony', name: 'Improved Bane of Agony', row: 3, col: 1, max: 2, icon: 'spell_shadow_curseofsargeras' },
+          { id: 'amp-curse', name: 'Amplify Curse', row: 3, col: 3, max: 1, icon: 'spell_shadow_contagion' },
+          { id: 'pandemic', name: 'Pandemic', row: 3, col: 4, max: 3, icon: 'spell_shadow_unstableaffliction_2' },
+          { id: 'malevolence', name: 'Malevolence', row: 4, col: 1, max: 5, icon: 'spell_shadow_shadowfury' },
+          { id: 'nightfall', name: 'Nightfall', row: 4, col: 2, max: 2, icon: 'spell_shadow_twilight' },
+          { id: 'siphon-life', name: 'Siphon Life', row: 5, col: 2, max: 1, icon: 'spell_shadow_requiem' },
+          { id: 'soul-siphon', name: 'Soul Siphon', row: 5, col: 3, max: 3, icon: 'spell_shadow_lifedrain02' },
+          { id: 'shadow-mastery', name: 'Shadow Mastery', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadetruesight' },
+          { id: 'wrack', name: 'Wrack', row: 7, col: 2, max: 1, icon: 'spell_shadow_haunting' }
+        ]
+      },
+      demonology: {
+        name: 'Demonology',
+        accent: 'text-amber-300',
+        border: 'border-amber-500/30',
+        bg: 'from-amber-950/25 to-obsidian/90',
+        nodes: [
+          { id: 'imp-imp', name: 'Improved Imp', row: 1, col: 2, max: 3, icon: 'spell_shadow_summonimp' },
+          { id: 'demonic-embrace', name: 'Demonic Embrace', row: 1, col: 3, max: 5, icon: 'spell_shadow_metamorphosis' },
+          { id: 'unholy-power', name: 'Unholy Power', row: 1, col: 4, max: 5, icon: 'spell_shadow_shadowworddominate' },
+          { id: 'demonic-aegis', name: 'Demonic Aegis', row: 2, col: 1, max: 2, icon: 'spell_shadow_ragingscream' },
+          { id: 'fel-vitality', name: 'Fel Vitality', row: 2, col: 3, max: 3, icon: 'spell_holy_magicalsentry' },
+          { id: 'demonic-energies', name: 'Demonic Energies', row: 2, col: 4, max: 2, icon: 'spell_shadow_demonicempathy' },
+          { id: 'imp-sayaad', name: 'Improved Sayaad', row: 3, col: 1, max: 3, icon: 'spell_shadow_summonsuccubus' },
+          { id: 'demonic-sacrifice', name: 'Demonic Sacrifice', row: 3, col: 2, max: 1, icon: 'spell_shadow_psychicscream' },
+          { id: 'decimation', name: 'Decimation', row: 4, col: 1, max: 2, icon: 'spell_fire_fireball02' },
+          { id: 'demonic-brand', name: 'Demonic Brand', row: 4, col: 4, max: 3, icon: 'spell_shadow_demonictactics' },
+          { id: 'soul-link', name: 'Soul Link', row: 5, col: 2, max: 1, icon: 'spell_shadow_gathershadows' },
+          { id: 'demonic-knowledge', name: 'Demonic Knowledge', row: 5, col: 3, max: 3, icon: 'spell_shadow_improvedvampiricembrace' },
+          { id: 'master-demo', name: 'Master Demonologist', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadowpact' },
+          { id: 'demonic-pact', name: 'Demonic Pact', row: 7, col: 2, max: 1, icon: 'spell_shadow_demonicpact' }
+        ]
+      },
+      destruction: {
+        name: 'Destruction',
+        accent: 'text-rose-300',
+        border: 'border-rose-500/30',
+        bg: 'from-rose-950/30 to-obsidian/90',
+        nodes: [
+          { id: 'imp-sb', name: 'Improved Shadow Bolt', row: 1, col: 2, max: 5, icon: 'spell_shadow_shadowbolt' },
+          { id: 'bane', name: 'Bane', row: 1, col: 3, max: 5, icon: 'spell_shadow_deathpact' },
+          { id: 'cataclysm', name: 'Cataclysm', row: 2, col: 2, max: 3, icon: 'spell_fire_windsofwoe' },
+          { id: 'aftermath', name: 'Aftermath', row: 2, col: 3, max: 5, icon: 'spell_fire_fire' },
+          { id: 'ruin', name: 'Ruin', row: 3, col: 2, max: 5, icon: 'spell_shadow_shadowwordpain' },
+          { id: 'shadowburn', name: 'Shadowburn', row: 3, col: 3, max: 1, icon: 'spell_shadow_scourgebuild' },
+          { id: 'agonizing-flames', name: 'Agonizing Flames', row: 4, col: 2, max: 3, icon: 'spell_fire_immolation' },
+          { id: 'conflagrate', name: 'Conflagrate', row: 4, col: 3, max: 1, icon: 'spell_fire_fireball' },
+          { id: 'bane-of-havoc', name: 'Bane of Havoc', row: 5, col: 2, max: 1, icon: 'ability_warlock_baneofhavoc' },
+          { id: 'fire-brimstone', name: 'Fire and Brimstone', row: 5, col: 3, max: 3, icon: 'ability_warlock_fireandbrimstone' },
+          { id: 'shadow-flame', name: 'Shadow and Flame', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadowandflame' },
+          { id: 'incinerate', name: 'Incinerate', row: 7, col: 2, max: 1, icon: 'spell_fire_burnout' }
+        ]
+      }
+    };
+
+    const BUILD_TALENTS = {
+      'wrack-ds': {
+        'imp-life-tap': 2, 'suppression': 5, 'imp-corruption': 5, 'imp-agony': 2, 'amp-curse': 1,
+        'pandemic': 3, 'malevolence': 5, 'nightfall': 2, 'siphon-life': 1, 'soul-siphon': 3,
+        'shadow-mastery': 5, 'wrack': 1,
+        'demonic-embrace': 5, 'demonic-aegis': 2, 'fel-vitality': 3, 'demonic-sacrifice': 1,
+        'imp-sb': 5
+      },
+      'fire-demo': {
+        'suppression': 1, 'imp-corruption': 1,
+        'imp-imp': 3, 'demonic-embrace': 2, 'unholy-power': 5, 'fel-vitality': 3, 'demonic-energies': 2,
+        'demonic-sacrifice': 1, 'decimation': 2, 'demonic-brand': 3, 'soul-link': 1,
+        'demonic-knowledge': 3, 'master-demo': 5, 'demonic-pact': 1,
+        'bane': 5, 'cataclysm': 3, 'aftermath': 2, 'ruin': 5, 'agonizing-flames': 3
+      },
+      'shadow-demo': {
+        'suppression': 1, 'imp-corruption': 1,
+        'demonic-embrace': 3, 'unholy-power': 5, 'fel-vitality': 3, 'demonic-energies': 1,
+        'imp-sayaad': 3, 'demonic-sacrifice': 1, 'decimation': 2, 'demonic-brand': 3,
+        'soul-link': 1, 'demonic-knowledge': 3, 'master-demo': 5, 'demonic-pact': 1,
+        'imp-sb': 5, 'bane': 5, 'ruin': 5, 'agonizing-flames': 3
+      },
+      'incin-pandemic': {
+        'imp-life-tap': 2, 'suppression': 5, 'imp-corruption': 5, 'amp-curse': 1, 'pandemic': 3, 'malevolence': 2,
+        'bane': 5, 'cataclysm': 3, 'aftermath': 5, 'ruin': 5, 'shadowburn': 1,
+        'agonizing-flames': 3, 'conflagrate': 1, 'bane-of-havoc': 1, 'fire-brimstone': 3,
+        'shadow-flame': 5, 'incinerate': 1
+      },
+      'incin-ds': {
+        'imp-life-tap': 2, 'suppression': 5, 'imp-corruption': 1,
+        'demonic-embrace': 5, 'demonic-aegis': 2, 'fel-vitality': 3, 'demonic-sacrifice': 1,
+        'bane': 5, 'cataclysm': 3, 'aftermath': 4, 'ruin': 5, 'shadowburn': 1,
+        'agonizing-flames': 3, 'conflagrate': 1, 'bane-of-havoc': 1, 'fire-brimstone': 3,
+        'shadow-flame': 5, 'incinerate': 1
+      }
+    };
+
+    const UPGRADES = {
+      'dark-advisors-pendant': {
+        id: 'dark-advisors-pendant',
+        itemId: 18691,
+        quality: 'rare',
+        name: "Dark Advisor's Pendant",
+        slot: 'Neck',
+        source: 'Drop: Vectus (Scholomance)',
+        reason: 'harder to get (Drop: Vectus)'
+      },
+      'robe-of-the-void': {
+        id: 'robe-of-the-void',
+        itemId: 14153,
+        quality: 'epic',
+        name: 'Robe of the Void',
+        slot: 'Chest',
+        source: 'Crafted (Tailoring BoP)',
+        reason: 'Expensive & requires Tailoring'
+      },
+      'dryads-wrist-bindings': {
+        id: 'dryads-wrist-bindings',
+        itemId: 19595,
+        quality: 'epic',
+        name: "Dryad's Wrist Bindings",
+        slot: 'Wrist',
+        source: 'Vendor (Warsong Gulch)',
+        reason: 'Warsong Exalted'
+      },
+      'deathmist-wraps': {
+        id: 'deathmist-wraps',
+        itemId: 22077,
+        quality: 'rare',
+        name: 'Deathmist Wraps',
+        slot: 'Hands',
+        source: 'Vendor (Tier 0.5)',
+        reason: 'T0.5 quest chain & expensive'
+      },
+      'gloves-of-spell-mastery': {
+        id: 'gloves-of-spell-mastery',
+        itemId: 14146,
+        quality: 'epic',
+        name: 'Gloves of Spell Mastery',
+        slot: 'Hands',
+        source: 'Crafted (Tailoring)',
+        reason: 'Expensive'
+      },
+      'belt-of-the-archmage': {
+        id: 'belt-of-the-archmage',
+        itemId: 18405,
+        quality: 'epic',
+        name: 'Belt of the Archmage',
+        slot: 'Waist',
+        source: 'Crafted (Tailoring)',
+        reason: 'Expensive'
+      },
+      'outriders-silk-leggings': {
+        id: 'outriders-silk-leggings',
+        itemId: 22747,
+        quality: 'epic',
+        name: "Outrider's Silk Leggings",
+        slot: 'Legs',
+        source: 'Vendor: Kelm Hargunth (Warsong Gulch)',
+        reason: 'Warsong Exalted'
+      },
+      'masters-boots': {
+        id: 'masters-boots',
+        itemId: 10247,
+        quality: 'uncommon',
+        name: "Master's Boots of Shadow Wrath",
+        slot: 'Feet',
+        source: 'World drop (AH)',
+        reason: 'Expensive',
+        linkedItemId: 'masters-boots'
+      },
+      'zarlas-snack-pouch': {
+        id: 'zarlas-snack-pouch',
+        itemId: 276744,
+        quality: 'rare',
+        name: "Zarla's Snack Pouch",
+        slot: 'Trinket 1',
+        source: 'Drop: Blazeroar',
+        reason: 'Harder to get (Drop: Blazeroar) · Pet is fragile'
+      },
+      'eye-of-the-beast': {
+        id: 'eye-of-the-beast',
+        itemId: 13968,
+        quality: 'rare',
+        name: 'Eye of the Beast',
+        slot: 'Trinket 1',
+        source: 'Quest (UBRS)',
+        reason: 'Quest ödülü (alternatif seçim)'
+      },
+      'ironbark-staff': {
+        id: 'ironbark-staff',
+        itemId: 20220,
+        quality: 'epic',
+        name: 'Ironbark Staff',
+        slot: 'Main Hand',
+        source: 'Vendor: Rutherford Twing (Arathi Basin)',
+        reason: 'Arathi Basin Exalted'
+      }
+    };
+
+    const BUILD_UPGRADES = {
+      'wrack-ds': {
+        'Neck': { upgradeId: 'dark-advisors-pendant', dps: '+3.4 DPS' },
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+4.0 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+2.5 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+5.0 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+13.3 DPS' }
+      },
+      'fire-demo': {
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.5 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.1 DPS' },
+        'Hands': { upgradeId: 'deathmist-wraps', dps: '+0.9 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.0 DPS' },
+        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+1.0 DPS' },
+        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.6 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+7.9 DPS' }
+      },
+      'shadow-demo': {
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.7 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+4.7 DPS' },
+        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+6.2 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+7.4 DPS' },
+        'Feet': { upgradeId: 'masters-boots', dps: '+1.6 DPS' },
+        'Trinket 1': { upgradeId: 'eye-of-the-beast', dps: '+2.4 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+12.3 DPS' }
+      },
+      'incin-pandemic': {
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.9 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.0 DPS' },
+        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+2.7 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+5.7 DPS' },
+        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+2.0 DPS' },
+        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.6 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+9.6 DPS' }
+      },
+      'incin-ds': {
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.4 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.3 DPS' },
+        'Hands': { upgradeId: 'deathmist-wraps', dps: '+2.1 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.7 DPS' },
+        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+2.7 DPS' },
+        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.8 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+6.7 DPS' }
+      }
+    };
+
     const ENCHANTABLE_ITEMS = ITEMS.filter(i => i.enchant && i.enchant !== 'Yok');
     const ITEM_MAP = Object.fromEntries(ITEMS.map(i => [i.id, i]));
 
     function getDefaultState() {
       return {
         ownedItems: {},
+        ownedUpgrades: {},
         enchantedItems: {},
         dailyDone: {},
         totalRuns: {},
         reals: 0,
         activeTab: 'daily',
         selectedBuildSheet: 'wrack-ds',
+        showTalents: true,
         filterCategory: 'all',
         filterBuild: 'all',
         filterStatus: 'all',
@@ -743,6 +1124,7 @@
         return {
           ...def,
           ownedItems: parsed.ownedItems && typeof parsed.ownedItems === 'object' ? parsed.ownedItems : {},
+          ownedUpgrades: parsed.ownedUpgrades && typeof parsed.ownedUpgrades === 'object' ? parsed.ownedUpgrades : {},
           enchantedItems: parsed.enchantedItems && typeof parsed.enchantedItems === 'object' ? parsed.enchantedItems : {},
           dailyDone: parsed.dailyDone && typeof parsed.dailyDone === 'object' ? parsed.dailyDone : {},
           totalRuns: parsed.totalRuns && typeof parsed.totalRuns === 'object' ? parsed.totalRuns : {},
@@ -760,6 +1142,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           ownedItems: state.ownedItems,
+          ownedUpgrades: state.ownedUpgrades,
           enchantedItems: state.enchantedItems,
           dailyDone: state.dailyDone,
           totalRuns: state.totalRuns,
@@ -783,6 +1166,36 @@
         toast.classList.add('opacity-0', 'translate-y-2');
         toast.classList.remove('opacity-100', 'translate-y-0');
       }, 2400);
+    }
+
+    function isUpgradeOwned(upgradeId) {
+      const up = UPGRADES[upgradeId];
+      if (!up) return false;
+      if (up.linkedItemId) return Boolean(state.ownedItems[up.linkedItemId]);
+      return Boolean(state.ownedUpgrades[upgradeId]);
+    }
+
+    function setUpgradeOwned(upgradeId, val) {
+      const up = UPGRADES[upgradeId];
+      if (!up) return;
+      if (up.linkedItemId) {
+        state.ownedItems[up.linkedItemId] = val;
+      } else {
+        state.ownedUpgrades[upgradeId] = val;
+      }
+    }
+
+    function getUpgradeBuildDeltas(upgradeId) {
+      const list = [];
+      BUILDS.forEach(b => {
+        const map = BUILD_UPGRADES[b.id] || {};
+        Object.values(map).forEach(entry => {
+          if (entry.upgradeId === upgradeId) {
+            list.push({ build: b, dps: entry.dps });
+          }
+        });
+      });
+      return list;
     }
 
     function getBuildStats(buildId) {
@@ -810,6 +1223,12 @@
     function refreshWowhead() {
       if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === 'function') {
         try { window.$WowheadPower.refreshLinks(); } catch (e) {}
+      }
+    }
+
+    function refreshLucide() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
       }
     }
 
@@ -898,6 +1317,7 @@
             <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
               <div class="progress-bar-fill h-full ${st.owned === st.total ? 'bg-emerald-400' : 'bg-purple-500'} rounded-full" style="width: ${st.pct}%"></div>
             </div>
+            <div class="text-[10px] font-medium truncate ${b.pet.mode === 'sacrifice' ? 'text-rose-300/90' : 'text-sky-300/90'}">${escapeHtml(b.pet.badge)}</div>
           </button>
         `;
       }).join('');
@@ -1047,6 +1467,62 @@
       }).join('');
 
       const q = state.filterSearch.trim().toLowerCase();
+      const listEl = document.getElementById('items-list');
+
+      if (state.filterCategory === 'upgrades') {
+        const upEntries = Object.values(UPGRADES).filter(up => {
+          const deltas = getUpgradeBuildDeltas(up.id);
+          if (state.filterBuild !== 'all' && !deltas.some(d => d.build.id === state.filterBuild)) return false;
+          const owned = isUpgradeOwned(up.id);
+          if (state.filterStatus === 'missing' && owned) return false;
+          if (state.filterStatus === 'owned' && !owned) return false;
+          if (q) {
+            const hay = `${up.name} ${up.slot} ${up.source} ${up.reason}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (upEntries.length === 0) {
+          listEl.innerHTML = `<div class="glass-card rounded-xl p-8 text-center text-sm text-slate-400">Seçili filtrelere uyan Max BiS upgrade bulunamadı.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = upEntries.map(up => {
+          const owned = isUpgradeOwned(up.id);
+          const deltas = getUpgradeBuildDeltas(up.id);
+          const deltaBadges = deltas.map(d =>
+            `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/30">${escapeHtml(d.build.short)}: ${escapeHtml(d.dps)}</span>`
+          ).join('');
+          return `
+            <label class="glass-card rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition ${
+              owned ? 'border-emerald-500/35 bg-emerald-950/15' : 'border-amber-500/25 hover:border-amber-400/50'
+            }">
+              <div class="flex items-start gap-3 min-w-0">
+                <input type="checkbox" data-toggle-upgrade="${up.id}" ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35">▲ Max BiS</span>
+                    ${wowItemLinkHtml(up, 'text-sm font-bold' + (owned ? ' line-through opacity-75' : ''))}
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${escapeHtml(up.slot)}</span>
+                  </div>
+                  <div class="text-xs text-slate-300">
+                    <span class="text-slate-400">Kaynak:</span> ${escapeHtml(up.source)}
+                  </div>
+                  <div class="text-[11px] text-amber-300/90">
+                    <span class="text-slate-400">Neden Realistic BiS değil:</span> ${escapeHtml(up.reason)}
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 sm:justify-end shrink-0 pl-7 sm:pl-0">
+                ${deltaBadges}
+              </div>
+            </label>
+          `;
+        }).join('');
+        return;
+      }
+
       const filtered = ITEMS.filter(item => {
         if (state.filterCategory !== 'all' && item.category !== state.filterCategory) return false;
         if (state.filterBuild !== 'all' && !item.builds.includes(state.filterBuild)) return false;
@@ -1060,7 +1536,6 @@
         return true;
       });
 
-      const listEl = document.getElementById('items-list');
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="glass-card rounded-xl p-8 text-center text-sm text-slate-400">
@@ -1125,10 +1600,18 @@
 
       const build = BUILDS.find(b => b.id === state.selectedBuildSheet) || BUILDS[0];
       const st = getBuildStats(build.id);
+      const buildUpMap = BUILD_UPGRADES[build.id] || {};
+      const upEntries = Object.values(buildUpMap);
+      const upOwnedCount = upEntries.filter(u => isUpgradeOwned(u.upgradeId)).length;
+
       document.getElementById('build-detail-header').innerHTML = `
         <div>
-          <h3 class="text-base font-bold text-white">${escapeHtml(build.name)} · 16 Slot Pre-Raid BiS</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Sim DPS: <strong class="text-purple-300">${build.dps}</strong> · Eksik parça: <strong class="text-white">${st.total - st.owned}</strong></p>
+          <h3 class="text-base font-bold text-white">${escapeHtml(build.name)} <span class="text-xs font-semibold text-purple-300 ml-1">(${escapeHtml(build.talents)})</span> · 16 Slot Pre-Raid BiS</h3>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Sim DPS: <strong class="text-purple-300">${build.dps}</strong> ·
+            Realistic Eksik: <strong class="text-white">${st.total - st.owned}</strong> ·
+            <span class="text-amber-300">▲ Max BiS Upgrade: <strong>${upOwnedCount}/${upEntries.length}</strong></span>
+          </p>
         </div>
         <div class="flex items-center gap-3 min-w-[180px]">
           <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
@@ -1138,6 +1621,72 @@
         </div>
       `;
 
+      const pet = build.pet;
+      const isSac = pet.mode === 'sacrifice';
+      document.getElementById('build-pet-card').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Pet & Demonic Sacrifice</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                isSac
+                  ? 'bg-rose-500/15 text-rose-200 border-rose-500/35'
+                  : 'bg-sky-500/15 text-sky-200 border-sky-500/35'
+              }">${isSac ? 'Demonic Sacrifice' : 'Aktif Pet'}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
+              <span><span class="text-slate-400">Aktif Pet:</span> <strong class="text-white">${escapeHtml(pet.petOut)}</strong></span>
+              <span><span class="text-slate-400">Sacrifice:</span> <strong class="${isSac ? 'text-rose-300' : 'text-slate-400'}">${escapeHtml(pet.sacrificed)}</strong></span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+            ${pet.breakdown.map(line => `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-obsidian/80 border border-borderDark text-slate-200">${escapeHtml(line)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const ptsMap = BUILD_TALENTS[build.id] || {};
+      const treeKeys = ['affliction', 'demonology', 'destruction'];
+      const treesHtml = treeKeys.map(tk => {
+        const tree = TALENT_TREES[tk];
+        const treeTotal = tree.nodes.reduce((sum, n) => sum + (ptsMap[n.id] || 0), 0);
+        const cellsHtml = tree.nodes.map(n => {
+          const pts = ptsMap[n.id] || 0;
+          const statusClass = pts === 0 ? 'talent-zero' : (pts >= n.max ? 'talent-max' : 'talent-partial');
+          const iconUrl = `${BLIZZ_ICON_BASE}${n.icon}.jpg`;
+          const fallbackUrl = `${BLIZZ_ICON_BASE}inv_misc_questionmark.jpg`;
+          return `
+            <div style="grid-row:${n.row};grid-column:${n.col};" class="talent-node ${statusClass}" title="${escapeHtml(n.name)} (${pts}/${n.max})">
+              <img src="${iconUrl}" alt="${escapeHtml(n.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
+              <span class="talent-rank">${pts}/${n.max}</span>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="rounded-xl border ${tree.border} bg-gradient-to-b ${tree.bg} p-3">
+            <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b border-borderDark/70">
+              <span class="text-xs font-bold ${tree.accent}">${tree.name}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-obsidian/80 text-white border border-borderDark">${treeTotal}</span>
+            </div>
+            <div class="talent-grid">${cellsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('build-talent-card').innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-200">Talent Ağacı</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-200 border border-purple-500/30">${escapeHtml(build.talents)}</span>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">· İkonların üzerine gelerek talent adını görebilirsin</span>
+          </div>
+          <button type="button" data-toggle-talents="1" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian/80 hover:bg-surfaceHover border border-borderDark text-xs font-medium text-slate-300 transition">
+            <span>${state.showTalents ? 'Gizle' : 'Göster'}</span>
+          </button>
+        </div>
+        ${state.showTalents ? `<div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1">${treesHtml}</div>` : ''}
+      `;
+
       const buildItems = SLOTS_ORDER
         .map(slot => ITEMS.find(item => item.slot === slot && item.builds.includes(build.id)))
         .filter(Boolean);
@@ -1145,13 +1694,36 @@
       document.getElementById('build-slots-grid').innerHTML = buildItems.map(item => {
         const owned = Boolean(state.ownedItems[item.id]);
         const enchant = (item.enchantByBuild && item.enchantByBuild[build.id]) || item.enchant;
+        const upInfo = buildUpMap[item.slot];
+        let upgradeHtml = '';
+        if (upInfo) {
+          const up = UPGRADES[upInfo.upgradeId];
+          const upOwned = isUpgradeOwned(up.id);
+          upgradeHtml = `
+            <label class="mt-2.5 pt-2.5 border-t border-borderDark/80 flex items-start gap-2.5 cursor-pointer rounded-lg p-2 -mx-1 transition ${
+              upOwned ? 'bg-amber-500/15 border border-amber-500/35' : 'bg-obsidian/60 hover:bg-obsidian/90 border border-amber-500/20'
+            }">
+              <input type="checkbox" data-toggle-upgrade="${up.id}" ${upOwned ? 'checked' : ''} class="mt-0.5 w-3.5 h-3.5 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">▲ Max BiS Upgrade</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(upInfo.dps)}</span>
+                </div>
+                <div class="text-xs font-semibold">${wowItemLinkHtml(up, upOwned ? 'line-through opacity-75' : '')}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(up.source)}</div>
+                <div class="text-[10px] text-amber-300/85">${escapeHtml(up.reason)}</div>
+              </div>
+            </label>
+          `;
+        }
+
         return `
-          <label class="glass-card rounded-xl p-3 flex items-start justify-between gap-3 cursor-pointer transition ${
+          <div class="glass-card rounded-xl p-3 flex flex-col justify-between transition ${
             owned ? 'border-emerald-500/35 bg-emerald-950/15' : 'hover:border-purple-500/40'
           }">
-            <div class="flex items-start gap-2.5 min-w-0">
+            <label class="flex items-start gap-2.5 min-w-0 cursor-pointer">
               <input type="checkbox" data-toggle-item="${item.id}" ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300">${escapeHtml(item.slot)}</span>
                   ${categoryBadgeHtml(item.category)}
@@ -1160,8 +1732,9 @@
                 <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.source)}</div>
                 ${enchant !== 'Yok' ? `<div class="text-[11px] text-emerald-300/90 mt-0.5">Enchant: ${escapeHtml(enchant)}${state.enchantedItems[item.id] ? ' <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 ml-1">Basıldı</span>' : ''}</div>` : ''}
               </div>
-            </div>
-          </label>
+            </label>
+            ${upgradeHtml}
+          </div>
         `;
       }).join('');
     }
@@ -1189,7 +1762,7 @@
           </div>
         </div>
         <div class="glass-card rounded-xl p-3">
-          <div class="text-[11px] text-purple-300 font-medium">Enchanting (Mesleğin)</div>
+          <div class="text-[11px] text-purple-300 font-medium">Enchanting</div>
           <div class="text-lg font-bold text-white mt-1">${ench.done}/${ench.total}</div>
         </div>
         <div class="glass-card rounded-xl p-3">
@@ -1250,8 +1823,9 @@
                   <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">${escapeHtml(item.enchant)}</span>
                   ${enchantSourceBadgeHtml(item.enchantSource)}
                 </div>
-                <div class="text-xs text-slate-300">
-                  <span class="text-slate-400">Item:</span> ${wowItemLinkHtml(item, 'font-semibold')}
+                <div class="text-xs text-slate-300 flex items-center flex-wrap gap-1.5">
+                  <span class="text-slate-400">Item:</span>
+                  ${wowItemLinkHtml(item, 'font-semibold')}
                   <span class="text-slate-600">·</span>
                   <span class="text-purple-300">${escapeHtml(item.slot)}</span>
                 </div>
@@ -1293,6 +1867,7 @@
       const tabBtn = e.target.closest('[data-tab]');
       if (tabBtn) {
         state.activeTab = tabBtn.dataset.tab;
+        tabBtn.blur();
         renderAll();
         return;
       }
@@ -1357,6 +1932,14 @@
         state.selectedBuildSheet = sheetBtn.dataset.selectSheet;
         renderBuildsTab();
         renderBuildsStrip();
+        refreshWowhead();
+        return;
+      }
+
+      if (e.target.closest('[data-toggle-talents]')) {
+        state.showTalents = !state.showTalents;
+        renderBuildsTab();
+        refreshWowhead();
         return;
       }
 
@@ -1379,10 +1962,20 @@
         return;
       }
 
+      const upCheckbox = e.target.closest('[data-toggle-upgrade]');
+      if (upCheckbox) {
+        const id = upCheckbox.dataset.toggleUpgrade;
+        setUpgradeOwned(id, upCheckbox.checked);
+        saveState();
+        renderAll();
+        return;
+      }
+
       if (e.target.id === 'toggle-hide-completed-dungeons') {
         state.sortDoneLast = e.target.checked;
         saveState();
         renderDailyDungeons();
+        refreshLucide();
         refreshWowhead();
         return;
       }
@@ -1391,6 +1984,7 @@
         state.filterBuild = e.target.value;
         renderItemsTab();
         renderBuildsStrip();
+        refreshWowhead();
         return;
       }
 
@@ -1441,6 +2035,7 @@
     document.getElementById('btn-export').addEventListener('click', () => {
       const payload = JSON.stringify({
         ownedItems: state.ownedItems,
+        ownedUpgrades: state.ownedUpgrades,
         enchantedItems: state.enchantedItems,
         dailyDone: state.dailyDone,
         totalRuns: state.totalRuns,
@@ -1490,6 +2085,7 @@
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
         state.ownedItems = parsed.ownedItems && typeof parsed.ownedItems === 'object' ? parsed.ownedItems : {};
+        state.ownedUpgrades = parsed.ownedUpgrades && typeof parsed.ownedUpgrades === 'object' ? parsed.ownedUpgrades : {};
         state.enchantedItems = parsed.enchantedItems && typeof parsed.enchantedItems === 'object' ? parsed.enchantedItems : {};
         state.dailyDone = parsed.dailyDone && typeof parsed.dailyDone === 'object' ? parsed.dailyDone : {};
         state.totalRuns = parsed.totalRuns && typeof parsed.totalRuns === 'object' ? parsed.totalRuns : {};
@@ -1524,6 +2120,10 @@
 
     // Initial render
     renderAll();
+    window.addEventListener('load', () => {
+      refreshWowhead();
+      setTimeout(refreshWowhead, 600);
+    });
   </script>
 </body>
 </html>
