@@ -33,13 +33,39 @@
   </script>
   <style>
     body {
-      background-color: #0b0a10;
+      background-color: #09080f;
+      background-image:
+        radial-gradient(ellipse 70% 42% at 50% -8%, rgba(139, 92, 246, 0.16), transparent 72%),
+        radial-gradient(ellipse 40% 30% at 88% 4%, rgba(16, 185, 129, 0.06), transparent 65%);
+      background-attachment: fixed;
       color: #f3f1fa;
       font-family: 'Inter', system-ui, sans-serif;
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(24, 21, 36, 0.95) 0%, rgba(17, 15, 26, 0.98) 100%);
-      border: 1px solid #27223a;
+      background: linear-gradient(180deg, rgba(25, 22, 38, 0.94) 0%, rgba(16, 14, 25, 0.98) 100%);
+      border: 1px solid rgba(56, 48, 84, 0.85);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    #talent-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      min-width: 190px;
+      max-width: 260px;
+      background: linear-gradient(180deg, rgba(17, 15, 28, 0.98) 0%, rgba(10, 9, 17, 0.99) 100%);
+      border: 1px solid #524282;
+      border-radius: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 9px 12px;
+      transition: opacity 100ms ease;
     }
     .progress-bar-fill {
       transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -153,10 +179,10 @@
           <span>WoW Forever · Warlock Phase 1 Pre-Raid BiS</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-          Günlük Zindan & 24 Item Farm Takipçisi
+          Warlock Pre-Raid BiS & Günlük Farm Takipçisi
         </h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          5 build'in tamamını kapsayan 24 tekil BiS item ve 7 günlük zindan rotanı tek ekrandan takip et.
+          5 build için 24 Realistic BiS, Max BiS yükseltmeleri, talent ağaçları ve günlük 7 zindan rotası.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -180,7 +206,7 @@
       <!-- Total BiS Progress -->
       <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Toplam BiS İlerleme</span>
+          <span class="text-[11px] font-semibold tracking-wide text-slate-400">TOPLAM BiS İLERLEME</span>
           <span id="kpi-items-pct" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">0%</span>
         </div>
         <div class="flex items-baseline gap-2">
@@ -195,7 +221,7 @@
       <!-- Daily Dungeons Progress -->
       <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Bugünkü Zindanlar</span>
+          <span class="text-[11px] font-semibold tracking-wide text-slate-400">BUGÜNKÜ ZİNDANLAR</span>
           <button id="btn-new-day" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-200 text-xs font-medium transition">
             <i data-lucide="sun" class="w-3.5 h-3.5"></i>
             <span>Yeni Gün</span>
@@ -216,7 +242,7 @@
       <!-- Tarnished Undermine Real Counter -->
       <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-medium uppercase tracking-wider text-amber-300/90">Tarnished Undermine Real</span>
+          <span class="text-[11px] font-semibold tracking-wide text-amber-300/90">TARNISHED UNDERMINE REAL</span>
           <span id="kpi-vendor-count" class="text-xs text-slate-400">Pix Xizzix: 0 / 3</span>
         </div>
         <div class="flex items-center justify-between gap-2">
@@ -237,7 +263,7 @@
     <!-- 5 Build Progress Strip -->
     <section>
       <div class="flex items-center justify-between mb-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">5 Build Hazırlık Durumu (Filtrelemek İçin Tıkla)</h2>
+        <h2 class="text-xs font-semibold tracking-wide text-slate-300">5 Build Hazırlık Durumu <span class="text-slate-500 font-normal">(Filtrelemek için tıkla)</span></h2>
         <span id="best-build-hint" class="text-xs text-purple-300"></span>
       </div>
       <div id="builds-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
@@ -251,11 +277,11 @@
       </button>
       <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="list-checks" class="w-4 h-4"></i>
-        <span>24 Item Listesi</span>
+        <span>24 BiS Item</span>
       </button>
       <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="layers" class="w-4 h-4"></i>
-        <span>Build Detayları (16 Slot)</span>
+        <span>Build & Talentler</span>
       </button>
       <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -308,7 +334,7 @@
       <div id="build-detail-header" class="glass-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
       <div id="build-pet-card" class="glass-card rounded-xl p-4"></div>
       <div id="build-talent-card" class="glass-card rounded-xl p-4 space-y-3"></div>
-      <div id="build-slots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      <div id="build-slots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start"></div>
     </section>
 
     <!-- TAB 4: ENCHANT TRACKER -->
@@ -362,6 +388,9 @@
     </div>
   </div>
 
+  <!-- Custom Dark Talent Tooltip -->
+  <div id="talent-tooltip" class="hidden opacity-0 text-xs"></div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
     <div class="px-4 py-2.5 rounded-xl bg-slate-900 border border-purple-500/40 shadow-xl text-xs font-medium text-slate-100 flex items-center gap-2">
@@ -391,7 +420,7 @@
           badge: 'Pet: Imp',
           petOut: 'Imp (Aktif)',
           sacrificed: 'Kullanılmıyor (0/1)',
-          breakdown: ['Firebolt (Imp): %12.4 · 116.8 DPS', 'Demonic Brand (pet bonus): %9.1 · 85.3 DPS']
+          breakdown: ['Firebolt (Imp): %12.4 · 116.8 DPS', 'Demonic Brand (Pet Bonusu): %9.1 · 85.3 DPS']
         }
       },
       {
@@ -401,7 +430,7 @@
           badge: 'Pet: Succubus',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Kullanılmıyor (0/1)',
-          breakdown: ['Demonic Brand (pet bonus): %10.3 · 95.6 DPS', 'Pet Melee: %7.6 · 71.1 DPS', 'Lash of Pain: %1.7 · 15.4 DPS']
+          breakdown: ['Demonic Brand (Pet Bonusu): %10.3 · 95.6 DPS', 'Pet Melee: %7.6 · 71.1 DPS', 'Lash of Pain: %1.7 · 15.4 DPS']
         }
       },
       {
@@ -463,8 +492,8 @@
         source: 'Stratholme — Cannon Master Willey',
         enchant: '+6 Spell Power',
         enchantSource: 'enchanting',
-        enchantFormula: 'Enchant Necklace - Spell Power (210 skill · 120 Merchant\'s Favor)',
-        note: "Upgrade: Vectus'tan Dark Advisor's Pendant (+3.4 DPS)",
+        enchantFormula: 'Enchant Necklace - Spell Power (210 Skill · 120 Merchant\'s Favor)',
+        note: "Max BiS: Scholomance Vectus'tan Dark Advisor's Pendant (+3.4 DPS)",
         builds: ALL_BUILD_IDS
       },
       {
@@ -475,7 +504,7 @@
         slot: 'Shoulder',
         category: 'crafted',
         dungeonId: null,
-        source: 'Crafted (Tailoring)',
+        source: 'Tailoring Üretimi (BoE)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -487,7 +516,7 @@
         slot: 'Back',
         category: 'vendor',
         dungeonId: null,
-        source: 'Vendor: Pix Xizzix (Booty Bay 28.4, 75.8)',
+        source: 'Satıcı: Pix Xizzix (Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -499,7 +528,7 @@
         slot: 'Finger 1',
         category: 'vendor',
         dungeonId: null,
-        source: 'Vendor: Pix Xizzix (Booty Bay 28.4, 75.8)',
+        source: 'Satıcı: Pix Xizzix (Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -511,9 +540,9 @@
         slot: 'Trinket 1',
         category: 'quest',
         dungeonId: 'dm',
-        source: 'Dire Maul — Quest: Harnessing Shadows',
+        source: 'Dire Maul — Harnessing Shadows görevi',
         enchant: 'Yok',
-        note: "Fire Demo & Incin. Pandemic için Zarla's Snack Pouch +0.6 DPS upgrade",
+        note: "Fire Demo ve Incin. Pandemic için Max BiS: Zarla's Snack Pouch (+0.6 DPS)",
         builds: ALL_BUILD_IDS
       },
       {
@@ -524,7 +553,7 @@
         slot: 'Trinket 2',
         category: 'vendor',
         dungeonId: null,
-        source: 'Vendor: Pix Xizzix (Booty Bay 28.4, 75.8)',
+        source: 'Satıcı: Pix Xizzix (Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -566,7 +595,7 @@
         slot: 'Chest',
         category: 'crafted',
         dungeonId: null,
-        source: 'Crafted (Tailoring)',
+        source: 'Tailoring Üretimi (BoE)',
         enchant: 'Spell Power +6 and Armor +40',
         enchantSource: 'leatherworking',
         enchantFormula: 'Mystic Rugged Armor Kit (Leatherworking)',
@@ -580,7 +609,7 @@
         slot: 'Wrist',
         category: 'dungeon',
         dungeonId: 'dm',
-        source: 'Dire Maul (Drop)',
+        source: 'Dire Maul North (Drop)',
         enchant: '+16 Spell Power',
         enchantSource: 'enchanting',
         enchantFormula: 'Enchant Bracer - Greater Spellpower',
@@ -608,7 +637,7 @@
         slot: 'Hands',
         category: 'quest',
         dungeonId: null,
-        source: 'Quest: Armaments of War',
+        source: 'Silithus — Armaments of War görevi',
         enchant: 'Haste +1%',
         enchantSource: 'enchanting',
         enchantFormula: 'Enchant Gloves - Minor Haste',
@@ -624,7 +653,7 @@
         slot: 'Hands',
         category: 'crafted',
         dungeonId: null,
-        source: 'Crafted (Tailoring)',
+        source: 'Tailoring Üretimi (BoE)',
         enchant: 'Spell Power +6 and Armor +40',
         enchantSource: 'leatherworking',
         enchantFormula: 'Mystic Rugged Armor Kit (Leatherworking)',
@@ -650,7 +679,7 @@
         slot: 'Waist',
         category: 'ah',
         dungeonId: null,
-        source: 'World drop (AH)',
+        source: 'World Drop / AH',
         enchant: 'Yok',
         builds: ['wrack-ds']
       },
@@ -704,7 +733,7 @@
         slot: 'Feet',
         category: 'ah',
         dungeonId: null,
-        source: 'World drop (AH)',
+        source: 'World Drop / AH',
         enchant: 'Minor Speed',
         enchantSource: 'enchanting',
         enchantFormula: 'Enchant Boots - Speed',
@@ -754,7 +783,7 @@
         slot: 'Wand',
         category: 'dungeon',
         dungeonId: 'strat',
-        source: 'Stratholme — Skul (Rare)',
+        source: 'Stratholme — Skul (Nadir Boss)',
         enchant: 'Yok',
         builds: ['wrack-ds']
       }
@@ -766,7 +795,7 @@
         name: 'Scholomance',
         priority: 1,
         bosses: 'Darkmaster Gandling (+ bonus Vectus)',
-        tip: 'Tek boss 3 farklı BiS atıyor; en yüksek öncelikli günlük koşu.',
+        tip: 'Tek boss 3 farklı BiS düşürüyor; en verimli günlük koşu.',
         itemIds: ['headmasters-charge', 'bonecreeper-stylus', 'don-mauricio']
       },
       {
@@ -774,7 +803,7 @@
         name: 'UBRS',
         priority: 2,
         bosses: 'General Drakkisath · Lord Valthalak',
-        tip: 'T0.5 Brazier of Beckoning olan gruplara girerek Valthalak droplarını al.',
+        tip: 'Tier 0.5 Brazier of Beckoning olan gruplara girerek Valthalak droplarını al.',
         itemIds: ['spellweavers-turban', 'rune-band', 'leggings-of-torment']
       },
       {
@@ -782,7 +811,7 @@
         name: 'Stratholme',
         priority: 3,
         bosses: 'Cannon Master Willey · The Unforgiven · Skul',
-        tip: 'Live tarafı boyunluk, giriş tarafı bileklik ve rare Skul wand verir.',
+        tip: 'Live tarafı Neck, giriş tarafı Wrist ve nadir boss Skul ise Wand düşürür.',
         itemIds: ['nacreous-shell', 'tearfall-bracers', 'skuls-ghastly-touch']
       },
       {
@@ -790,7 +819,7 @@
         name: 'BRD (Blackrock Depths)',
         priority: 4,
         bosses: "Ok'thor the Breaker (Arena) · Golem Lord Argelmach",
-        tip: 'İki boss aynı kısa koşuda temizlenir; 4/5 build için bel + bot.',
+        tip: 'İki boss tek kısa koşuda kesilir; 4/5 build için Waist + Feet.',
         itemIds: ['banthok-sash', 'omnicast-boots']
       },
       {
@@ -806,7 +835,7 @@
         name: 'LBRS',
         priority: 6,
         bosses: 'Highlord Omokk',
-        tip: 'İlk boss olduğu için hızlı koşu; pantolon düşünce listeden çıkarabilirsin.',
+        tip: 'İlk boss olduğu için çok hızlı koşu; Legs düşünce günlük rotadan çıkarabilirsin.',
         itemIds: ['skyshroud-leggings']
       },
       {
@@ -814,7 +843,7 @@
         name: 'Dire Maul',
         priority: 7,
         bosses: 'DM North + Harnessing Shadows görevi',
-        tip: 'Görevi bir kez bitirince Royal Seal tamam; sonra sadece bileklik için dön.',
+        tip: 'Görevi bir kez bitirince Royal Seal tamam; sonrasında sadece Wrist için dön.',
         itemIds: ['royal-seal', 'sublime-wristguards']
       }
     ];
@@ -823,10 +852,10 @@
       { id: 'all', label: 'Tümü' },
       { id: 'dungeon', label: 'Zindan' },
       { id: 'vendor', label: 'Pix Xizzix' },
-      { id: 'crafted', label: 'Craft' },
-      { id: 'quest', label: 'Quest' },
+      { id: 'crafted', label: 'Üretim (Craft)' },
+      { id: 'quest', label: 'Görev' },
       { id: 'ah', label: 'AH / World Drop' },
-      { id: 'upgrades', label: '▲ Max BiS Upgrades' }
+      { id: 'upgrades', label: '▲ Max BiS Yükseltmeleri' }
     ];
 
     const ENCHANT_SOURCES = [
@@ -949,8 +978,8 @@
         quality: 'rare',
         name: "Dark Advisor's Pendant",
         slot: 'Neck',
-        source: 'Drop: Vectus (Scholomance)',
-        reason: 'harder to get (Drop: Vectus)'
+        source: 'Scholomance — Vectus',
+        reason: 'Düşürmesi zor (Vectus)'
       },
       'robe-of-the-void': {
         id: 'robe-of-the-void',
@@ -958,8 +987,8 @@
         quality: 'epic',
         name: 'Robe of the Void',
         slot: 'Chest',
-        source: 'Crafted (Tailoring BoP)',
-        reason: 'Expensive & requires Tailoring'
+        source: 'Tailoring Üretimi (BoP)',
+        reason: 'Pahalı · Tailoring gerektirir (BoP)'
       },
       'dryads-wrist-bindings': {
         id: 'dryads-wrist-bindings',
@@ -967,8 +996,8 @@
         quality: 'epic',
         name: "Dryad's Wrist Bindings",
         slot: 'Wrist',
-        source: 'Vendor (Warsong Gulch)',
-        reason: 'Warsong Exalted'
+        source: 'Satıcı (Warsong Gulch)',
+        reason: 'Warsong Gulch Exalted rep gerektirir'
       },
       'deathmist-wraps': {
         id: 'deathmist-wraps',
@@ -976,8 +1005,8 @@
         quality: 'rare',
         name: 'Deathmist Wraps',
         slot: 'Hands',
-        source: 'Vendor (Tier 0.5)',
-        reason: 'T0.5 quest chain & expensive'
+        source: 'Satıcı (Tier 0.5)',
+        reason: 'Tier 0.5 görev zinciri · Pahalı'
       },
       'gloves-of-spell-mastery': {
         id: 'gloves-of-spell-mastery',
@@ -985,8 +1014,8 @@
         quality: 'epic',
         name: 'Gloves of Spell Mastery',
         slot: 'Hands',
-        source: 'Crafted (Tailoring)',
-        reason: 'Expensive'
+        source: 'Tailoring Üretimi (BoE)',
+        reason: 'Üretimi ve AH fiyatı pahalı'
       },
       'belt-of-the-archmage': {
         id: 'belt-of-the-archmage',
@@ -994,8 +1023,8 @@
         quality: 'epic',
         name: 'Belt of the Archmage',
         slot: 'Waist',
-        source: 'Crafted (Tailoring)',
-        reason: 'Expensive'
+        source: 'Tailoring Üretimi (BoE)',
+        reason: 'Üretimi ve AH fiyatı pahalı'
       },
       'outriders-silk-leggings': {
         id: 'outriders-silk-leggings',
@@ -1003,8 +1032,8 @@
         quality: 'epic',
         name: "Outrider's Silk Leggings",
         slot: 'Legs',
-        source: 'Vendor: Kelm Hargunth (Warsong Gulch)',
-        reason: 'Warsong Exalted'
+        source: 'Satıcı: Kelm Hargunth (Warsong Gulch)',
+        reason: 'Warsong Gulch Exalted rep gerektirir'
       },
       'masters-boots': {
         id: 'masters-boots',
@@ -1012,8 +1041,8 @@
         quality: 'uncommon',
         name: "Master's Boots of Shadow Wrath",
         slot: 'Feet',
-        source: 'World drop (AH)',
-        reason: 'Expensive',
+        source: 'World Drop / AH',
+        reason: 'AH fiyatı pahalı',
         linkedItemId: 'masters-boots'
       },
       'zarlas-snack-pouch': {
@@ -1022,8 +1051,8 @@
         quality: 'rare',
         name: "Zarla's Snack Pouch",
         slot: 'Trinket 1',
-        source: 'Drop: Blazeroar',
-        reason: 'Harder to get (Drop: Blazeroar) · Pet is fragile'
+        source: 'Blazeroar Drop',
+        reason: 'Düşürmesi zor (Blazeroar) · Pet çabuk ölüyor'
       },
       'eye-of-the-beast': {
         id: 'eye-of-the-beast',
@@ -1031,8 +1060,8 @@
         quality: 'rare',
         name: 'Eye of the Beast',
         slot: 'Trinket 1',
-        source: 'Quest (UBRS)',
-        reason: 'Quest ödülü (alternatif seçim)'
+        source: 'UBRS Görev Ödülü',
+        reason: 'Görev ödülü (alternatif seçim)'
       },
       'ironbark-staff': {
         id: 'ironbark-staff',
@@ -1040,8 +1069,8 @@
         quality: 'epic',
         name: 'Ironbark Staff',
         slot: 'Main Hand',
-        source: 'Vendor: Rutherford Twing (Arathi Basin)',
-        reason: 'Arathi Basin Exalted'
+        source: 'Satıcı: Rutherford Twing (Arathi Basin)',
+        reason: 'Arathi Basin Exalted rep gerektirir'
       }
     };
 
@@ -1243,8 +1272,8 @@
       const labels = {
         dungeon: 'Zindan',
         vendor: 'Pix Xizzix',
-        crafted: 'Craft',
-        quest: 'Quest',
+        crafted: 'Üretim',
+        quest: 'Görev',
         ah: 'AH / World'
       };
       return `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${styles[cat] || ''}">${labels[cat] || cat}</span>`;
@@ -1331,12 +1360,13 @@
     function renderTabs() {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === state.activeTab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
         if (active) {
           btn.classList.add('bg-purple-600', 'text-white', 'shadow-sm');
-          btn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-surfaceHover');
+          btn.classList.remove('bg-transparent', 'text-slate-400', 'hover:text-slate-200', 'hover:bg-surfaceHover');
         } else {
           btn.classList.remove('bg-purple-600', 'text-white', 'shadow-sm');
-          btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-surfaceHover');
+          btn.classList.add('bg-transparent', 'text-slate-400', 'hover:text-slate-200', 'hover:bg-surfaceHover');
         }
       });
 
@@ -1437,6 +1467,50 @@
           </article>
         `;
       }).join('');
+
+      const nonDungeonItems = ITEMS.filter(i => !i.dungeonId);
+      const nonMissing = nonDungeonItems.filter(i => !state.ownedItems[i.id]).length;
+      const nonItemsHtml = nonDungeonItems.map(item => {
+        const owned = Boolean(state.ownedItems[item.id]);
+        return `
+          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg border transition cursor-pointer ${
+            owned
+              ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200'
+              : 'bg-obsidian/60 border-borderDark/80 hover:border-purple-500/40 text-slate-200'
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" data-toggle-item="${item.id}" ${owned ? 'checked' : ''} class="w-3.5 h-3.5 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(item.slot)} · ${escapeHtml(item.source)}</div>
+              </div>
+            </div>
+            ${categoryBadgeHtml(item.category)}
+          </label>
+        `;
+      }).join('');
+
+      grid.innerHTML += `
+        <article class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3 border-purple-500/25">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">★</span>
+                <h3 class="text-base font-bold text-white">Zindan Dışı Parçalar</h3>
+              </div>
+              ${
+                nonMissing === 0
+                  ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Tamamı alındı</span>'
+                  : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${nonMissing} / ${nonDungeonItems.length} eksik</span>`
+              }
+            </div>
+            <p class="text-[11px] text-slate-400">Pix Xizzix (Real), Tailoring üretimi, Silithus görevi ve AH parçaları.</p>
+            <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
+              ${nonItemsHtml}
+            </div>
+          </div>
+        </article>
+      `;
     }
 
     function renderItemsTab() {
@@ -1627,7 +1701,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1.5">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Pet & Demonic Sacrifice</span>
+              <span class="text-xs font-bold tracking-wide text-slate-200">Pet & Demonic Sacrifice</span>
               <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
                 isSac
                   ? 'bg-rose-500/15 text-rose-200 border-rose-500/35'
@@ -1656,7 +1730,7 @@
           const iconUrl = `${BLIZZ_ICON_BASE}${n.icon}.jpg`;
           const fallbackUrl = `${BLIZZ_ICON_BASE}inv_misc_questionmark.jpg`;
           return `
-            <div style="grid-row:${n.row};grid-column:${n.col};" class="talent-node ${statusClass}" title="${escapeHtml(n.name)} (${pts}/${n.max})">
+            <div style="grid-row:${n.row};grid-column:${n.col};" class="talent-node ${statusClass}" data-talent-name="${escapeHtml(n.name)}" data-talent-tree="${escapeHtml(tree.name)}" data-talent-pts="${pts}" data-talent-max="${n.max}">
               <img src="${iconUrl}" alt="${escapeHtml(n.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
               <span class="talent-rank">${pts}/${n.max}</span>
             </div>
@@ -1706,7 +1780,7 @@
               <input type="checkbox" data-toggle-upgrade="${up.id}" ${upOwned ? 'checked' : ''} class="mt-0.5 w-3.5 h-3.5 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
               <div class="min-w-0 flex-1 space-y-0.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">▲ Max BiS Upgrade</span>
+                  <span class="text-[10px] font-bold tracking-wide text-amber-300">▲ Max BiS Yükseltmesi</span>
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(upInfo.dps)}</span>
                 </div>
                 <div class="text-xs font-semibold">${wowItemLinkHtml(up, upOwned ? 'line-through opacity-75' : '')}</div>
@@ -1725,7 +1799,7 @@
               <input type="checkbox" data-toggle-item="${item.id}" ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300">${escapeHtml(item.slot)}</span>
+                  <span class="text-[11px] font-bold tracking-wide text-purple-300">${escapeHtml(item.slot)}</span>
                   ${categoryBadgeHtml(item.category)}
                 </div>
                 <div class="text-sm font-semibold mt-0.5">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
@@ -2116,6 +2190,62 @@
       closeResetModal();
       renderAll();
       showToast('Tüm takip verileri sıfırlandı.');
+    });
+
+    // Custom Dark Talent Tooltip listeners
+    const talentTip = document.getElementById('talent-tooltip');
+    let activeTalentNode = null;
+    function positionTalentTip(x, y) {
+      if (!talentTip || talentTip.classList.contains('hidden')) return;
+      const pad = 14;
+      const r = talentTip.getBoundingClientRect();
+      let left = x + pad;
+      let top = y + pad;
+      if (left + r.width > window.innerWidth - 10) left = Math.max(10, x - r.width - pad);
+      if (top + r.height > window.innerHeight - 10) top = Math.max(10, y - r.height - pad);
+      talentTip.style.left = `${left}px`;
+      talentTip.style.top = `${top}px`;
+    }
+    document.addEventListener('mouseover', (e) => {
+      const node = e.target.closest('[data-talent-name]');
+      if (!node || !talentTip) return;
+      activeTalentNode = node;
+      const name = node.dataset.talentName;
+      const tree = node.dataset.talentTree;
+      const pts = Number(node.dataset.talentPts);
+      const max = Number(node.dataset.talentMax);
+      const rankColor = pts === 0 ? 'text-slate-400' : (pts >= max ? 'text-amber-300' : 'text-emerald-400');
+      const statusText = pts === 0 ? 'Alınmadı' : (pts >= max ? 'Tam puan' : 'Kısmi puan');
+      talentTip.innerHTML = `
+        <div class="font-bold text-white text-xs">${escapeHtml(name)}</div>
+        <div class="text-[11px] text-purple-300 mt-0.5">${escapeHtml(tree)} Ağacı</div>
+        <div class="text-[11px] font-semibold ${rankColor} mt-1">Puan: ${pts}/${max} · ${statusText}</div>
+      `;
+      talentTip.classList.remove('hidden');
+      positionTalentTip(e.clientX, e.clientY);
+      talentTip.classList.remove('opacity-0');
+      talentTip.classList.add('opacity-100');
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (activeTalentNode) {
+        if (e.target.closest('[data-talent-name]')) {
+          positionTalentTip(e.clientX, e.clientY);
+        } else {
+          activeTalentNode = null;
+          talentTip.classList.add('opacity-0', 'hidden');
+          talentTip.classList.remove('opacity-100');
+        }
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (activeTalentNode && e.target.closest('[data-talent-name]')) {
+        const rel = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('[data-talent-name]') : null;
+        if (!rel) {
+          activeTalentNode = null;
+          talentTip.classList.add('opacity-0', 'hidden');
+          talentTip.classList.remove('opacity-100');
+        }
+      }
     });
 
     // Initial render
