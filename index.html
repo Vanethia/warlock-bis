@@ -416,20 +416,20 @@
       {
         id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '942.2', talents: '2/31/18', color: 'orange',
         pet: {
-          mode: 'active',
-          badge: 'Pet: Imp',
+          mode: 'both',
+          badge: 'Pet: Imp · Sac: Succubus (+15% Fire)',
           petOut: 'Imp (Aktif)',
-          sacrificed: 'Kullanılmıyor (0/1)',
+          sacrificed: 'Succubus (+15% Fire Damage)',
           breakdown: ['Firebolt (Imp): %12.4 · 116.8 DPS', 'Demonic Brand (Pet Bonusu): %9.1 · 85.3 DPS']
         }
       },
       {
         id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '931.9', talents: '2/31/18', color: 'violet',
         pet: {
-          mode: 'active',
-          badge: 'Pet: Succubus',
+          mode: 'both',
+          badge: 'Pet: Succubus · Sac: Imp (+15% Shadow)',
           petOut: 'Succubus (Aktif)',
-          sacrificed: 'Kullanılmıyor (0/1)',
+          sacrificed: 'Imp (+15% Shadow Damage)',
           breakdown: ['Demonic Brand (Pet Bonusu): %10.3 · 95.6 DPS', 'Pet Melee: %7.6 · 71.1 DPS', 'Lash of Pain: %1.7 · 15.4 DPS']
         }
       },
@@ -879,11 +879,16 @@
           { id: 'imp-life-tap', name: 'Improved Life Tap', row: 1, col: 1, max: 2, icon: 'spell_shadow_burningspirit' },
           { id: 'suppression', name: 'Suppression', row: 1, col: 2, max: 5, icon: 'spell_shadow_unsummonbuilding' },
           { id: 'imp-corruption', name: 'Improved Corruption', row: 1, col: 3, max: 5, icon: 'spell_shadow_abominationexplosion' },
+          { id: 'grim-reach', name: 'Grim Reach', row: 2, col: 1, max: 2, icon: 'spell_shadow_callofbone' },
+          { id: 'soul-harvesting', name: 'Soul Harvesting', row: 2, col: 2, max: 2, icon: 'spell_shadow_soulleech_2' },
+          { id: 'imp-drains', name: 'Improved Drains', row: 2, col: 3, max: 3, icon: 'spell_shadow_lifedrain02' },
           { id: 'imp-agony', name: 'Improved Bane of Agony', row: 3, col: 1, max: 2, icon: 'spell_shadow_curseofsargeras' },
+          { id: 'fel-concentration', name: 'Fel Concentration', row: 3, col: 2, max: 3, icon: 'spell_shadow_fingerofdeath' },
           { id: 'amp-curse', name: 'Amplify Curse', row: 3, col: 3, max: 1, icon: 'spell_shadow_contagion' },
           { id: 'pandemic', name: 'Pandemic', row: 3, col: 4, max: 3, icon: 'spell_shadow_unstableaffliction_2' },
           { id: 'malevolence', name: 'Malevolence', row: 4, col: 1, max: 5, icon: 'spell_shadow_shadowfury' },
           { id: 'nightfall', name: 'Nightfall', row: 4, col: 2, max: 2, icon: 'spell_shadow_twilight' },
+          { id: 'curse-of-exhaustion', name: 'Curse of Exhaustion', row: 4, col: 3, max: 1, icon: 'spell_shadow_grimward' },
           { id: 'siphon-life', name: 'Siphon Life', row: 5, col: 2, max: 1, icon: 'spell_shadow_requiem' },
           { id: 'soul-siphon', name: 'Soul Siphon', row: 5, col: 3, max: 3, icon: 'spell_shadow_lifedrain02' },
           { id: 'shadow-mastery', name: 'Shadow Mastery', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadetruesight' },
@@ -896,16 +901,21 @@
         border: 'border-amber-500/30',
         bg: 'from-amber-950/25 to-obsidian/90',
         nodes: [
+          { id: 'imp-health-funnel', name: 'Improved Health Funnel', row: 1, col: 1, max: 2, icon: 'spell_shadow_lifedrain' },
           { id: 'imp-imp', name: 'Improved Imp', row: 1, col: 2, max: 3, icon: 'spell_shadow_summonimp' },
           { id: 'demonic-embrace', name: 'Demonic Embrace', row: 1, col: 3, max: 5, icon: 'spell_shadow_metamorphosis' },
           { id: 'unholy-power', name: 'Unholy Power', row: 1, col: 4, max: 5, icon: 'spell_shadow_shadowworddominate' },
           { id: 'demonic-aegis', name: 'Demonic Aegis', row: 2, col: 1, max: 2, icon: 'spell_shadow_ragingscream' },
+          { id: 'imp-voidwalker', name: 'Improved Voidwalker', row: 2, col: 2, max: 3, icon: 'spell_shadow_summonvoidwalker' },
           { id: 'fel-vitality', name: 'Fel Vitality', row: 2, col: 3, max: 3, icon: 'spell_holy_magicalsentry' },
           { id: 'demonic-energies', name: 'Demonic Energies', row: 2, col: 4, max: 2, icon: 'spell_shadow_demonicempathy' },
           { id: 'imp-sayaad', name: 'Improved Sayaad', row: 3, col: 1, max: 3, icon: 'spell_shadow_summonsuccubus' },
           { id: 'demonic-sacrifice', name: 'Demonic Sacrifice', row: 3, col: 2, max: 1, icon: 'spell_shadow_psychicscream' },
+          { id: 'master-summoner', name: 'Master Summoner', row: 3, col: 3, max: 2, icon: 'spell_shadow_impphaseshift' },
           { id: 'decimation', name: 'Decimation', row: 4, col: 1, max: 2, icon: 'spell_fire_fireball02' },
+          { id: 'fel-domination', name: 'Fel Domination', row: 4, col: 3, max: 1, icon: 'spell_nature_removecurse' },
           { id: 'demonic-brand', name: 'Demonic Brand', row: 4, col: 4, max: 3, icon: 'spell_shadow_demonictactics' },
+          { id: 'imp-felhunter', name: 'Improved Felhunter', row: 5, col: 1, max: 3, icon: 'spell_shadow_summonfelhunter' },
           { id: 'soul-link', name: 'Soul Link', row: 5, col: 2, max: 1, icon: 'spell_shadow_gathershadows' },
           { id: 'demonic-knowledge', name: 'Demonic Knowledge', row: 5, col: 3, max: 3, icon: 'spell_shadow_improvedvampiricembrace' },
           { id: 'master-demo', name: 'Master Demonologist', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadowpact' },
@@ -918,14 +928,18 @@
         border: 'border-rose-500/30',
         bg: 'from-rose-950/30 to-obsidian/90',
         nodes: [
+          { id: 'destructive-reach', name: 'Destructive Reach', row: 1, col: 1, max: 2, icon: 'spell_shadow_corpseexplode' },
           { id: 'imp-sb', name: 'Improved Shadow Bolt', row: 1, col: 2, max: 5, icon: 'spell_shadow_shadowbolt' },
           { id: 'bane', name: 'Bane', row: 1, col: 3, max: 5, icon: 'spell_shadow_deathpact' },
+          { id: 'molten-skin', name: 'Molten Skin', row: 2, col: 1, max: 5, icon: 'ability_mage_moltenarmor' },
           { id: 'cataclysm', name: 'Cataclysm', row: 2, col: 2, max: 3, icon: 'spell_fire_windsofwoe' },
           { id: 'aftermath', name: 'Aftermath', row: 2, col: 3, max: 5, icon: 'spell_fire_fire' },
           { id: 'ruin', name: 'Ruin', row: 3, col: 2, max: 5, icon: 'spell_shadow_shadowwordpain' },
           { id: 'shadowburn', name: 'Shadowburn', row: 3, col: 3, max: 1, icon: 'spell_shadow_scourgebuild' },
+          { id: 'intensity', name: 'Intensity', row: 4, col: 1, max: 3, icon: 'spell_fire_lavaspawn' },
           { id: 'agonizing-flames', name: 'Agonizing Flames', row: 4, col: 2, max: 3, icon: 'spell_fire_immolation' },
           { id: 'conflagrate', name: 'Conflagrate', row: 4, col: 3, max: 1, icon: 'spell_fire_fireball' },
+          { id: 'pyroclasm', name: 'Pyroclasm', row: 5, col: 1, max: 2, icon: 'spell_fire_volcano' },
           { id: 'bane-of-havoc', name: 'Bane of Havoc', row: 5, col: 2, max: 1, icon: 'ability_warlock_baneofhavoc' },
           { id: 'fire-brimstone', name: 'Fire and Brimstone', row: 5, col: 3, max: 3, icon: 'ability_warlock_fireandbrimstone' },
           { id: 'shadow-flame', name: 'Shadow and Flame', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadowandflame' },
@@ -1346,7 +1360,7 @@
             <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
               <div class="progress-bar-fill h-full ${st.owned === st.total ? 'bg-emerald-400' : 'bg-purple-500'} rounded-full" style="width: ${st.pct}%"></div>
             </div>
-            <div class="text-[10px] font-medium truncate ${b.pet.mode === 'sacrifice' ? 'text-rose-300/90' : 'text-sky-300/90'}">${escapeHtml(b.pet.badge)}</div>
+            <div class="text-[10px] font-medium truncate ${b.pet.mode === 'both' ? 'text-amber-300/95' : (b.pet.mode === 'sacrifice' ? 'text-rose-300/90' : 'text-sky-300/90')}" title="${escapeHtml(b.pet.badge)}">${escapeHtml(b.pet.badge)}</div>
           </button>
         `;
       }).join('');
@@ -1696,21 +1710,23 @@
       `;
 
       const pet = build.pet;
+      const isBoth = pet.mode === 'both';
       const isSac = pet.mode === 'sacrifice';
+      const hasSac = isBoth || isSac;
+      const modeBadgeClass = isBoth
+        ? 'bg-amber-500/15 text-amber-200 border-amber-500/35'
+        : (isSac ? 'bg-rose-500/15 text-rose-200 border-rose-500/35' : 'bg-sky-500/15 text-sky-200 border-sky-500/35');
+      const modeBadgeLabel = isBoth ? 'Aktif Pet + Demonic Sacrifice' : (isSac ? 'Demonic Sacrifice' : 'Aktif Pet');
       document.getElementById('build-pet-card').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1.5">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-xs font-bold tracking-wide text-slate-200">Pet & Demonic Sacrifice</span>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
-                isSac
-                  ? 'bg-rose-500/15 text-rose-200 border-rose-500/35'
-                  : 'bg-sky-500/15 text-sky-200 border-sky-500/35'
-              }">${isSac ? 'Demonic Sacrifice' : 'Aktif Pet'}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${modeBadgeClass}">${modeBadgeLabel}</span>
             </div>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
-              <span><span class="text-slate-400">Aktif Pet:</span> <strong class="text-white">${escapeHtml(pet.petOut)}</strong></span>
-              <span><span class="text-slate-400">Sacrifice:</span> <strong class="${isSac ? 'text-rose-300' : 'text-slate-400'}">${escapeHtml(pet.sacrificed)}</strong></span>
+              <span><span class="text-slate-400">Aktif Pet:</span> <strong class="${isSac ? 'text-slate-400' : 'text-sky-200'}">${escapeHtml(pet.petOut)}</strong></span>
+              <span><span class="text-slate-400">Sacrifice:</span> <strong class="${hasSac ? 'text-rose-300' : 'text-slate-400'}">${escapeHtml(pet.sacrificed)}</strong></span>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
