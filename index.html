@@ -334,7 +334,7 @@
       <div id="build-detail-header" class="glass-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
       <div id="build-pet-card" class="glass-card rounded-xl p-4"></div>
       <div id="build-talent-card" class="glass-card rounded-xl p-4 space-y-3"></div>
-      <div id="build-slots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start"></div>
+      <div id="build-slots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- TAB 4: ENCHANT TRACKER -->
@@ -890,7 +890,7 @@
           { id: 'nightfall', name: 'Nightfall', row: 4, col: 2, max: 2, icon: 'spell_shadow_twilight' },
           { id: 'curse-of-exhaustion', name: 'Curse of Exhaustion', row: 4, col: 3, max: 1, icon: 'spell_shadow_grimward' },
           { id: 'siphon-life', name: 'Siphon Life', row: 5, col: 2, max: 1, icon: 'spell_shadow_requiem' },
-          { id: 'soul-siphon', name: 'Soul Siphon', row: 5, col: 3, max: 3, icon: 'spell_shadow_lifedrain02' },
+          { id: 'soul-siphon', name: 'Soul Siphon', row: 5, col: 3, max: 3, icon: 'spell_shadow_soulleech_3' },
           { id: 'shadow-mastery', name: 'Shadow Mastery', row: 6, col: 3, max: 5, icon: 'spell_shadow_shadetruesight' },
           { id: 'wrack', name: 'Wrack', row: 7, col: 2, max: 1, icon: 'spell_shadow_haunting' }
         ]
@@ -1785,7 +1785,12 @@
         const owned = Boolean(state.ownedItems[item.id]);
         const enchant = (item.enchantByBuild && item.enchantByBuild[build.id]) || item.enchant;
         const upInfo = buildUpMap[item.slot];
-        let upgradeHtml = '';
+        let upgradeHtml = `
+          <div class="mt-2.5 pt-2 border-t border-borderDark/50 flex items-center justify-between text-[11px] text-emerald-300/75">
+            <span>✓ Bu slotta en iyi seçenek (ek yükseltme yok)</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">Max BiS</span>
+          </div>
+        `;
         if (upInfo) {
           const up = UPGRADES[upInfo.upgradeId];
           const upOwned = isUpgradeOwned(up.id);
@@ -1808,7 +1813,7 @@
         }
 
         return `
-          <div class="glass-card rounded-xl p-3 flex flex-col justify-between transition ${
+          <div class="glass-card rounded-xl p-3 h-full flex flex-col justify-between transition ${
             owned ? 'border-emerald-500/35 bg-emerald-950/15' : 'hover:border-purple-500/40'
           }">
             <label class="flex items-start gap-2.5 min-w-0 cursor-pointer">
