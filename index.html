@@ -342,7 +342,7 @@
       <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-semibold tracking-wide text-amber-300/90">TARNISHED UNDERMINE REAL</span>
-          <span id="kpi-vendor-count" class="text-xs text-slate-400">Pix Xizzix: 0 / 3</span>
+          <span id="kpi-vendor-count" class="text-xs font-semibold text-amber-300">Gereken: 275 Real</span>
         </div>
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
@@ -355,7 +355,7 @@
             <button data-real-delta="5" type="button" class="px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-200 transition">+5</button>
           </div>
         </div>
-        <p class="text-[11px] text-slate-400 leading-snug">Booty Bay (28.4, 75.8) · Arcanoweave Cloak, Channeler's Ring, Weakness Analyzer</p>
+        <p id="kpi-vendor-breakdown" class="text-[11px] text-slate-400 leading-snug">Booty Bay (28.4, 75.8) · Arcanoweave Cloak (75), Channeler's Ring (75), Weakness Analyzer (125)</p>
       </div>
     </section>
 
@@ -659,8 +659,9 @@
         name: 'Arcanoweave Cloak',
         slot: 'Back',
         category: 'vendor',
+        realCost: 75,
         dungeonId: null,
-        source: 'Satıcı: Pix Xizzix (Booty Bay 28.4, 75.8)',
+        source: 'Satıcı: Pix Xizzix (75 Real · Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -671,8 +672,9 @@
         name: "Channeler's Ring",
         slot: 'Finger 1',
         category: 'vendor',
+        realCost: 75,
         dungeonId: null,
-        source: 'Satıcı: Pix Xizzix (Booty Bay 28.4, 75.8)',
+        source: 'Satıcı: Pix Xizzix (75 Real · Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -696,8 +698,9 @@
         name: 'Weakness Analyzer',
         slot: 'Trinket 2',
         category: 'vendor',
+        realCost: 125,
         dungeonId: null,
-        source: 'Satıcı: Pix Xizzix (Booty Bay 28.4, 75.8)',
+        source: 'Satıcı: Pix Xizzix (125 Real · Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
         builds: ALL_BUILD_IDS
       },
@@ -1572,8 +1575,29 @@
       document.getElementById('kpi-daily-bar').style.width = `${dailyPct}%`;
       document.getElementById('kpi-total-runs').textContent = `Toplam: ${totalRunsSum} koşu`;
 
-      const vendorOwned = ITEMS.filter(i => i.category === 'vendor' && state.ownedItems[i.id]).length;
-      document.getElementById('kpi-vendor-count').textContent = `Pix Xizzix: ${vendorOwned} / 3`;
+      const vendorItems = ITEMS.filter(i => i.category === 'vendor');
+      const totalRealCost = vendorItems.reduce((sum, i) => sum + (i.realCost || 0), 0);
+      const remainingRealCost = vendorItems.reduce((sum, i) => sum + (state.ownedItems[i.id] ? 0 : (i.realCost || 0)), 0);
+      const vendorCountEl = document.getElementById('kpi-vendor-count');
+      if (remainingRealCost === 0) {
+        vendorCountEl.textContent = `✓ Tamamlandı (${totalRealCost} Real)`;
+        vendorCountEl.className = 'text-xs font-semibold text-emerald-400';
+      } else if (state.reals >= remainingRealCost) {
+        vendorCountEl.textContent = `✓ Yeterli (${remainingRealCost} Real)`;
+        vendorCountEl.className = 'text-xs font-semibold text-emerald-400';
+      } else {
+        vendorCountEl.textContent = `Gereken: ${remainingRealCost} Real`;
+        vendorCountEl.className = 'text-xs font-semibold text-amber-300';
+      }
+      const vendorBreakEl = document.getElementById('kpi-vendor-breakdown');
+      if (vendorBreakEl) {
+        const parts = vendorItems.map(i => {
+          const owned = Boolean(state.ownedItems[i.id]);
+          const cls = owned ? 'line-through opacity-60 text-emerald-300' : 'text-slate-300';
+          return `<span class="${cls}">${escapeHtml(i.name)} (${i.realCost})</span>`;
+        }).join(', ');
+        vendorBreakEl.innerHTML = `Booty Bay (28.4, 75.8) · ${parts}`;
+      }
       const inputReals = document.getElementById('input-reals');
       if (document.activeElement !== inputReals) {
         inputReals.value = state.reals;
@@ -2521,6 +2545,7 @@
       const val = parseInt(e.target.value, 10);
       state.reals = Number.isFinite(val) ? Math.max(0, val) : 0;
       saveState();
+      renderKPIs();
     });
 
     document.getElementById('btn-new-day').addEventListener('click', () => {
