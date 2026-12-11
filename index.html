@@ -441,7 +441,7 @@
         <div class="flex items-baseline justify-between">
           <div class="flex items-baseline gap-2">
             <span id="kpi-daily-count" class="text-2xl sm:text-3xl font-bold text-white">0</span>
-            <span class="text-sm text-slate-400">/ 7 zindan</span>
+            <span id="kpi-daily-total" class="text-sm text-slate-400">/ 7 zindan</span>
           </div>
           <span id="kpi-total-runs" class="text-xs text-slate-400">Toplam: 0 koşu</span>
         </div>
@@ -561,24 +561,48 @@
     <!-- TAB 4: BUILD COMPARISON -->
     <section id="panel-compare" class="hidden space-y-4">
       <div class="glass-card rounded-xl p-4 space-y-3">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2 flex-1">
-            <div class="flex-1 min-w-[160px]">
-              <label for="compare-build-a" class="block text-[10px] font-semibold uppercase tracking-wider text-purple-300 mb-1">Build A</label>
-              <select id="compare-build-a" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500/50"></select>
-            </div>
-            <button id="btn-swap-compare" type="button" title="Build'leri yer değiştir" class="mt-4 p-2 rounded-lg bg-obsidian hover:bg-surfaceHover border border-borderDark text-slate-300 transition">
-              <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-            </button>
-            <div class="flex-1 min-w-[160px]">
-              <label for="compare-build-b" class="block text-[10px] font-semibold uppercase tracking-wider text-amber-300 mb-1">Build B</label>
-              <select id="compare-build-b" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50"></select>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-borderDark/70">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Hızlı karşılaştırma şablonları">
+            <span class="text-[11px] font-semibold text-slate-400 mr-1">Hızlı Kıyas:</span>
+            <button type="button" data-compare-preset="pre-vs-pre" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-obsidian/70 hover:bg-surfaceHover border border-borderDark text-slate-300 transition">Pre-Raid vs Pre-Raid</button>
+            <button type="button" data-compare-preset="p1-vs-p1" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-obsidian/70 hover:bg-surfaceHover border border-borderDark text-amber-300 transition">Phase 1 vs Phase 1</button>
+            <button type="button" data-compare-preset="upgrade-path" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-300 transition">Aynı Build: Pre-Raid → Phase 1</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-300">
+              <input id="toggle-compare-diff-only" type="checkbox" class="rounded border-borderDark bg-obsidian text-purple-500 focus:ring-purple-500/40" />
+              <span>Sadece farklılar</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-300">
+              <input id="toggle-compare-missing-only" type="checkbox" class="rounded border-borderDark bg-obsidian text-amber-500 focus:ring-amber-500/40" />
+              <span>Sadece eksiklerim</span>
+            </label>
+          </div>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2.5">
+          <div class="flex-1 min-w-[200px] space-y-1">
+            <label for="compare-build-a" class="block text-[10px] font-semibold uppercase tracking-wider text-purple-300">Build A</label>
+            <div class="flex items-center gap-1.5">
+              <select id="compare-build-a" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500/50"></select>
+              <select id="compare-phase-a" aria-label="Build A aşaması" class="w-28 shrink-0 px-2.5 py-2 rounded-lg bg-obsidian border border-borderDark text-xs font-semibold text-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500/50">
+                <option value="preraid">Pre-Raid</option>
+                <option value="phase1">Phase 1</option>
+              </select>
             </div>
           </div>
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-300 md:mt-4">
-            <input id="toggle-compare-diff-only" type="checkbox" class="rounded border-borderDark bg-obsidian text-purple-500 focus:ring-purple-500/40" />
-            <span>Sadece farklı slotları göster</span>
-          </label>
+          <button id="btn-swap-compare" type="button" title="Build ve aşamaları yer değiştir" class="self-center md:self-end p-2 rounded-lg bg-obsidian hover:bg-surfaceHover border border-borderDark text-slate-300 transition shrink-0">
+            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+          </button>
+          <div class="flex-1 min-w-[200px] space-y-1">
+            <label for="compare-build-b" class="block text-[10px] font-semibold uppercase tracking-wider text-amber-300">Build B</label>
+            <div class="flex items-center gap-1.5">
+              <select id="compare-build-b" class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50"></select>
+              <select id="compare-phase-b" aria-label="Build B aşaması" class="w-28 shrink-0 px-2.5 py-2 rounded-lg bg-obsidian border border-borderDark text-xs font-semibold text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+                <option value="preraid">Pre-Raid</option>
+                <option value="phase1">Phase 1</option>
+              </select>
+            </div>
+          </div>
         </div>
         <div id="compare-summary-banner" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1"></div>
       </div>
@@ -587,6 +611,9 @@
 
     <!-- TAB 5: ENCHANT TRACKER -->
     <section id="panel-enchants" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="enchant-phase-pills" class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-surface border border-borderDark"></div>
+      </div>
       <div id="enchant-summary-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       <div class="glass-card rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div id="enchant-source-pills" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1656,7 +1683,12 @@
         showTalents: true,
         compareA: 'wrack-ds',
         compareB: 'fire-demo',
+        comparePhaseA: 'preraid',
+        comparePhaseB: 'preraid',
         compareDiffOnly: false,
+        compareMissingOnly: false,
+        enchantPhase: 'preraid',
+        buildDetailPhase: 'preraid',
         theme: 'dark'
       };
     }
@@ -1674,6 +1706,8 @@
       const compact = {
         o: Object.keys(state.ownedItems).filter(k => state.ownedItems[k]),
         u: Object.keys(state.ownedUpgrades).filter(k => state.ownedUpgrades[k]),
+        p1: Object.keys(state.ownedP1 || {}).filter(k => state.ownedP1[k]),
+        rd: Object.keys(state.realDeducted || {}).filter(k => state.realDeducted[k]),
         e: Object.keys(state.enchantedItems).filter(k => state.enchantedItems[k]),
         d: Object.keys(state.dailyDone).filter(k => state.dailyDone[k]),
         t: state.totalRuns,
@@ -1692,6 +1726,10 @@
         (parsed.o || []).forEach(id => { state.ownedItems[id] = true; });
         state.ownedUpgrades = {};
         (parsed.u || []).forEach(id => { state.ownedUpgrades[id] = true; });
+        state.ownedP1 = {};
+        (parsed.p1 || []).forEach(id => { state.ownedP1[id] = true; });
+        state.realDeducted = {};
+        (parsed.rd || []).forEach(id => { state.realDeducted[id] = true; });
         state.enchantedItems = {};
         (parsed.e || []).forEach(id => { state.enchantedItems[id] = true; });
         state.dailyDone = {};
@@ -1870,10 +1908,19 @@
       document.getElementById('kpi-items-pct').textContent = `${itemPct}%`;
       document.getElementById('kpi-items-bar').style.width = `${itemPct}%`;
 
-      const dailyCount = DUNGEONS.filter(d => state.dailyDone[d.id]).length;
-      const dailyPct = Math.round((dailyCount / DUNGEONS.length) * 100);
+      const activeDailyBuild = state.dailyBuildFilter && state.dailyBuildFilter !== 'all' ? BUILDS.find(b => b.id === state.dailyBuildFilter) : null;
+      const scopedDailyDungeons = activeDailyBuild
+        ? DUNGEONS.filter(d => d.itemIds.some(id => { const it = ITEMS_BY_ID[id]; return it && it.builds.includes(activeDailyBuild.id); }))
+        : DUNGEONS;
+      const dailyCount = scopedDailyDungeons.filter(d => state.dailyDone[d.id]).length;
+      const dailyTotal = scopedDailyDungeons.length || DUNGEONS.length;
+      const dailyPct = Math.round((dailyCount / dailyTotal) * 100);
       const totalRunsSum = DUNGEONS.reduce((acc, d) => acc + (state.totalRuns[d.id] || 0), 0);
       document.getElementById('kpi-daily-count').textContent = dailyCount;
+      const kpiDailyTotalEl = document.getElementById('kpi-daily-total');
+      if (kpiDailyTotalEl) {
+        kpiDailyTotalEl.textContent = activeDailyBuild ? `/ ${dailyTotal} zindan · ${activeDailyBuild.short}` : `/ ${dailyTotal} zindan`;
+      }
       document.getElementById('kpi-daily-bar').style.width = `${dailyPct}%`;
       document.getElementById('kpi-total-runs').textContent = `Toplam: ${totalRunsSum} koşu`;
 
@@ -2372,20 +2419,41 @@
       const upEntries = Object.values(buildUpMap);
       const upOwnedCount = upEntries.filter(u => isUpgradeOwned(u.upgradeId)).length;
 
+      const detailPhase = state.buildDetailPhase === 'phase1' ? 'phase1' : 'preraid';
+      const p1BuildMeta = PHASE1_BUILDS.find(b => b.id === build.id) || PHASE1_BUILDS[0];
+      const p1BuildSlots = PHASE1_SLOTS[build.id] || [];
+      const p1OwnedCount = p1BuildSlots.filter(isP1Owned).length;
+      const p1Pct = p1BuildSlots.length ? Math.round((p1OwnedCount / p1BuildSlots.length) * 100) : 0;
+      const headerPct = detailPhase === 'phase1' ? p1Pct : st.pct;
+      const headerComplete = detailPhase === 'phase1' ? (p1OwnedCount === p1BuildSlots.length) : (st.owned === st.total);
+
       document.getElementById('build-detail-header').innerHTML = `
-        <div>
-          <h3 class="text-base font-bold text-white">${escapeHtml(build.name)} <span class="text-xs font-semibold text-purple-300 ml-1">(${escapeHtml(build.talents)})</span> · 17 Slot Pre-Raid BiS</h3>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Sim DPS: <strong class="text-purple-300">${build.dps}</strong> ·
-            Realistic Eksik: <strong class="text-white">${st.total - st.owned}</strong> ·
-            <span class="text-amber-300">▲ Max BiS Upgrade: <strong>${upOwnedCount}/${upEntries.length}</strong></span>
-          </p>
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-base font-bold text-white">${escapeHtml(build.name)} <span class="text-xs font-semibold text-purple-300 ml-1">(${escapeHtml(build.talents)})</span></h3>
+            <div class="inline-flex items-center gap-1 p-0.5 rounded-lg bg-obsidian border border-borderDark">
+              <button type="button" data-build-detail-phase="preraid" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${detailPhase === 'preraid' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-white'}">Pre-Raid (17)</button>
+              <button type="button" data-build-detail-phase="phase1" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${detailPhase === 'phase1' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'text-slate-400 hover:text-white'}">Phase 1 Raid (${p1BuildSlots.length})</button>
+            </div>
+          </div>
+          ${detailPhase === 'phase1' ? `
+            <p class="text-xs text-slate-400">
+              Phase 1 Sim DPS: <strong class="text-amber-300">${escapeHtml(p1BuildMeta.p1Dps)}</strong> <span class="text-emerald-400 font-semibold">(${escapeHtml(p1BuildMeta.gain)})</span> ·
+              Eksik Slot: <strong class="text-white">${p1BuildSlots.length - p1OwnedCount}</strong> / ${p1BuildSlots.length}
+            </p>
+          ` : `
+            <p class="text-xs text-slate-400">
+              Pre-Raid Sim DPS: <strong class="text-purple-300">${build.dps}</strong> ·
+              Realistic Eksik: <strong class="text-white">${st.total - st.owned}</strong> ·
+              <span class="text-amber-300">▲ Max BiS Upgrade: <strong>${upOwnedCount}/${upEntries.length}</strong></span>
+            </p>
+          `}
         </div>
         <div class="flex items-center gap-3 min-w-[180px]">
           <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="progress-bar-fill h-full ${st.owned === st.total ? 'bg-emerald-400' : 'bg-purple-500'} rounded-full" style="width: ${st.pct}%"></div>
+            <div class="progress-bar-fill h-full ${headerComplete ? 'bg-emerald-400' : (detailPhase === 'phase1' ? 'bg-amber-400' : 'bg-purple-500')} rounded-full" style="width: ${headerPct}%"></div>
           </div>
-          <span class="text-sm font-bold ${st.owned === st.total ? 'text-emerald-400' : 'text-white'}">${st.pct}%</span>
+          <span class="text-sm font-bold ${headerComplete ? 'text-emerald-400' : 'text-white'}">${headerPct}%</span>
         </div>
       `;
 
@@ -2471,6 +2539,37 @@
         .map(slot => ITEMS.find(item => item.slot === slot && item.builds.includes(build.id)))
         .filter(Boolean);
 
+      if (detailPhase === 'phase1') {
+        const srcBadge = {
+          hyjal: { label: 'Hyjal Summit', cls: 'bg-purple-500/15 text-purple-300 border-purple-500/30' },
+          raid: { label: 'Raid / Onyxia', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30' },
+          preraid: { label: 'Pre-Raid Ortak', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+        };
+        document.getElementById('build-slots-grid').innerHTML = p1BuildSlots.map(item => {
+          const owned = isP1Owned(item);
+          const sb = srcBadge[item.srcCat] || srcBadge.raid;
+          const enchKey = item.linkedItemId || item.id;
+          return `
+            <div class="glass-card rounded-xl p-3 h-full flex flex-col justify-between transition ${owned ? 'border-emerald-500/35 bg-emerald-950/15' : 'hover:border-amber-500/40'}">
+              <label class="flex items-start gap-2.5 min-w-0 cursor-pointer">
+                <input type="checkbox" data-toggle-p1-direct="${escapeHtml(item.id)}" data-p1-build-ref="${escapeHtml(build.id)}" ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[11px] font-bold tracking-wide text-amber-300">${escapeHtml(item.slot)}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${sb.cls}">${sb.label}</span>
+                  </div>
+                  <div class="text-sm font-semibold mt-0.5">${item.itemId ? wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '') : escapeHtml(item.name)}</div>
+                  <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.source)}</div>
+                  ${item.enchant && item.enchant !== 'Yok' ? `<div class="text-[11px] text-emerald-300/90 mt-0.5">Enchant: ${escapeHtml(item.enchant)}${state.enchantedItems[enchKey] ? ' <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 ml-1">Basıldı</span>' : ''}</div>` : ''}
+                </div>
+              </label>
+            </div>
+          `;
+        }).join('');
+        refreshWowhead();
+        return;
+      }
+
       document.getElementById('build-slots-grid').innerHTML = buildItems.map(item => {
         const owned = Boolean(state.ownedItems[item.id]);
         const enchant = (item.enchantByBuild && item.enchantByBuild[build.id]) || item.enchant;
@@ -2524,14 +2623,61 @@
       }).join('');
     }
 
+    function getPhase1EnchantableItems() {
+      const map = new Map();
+      PHASE1_BUILDS.forEach(b => {
+        (PHASE1_SLOTS[b.id] || []).forEach(item => {
+          if (!item.enchant || item.enchant === 'Yok') return;
+          const key = item.linkedItemId || item.id;
+          if (!map.has(key)) {
+            const enchLower = item.enchant.toLowerCase();
+            const src = enchLower.includes('healing and spell damage +8')
+              ? 'libram'
+              : (enchLower.includes('armor +40') ? 'leatherworking' : 'enchanting');
+            const formula = src === 'libram'
+              ? 'Arcanum of Focus (Libram)'
+              : (src === 'leatherworking' ? 'Mystic Rugged Armor Kit' : `Enchant: ${item.enchant}`);
+            map.set(key, {
+              ...item,
+              enchantKey: key,
+              enchantSource: src,
+              enchantFormula: formula,
+              p1Builds: [b.short]
+            });
+          } else {
+            const ex = map.get(key);
+            if (!ex.p1Builds.includes(b.short)) ex.p1Builds.push(b.short);
+          }
+        });
+      });
+      return Array.from(map.values());
+    }
+
     function renderEnchantsTab() {
-      const total = ENCHANTABLE_ITEMS.length;
-      const doneAll = ENCHANTABLE_ITEMS.filter(i => state.enchantedItems[i.id]).length;
-      const readyCount = ENCHANTABLE_ITEMS.filter(i => state.ownedItems[i.id] && !state.enchantedItems[i.id]).length;
+      const phase = state.enchantPhase === 'phase1' ? 'phase1' : 'preraid';
+      const p1EnchList = getPhase1EnchantableItems();
+
+      const phasePillsEl = document.getElementById('enchant-phase-pills');
+      if (phasePillsEl) {
+        const preDone = ENCHANTABLE_ITEMS.filter(i => state.enchantedItems[i.id]).length;
+        const p1Done = p1EnchList.filter(i => state.enchantedItems[i.enchantKey]).length;
+        phasePillsEl.innerHTML = `
+          <button type="button" data-enchant-phase-pill="preraid" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${phase === 'preraid' ? 'bg-purple-600 text-white' : 'text-slate-300 hover:bg-surfaceHover'}">Pre-Raid (${preDone}/${ENCHANTABLE_ITEMS.length})</button>
+          <button type="button" data-enchant-phase-pill="phase1" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${phase === 'phase1' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'text-slate-300 hover:bg-surfaceHover'}">Phase 1 Raid (${p1Done}/${p1EnchList.length})</button>
+        `;
+      }
+
+      const activeList = phase === 'phase1' ? p1EnchList : ENCHANTABLE_ITEMS;
+      const getEnchKey = (i) => (phase === 'phase1' ? i.enchantKey : i.id);
+      const isItemOwned = (i) => (phase === 'phase1' ? isP1Owned(i) : Boolean(state.ownedItems[i.id]));
+
+      const total = activeList.length;
+      const doneAll = activeList.filter(i => state.enchantedItems[getEnchKey(i)]).length;
+      const readyCount = activeList.filter(i => isItemOwned(i) && !state.enchantedItems[getEnchKey(i)]).length;
 
       const bySrc = (s) => {
-        const subset = ENCHANTABLE_ITEMS.filter(i => i.enchantSource === s);
-        const done = subset.filter(i => state.enchantedItems[i.id]).length;
+        const subset = activeList.filter(i => i.enchantSource === s);
+        const done = subset.filter(i => state.enchantedItems[getEnchKey(i)]).length;
         return { done, total: subset.length };
       };
       const ench = bySrc('enchanting');
@@ -2540,7 +2686,7 @@
 
       document.getElementById('enchant-summary-strip').innerHTML = `
         <div class="glass-card rounded-xl p-3">
-          <div class="text-[11px] text-slate-400 font-medium">Toplam Enchant</div>
+          <div class="text-[11px] text-slate-400 font-medium">Toplam Enchant (${phase === 'phase1' ? 'Phase 1' : 'Pre-Raid'})</div>
           <div class="flex items-baseline justify-between mt-1">
             <span class="text-lg font-bold text-white">${doneAll}/${total}</span>
             <span class="text-[11px] font-semibold ${readyCount > 0 ? 'text-amber-300' : 'text-emerald-400'}">${readyCount > 0 ? `${readyCount} hazır bekliyor` : 'Bekleyen yok'}</span>
@@ -2573,10 +2719,10 @@
 
       document.getElementById('filter-enchant-status').value = state.filterEnchantStatus;
 
-      const filtered = ENCHANTABLE_ITEMS.filter(item => {
+      const filtered = activeList.filter(item => {
         if (state.filterEnchantSource !== 'all' && item.enchantSource !== state.filterEnchantSource) return false;
-        const owned = Boolean(state.ownedItems[item.id]);
-        const done = Boolean(state.enchantedItems[item.id]);
+        const owned = isItemOwned(item);
+        const done = Boolean(state.enchantedItems[getEnchKey(item)]);
         if (state.filterEnchantStatus === 'ready' && !(owned && !done)) return false;
         if (state.filterEnchantStatus === 'pending' && done) return false;
         if (state.filterEnchantStatus === 'done' && !done) return false;
@@ -2594,14 +2740,15 @@
       }
 
       listEl.innerHTML = filtered.map(item => {
-        const owned = Boolean(state.ownedItems[item.id]);
-        const done = Boolean(state.enchantedItems[item.id]);
+        const key = getEnchKey(item);
+        const owned = isItemOwned(item);
+        const done = Boolean(state.enchantedItems[key]);
         return `
           <label class="glass-card rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition ${
             done ? 'border-emerald-500/35 bg-emerald-950/15' : (owned ? 'border-amber-500/35 bg-amber-950/10 hover:border-amber-400/50' : 'hover:border-purple-500/40')
           }">
             <div class="flex items-start gap-3 min-w-0">
-              <input type="checkbox" data-toggle-enchant="${item.id}" ${done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
+              <input type="checkbox" data-toggle-enchant="${escapeHtml(key)}" ${done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-sm font-bold ${done ? 'line-through text-emerald-300/80' : 'text-white'}">${escapeHtml(item.enchantFormula)}</span>
@@ -2610,9 +2757,10 @@
                 </div>
                 <div class="text-xs text-slate-300 flex items-center flex-wrap gap-1.5">
                   <span class="text-slate-400">Item:</span>
-                  ${wowItemLinkHtml(item, 'font-semibold')}
+                  ${item.itemId ? wowItemLinkHtml(item, 'font-semibold') : `<span class="font-semibold">${escapeHtml(item.name)}</span>`}
                   <span class="text-slate-600">·</span>
                   <span class="text-purple-300">${escapeHtml(item.slot)}</span>
+                  ${phase === 'phase1' && item.p1Builds ? `<span class="text-slate-600">·</span><span class="text-[11px] text-amber-300">${escapeHtml(item.p1Builds.join(', '))}</span>` : ''}
                 </div>
                 ${item.id === 'sandworm-gloves' ? '<div class="text-[11px] text-amber-300/90">Not: Fire Demo için Mystic Rugged Armor Kit (+6 SP & +40 Armor), diğer 3 build için Minor Haste (+1% Haste).</div>' : ''}
               </div>
@@ -2627,115 +2775,222 @@
           </label>
         `;
       }).join('');
+      refreshWowhead();
     }
+    function getCompareSideData(buildId, phase) {
+      const preBuild = BUILDS.find(b => b.id === buildId) || BUILDS[0];
+      const p1Build = PHASE1_BUILDS.find(b => b.id === buildId) || PHASE1_BUILDS[0];
+      const isP1 = phase === 'phase1';
+      const dpsNum = isP1
+        ? parseFloat(String(p1Build.p1Dps).replace(',', ''))
+        : parseFloat(String(preBuild.dps).replace(',', ''));
+      const dpsStr = isP1 ? p1Build.p1Dps : preBuild.dps;
+      const phaseLabel = isP1 ? 'Phase 1' : 'Pre-Raid';
 
+      if (isP1) {
+        const slots = PHASE1_SLOTS[buildId] || [];
+        const bySlot = {};
+        slots.forEach(s => { bySlot[s.slot] = s; });
+        const ownedCount = slots.filter(isP1Owned).length;
+        return {
+          build: preBuild,
+          p1Build,
+          phase: 'phase1',
+          phaseLabel,
+          dpsNum,
+          dpsStr,
+          owned: ownedCount,
+          total: slots.length,
+          getItem: (slot) => {
+            const it = bySlot[slot];
+            if (!it) return null;
+            return {
+              ...it,
+              isP1: true,
+              owned: isP1Owned(it),
+              enchantText: it.enchant || 'Yok'
+            };
+          }
+        };
+      }
+
+      const st = getBuildStats(buildId);
+      return {
+        build: preBuild,
+        p1Build,
+        phase: 'preraid',
+        phaseLabel,
+        dpsNum,
+        dpsStr,
+        owned: st.owned,
+        total: st.total,
+        getItem: (slot) => {
+          const it = ITEMS.find(i => i.slot === slot && i.builds.includes(buildId));
+          if (!it) return null;
+          const enchantText = (it.enchantByBuild && it.enchantByBuild[buildId]) || it.enchant || 'Yok';
+          return {
+            ...it,
+            isP1: false,
+            owned: Boolean(state.ownedItems[it.id]),
+            enchantText
+          };
+        }
+      };
+    }
 
     function renderCompareTab() {
       const selA = document.getElementById('compare-build-a');
       const selB = document.getElementById('compare-build-b');
+      const phA = document.getElementById('compare-phase-a');
+      const phB = document.getElementById('compare-phase-b');
+
       if (selA && selA.options.length === 0) {
         BUILDS.forEach(b => {
           const optA = document.createElement('option');
           optA.value = b.id;
-          optA.textContent = `${b.name} (${b.dps} DPS · ${b.talents})`;
+          optA.textContent = `${b.name} (${b.talents})`;
           selA.appendChild(optA);
           const optB = document.createElement('option');
           optB.value = b.id;
-          optB.textContent = `${b.name} (${b.dps} DPS · ${b.talents})`;
+          optB.textContent = `${b.name} (${b.talents})`;
           selB.appendChild(optB);
         });
       }
       selA.value = state.compareA;
       selB.value = state.compareB;
-      document.getElementById('toggle-compare-diff-only').checked = state.compareDiffOnly;
+      if (phA) phA.value = state.comparePhaseA || 'preraid';
+      if (phB) phB.value = state.comparePhaseB || 'preraid';
+      document.getElementById('toggle-compare-diff-only').checked = Boolean(state.compareDiffOnly);
+      const missToggle = document.getElementById('toggle-compare-missing-only');
+      if (missToggle) missToggle.checked = Boolean(state.compareMissingOnly);
 
-      const buildA = BUILDS.find(b => b.id === state.compareA) || BUILDS[0];
-      const buildB = BUILDS.find(b => b.id === state.compareB) || BUILDS[1];
-      const stA = getBuildStats(buildA.id);
-      const stB = getBuildStats(buildB.id);
-      const dpsDiff = (parseFloat(buildA.dps) - parseFloat(buildB.dps)).toFixed(1);
+      const sideA = getCompareSideData(state.compareA, state.comparePhaseA || 'preraid');
+      const sideB = getCompareSideData(state.compareB, state.comparePhaseB || 'preraid');
+
+      const dpsDiff = (sideA.dpsNum - sideB.dpsNum).toFixed(1);
+      const labelA = `${sideA.build.short} (${sideA.phaseLabel})`;
+      const labelB = `${sideB.build.short} (${sideB.phaseLabel})`;
       const dpsLead = parseFloat(dpsDiff) > 0
-        ? `${buildA.short} +${dpsDiff} DPS önde`
-        : (parseFloat(dpsDiff) < 0 ? `${buildB.short} +${Math.abs(parseFloat(dpsDiff)).toFixed(1)} DPS önde` : 'Eşit Sim DPS');
+        ? `${labelA} +${dpsDiff} DPS önde`
+        : (parseFloat(dpsDiff) < 0 ? `${labelB} +${Math.abs(parseFloat(dpsDiff)).toFixed(1)} DPS önde` : 'Eşit Sim DPS');
 
       let sameSlots = 0;
       let diffSlots = 0;
+      let enchantDiffCount = 0;
+      let missingForB = 0;
+
       const rows = SLOTS_ORDER.map(slot => {
-        const itemA = ITEMS.find(i => i.slot === slot && i.builds.includes(buildA.id));
-        const itemB = ITEMS.find(i => i.slot === slot && i.builds.includes(buildB.id));
-        const same = itemA && itemB && itemA.id === itemB.id;
-        if (same) sameSlots++; else diffSlots++;
-        return { slot, itemA, itemB, same };
+        const itemA = sideA.getItem(slot);
+        const itemB = sideB.getItem(slot);
+        const sameItem = Boolean(itemA && itemB && itemA.name === itemB.name);
+        const sameBothEmpty = !itemA && !itemB;
+        const enchantDiff = sameItem && (itemA.enchantText !== itemB.enchantText);
+        if (sameItem || sameBothEmpty) {
+          sameSlots++;
+          if (enchantDiff) enchantDiffCount++;
+        } else {
+          diffSlots++;
+        }
+        if (itemB && !itemB.owned) missingForB++;
+        return { slot, itemA, itemB, sameItem, sameBothEmpty, enchantDiff };
       });
 
       document.getElementById('compare-summary-banner').innerHTML = `
         <div class="rounded-xl p-3 bg-obsidian/70 border border-borderDark/80">
           <div class="text-[11px] text-slate-400">Sim DPS Farkı</div>
           <div class="text-sm font-bold text-white mt-0.5">${escapeHtml(dpsLead)}</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(buildA.short)}: <strong class="text-purple-300">${buildA.dps}</strong> · ${escapeHtml(buildB.short)}: <strong class="text-amber-300">${buildB.dps}</strong></div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(labelA)}: <strong class="text-purple-300">${escapeHtml(sideA.dpsStr)}</strong> · ${escapeHtml(labelB)}: <strong class="text-amber-300">${escapeHtml(sideB.dpsStr)}</strong></div>
         </div>
         <div class="rounded-xl p-3 bg-obsidian/70 border border-borderDark/80">
-          <div class="text-[11px] text-slate-400">Ortak vs Farklı Slot</div>
-          <div class="text-sm font-bold text-white mt-0.5">${sameSlots} Ortak · <span class="text-amber-300">${diffSlots} Farklı</span></div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Hazırlık: ${escapeHtml(buildA.short)} ${stA.owned}/16 · ${escapeHtml(buildB.short)} ${stB.owned}/16</div>
+          <div class="text-[11px] text-slate-400">Slot &amp; Hazırlık (${SLOTS_ORDER.length} Slot)</div>
+          <div class="text-sm font-bold text-white mt-0.5">${sameSlots} Ortak · <span class="text-amber-300">${diffSlots} Farklı</span>${enchantDiffCount ? ` <span class="text-[11px] font-semibold text-sky-300">(${enchantDiffCount} enchant farkı)</span>` : ''}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(sideA.build.short)}: <strong class="text-purple-300">${sideA.owned}/${sideA.total}</strong> · ${escapeHtml(sideB.build.short)}: <strong class="text-amber-300">${sideB.owned}/${sideB.total}</strong></div>
         </div>
         <div class="rounded-xl p-3 bg-obsidian/70 border border-borderDark/80">
-          <div class="text-[11px] text-slate-400">Pet &amp; Sacrifice Farkı</div>
-          <div class="text-[11px] font-semibold text-purple-300 mt-0.5 truncate">${escapeHtml(buildA.short)}: ${escapeHtml(buildA.pet.badge)}</div>
-          <div class="text-[11px] font-semibold text-amber-300 mt-0.5 truncate">${escapeHtml(buildB.short)}: ${escapeHtml(buildB.pet.badge)}</div>
+          <div class="text-[11px] text-slate-400">Build B Geçiş Maliyeti &amp; Pet</div>
+          <div class="text-sm font-bold ${missingForB === 0 ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">${missingForB === 0 ? `${escapeHtml(labelB)} hazır!` : `${escapeHtml(labelB)} için ${missingForB} eksik parça`}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(sideA.build.short)}: ${escapeHtml(sideA.build.pet.badge)} · ${escapeHtml(sideB.build.short)}: ${escapeHtml(sideB.build.pet.badge)}</div>
         </div>
       `;
 
-      const visibleRows = state.compareDiffOnly ? rows.filter(r => !r.same) : rows;
+      let visibleRows = rows.filter(r => !r.sameBothEmpty);
+      if (state.compareDiffOnly) {
+        visibleRows = visibleRows.filter(r => !r.sameItem || r.enchantDiff);
+      }
+      if (state.compareMissingOnly) {
+        visibleRows = visibleRows.filter(r => (r.itemA && !r.itemA.owned) || (r.itemB && !r.itemB.owned));
+      }
+
       const listEl = document.getElementById('compare-slots-list');
       if (visibleRows.length === 0) {
-        listEl.innerHTML = `<div class="glass-card rounded-xl p-8 text-center text-sm text-slate-400">İki build tüm slotlarda aynı itemleri kullanıyor.</div>`;
+        listEl.innerHTML = `<div class="glass-card rounded-xl p-8 text-center text-sm text-slate-400">Seçili filtrelere uyan slot farkı bulunamadı.</div>`;
         return;
       }
 
-      const renderCell = (item, build, accentClass) => {
-        if (!item) return `<div class="text-xs text-slate-500">—</div>`;
-        const owned = Boolean(state.ownedItems[item.id]);
-        const enchant = (item.enchantByBuild && item.enchantByBuild[build.id]) || item.enchant;
-        const upInfo = (BUILD_UPGRADES[build.id] || {})[item.slot];
+      const p1SrcBadge = {
+        hyjal: '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Hyjal</span>',
+        raid: '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Raid</span>',
+        preraid: '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Pre-Raid Ortak</span>'
+      };
+
+      const renderCell = (item, side, slot, accentClass) => {
+        if (!item) {
+          const mh = side.getItem('Main Hand');
+          const twoHandNote = (slot === 'Off Hand' && mh)
+            ? `2H Silah (${escapeHtml(mh.name)}) — Off Hand boş`
+            : 'Bu aşamada boş';
+          return `<div class="p-2.5 rounded-lg border border-dashed border-borderDark/80 bg-obsidian/60 text-xs text-slate-400 flex items-center">${twoHandNote}</div>`;
+        }
+        const owned = item.owned;
+        const badgeHtml = item.isP1
+          ? (p1SrcBadge[item.srcCat] || p1SrcBadge.raid)
+          : categoryBadgeHtml(item.category);
+        const upInfo = !item.isP1 ? (BUILD_UPGRADES[side.build.id] || {})[item.slot] : null;
         const up = upInfo ? UPGRADES[upInfo.upgradeId] : null;
+        const checkboxAttr = item.isP1
+          ? `data-toggle-p1-direct="${escapeHtml(item.id)}" data-p1-build-ref="${escapeHtml(side.build.id)}"`
+          : `data-toggle-item="${escapeHtml(item.id)}"`;
+
         return `
           <label class="flex items-start gap-2.5 p-2.5 rounded-lg border cursor-pointer transition ${
             owned ? 'bg-emerald-950/25 border-emerald-500/35' : 'bg-obsidian/65 border-borderDark/80 hover:border-purple-500/40'
           }">
-            <input type="checkbox" data-toggle-item="${item.id}" ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
+            <input type="checkbox" ${checkboxAttr} ${owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
             <div class="min-w-0 flex-1 space-y-0.5">
               <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[10px] font-bold ${accentClass}">${escapeHtml(build.short)}</span>
-                ${categoryBadgeHtml(item.category)}
+                <span class="text-[10px] font-bold ${accentClass}">${escapeHtml(side.build.short)} · ${escapeHtml(side.phaseLabel)}</span>
+                ${badgeHtml}
               </div>
-              <div class="text-xs sm:text-sm font-semibold">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
+              <div class="text-xs sm:text-sm font-semibold">${item.itemId ? wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '') : escapeHtml(item.name)}</div>
               <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.source)}</div>
-              ${enchant !== 'Yok' ? `<div class="text-[10px] text-emerald-300/90 truncate">Enchant: ${escapeHtml(enchant)}</div>` : ''}
+              ${item.enchantText !== 'Yok' ? `<div class="text-[10px] text-emerald-300/90 truncate">Enchant: ${escapeHtml(item.enchantText)}</div>` : ''}
               ${up ? `<div class="text-[10px] text-amber-300/90 truncate">▲ Max BiS: ${escapeHtml(up.name)} (${escapeHtml(upInfo.dps)})</div>` : ''}
             </div>
           </label>
         `;
       };
 
-      listEl.innerHTML = visibleRows.map(r => `
-        <div class="glass-card rounded-xl p-3 space-y-2 ${r.same ? '' : 'border-amber-500/30'}">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-white">${escapeHtml(r.slot)}</span>
-            ${
-              r.same
-                ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Ortak Item</span>'
-                : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Farklı Seçim</span>'
-            }
+      listEl.innerHTML = visibleRows.map(r => {
+        const statusBadge = r.sameItem
+          ? (r.enchantDiff
+              ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Aynı Item · Enchant Farkı</span>'
+              : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Ortak Item</span>')
+          : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Farklı Seçim</span>';
+        return `
+          <div class="glass-card rounded-xl p-3 space-y-2 ${r.sameItem && !r.enchantDiff ? '' : 'border-amber-500/30'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white">${escapeHtml(r.slot)}</span>
+              ${statusBadge}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${renderCell(r.itemA, sideA, r.slot, 'text-purple-300')}
+              ${renderCell(r.itemB, sideB, r.slot, 'text-amber-300')}
+            </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            ${renderCell(r.itemA, buildA, 'text-purple-300')}
-            ${renderCell(r.itemB, buildB, 'text-amber-300')}
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+      refreshWowhead();
     }
-
     function isP1Owned(item) {
       if (item.linkedItemId) return Boolean(state.ownedItems[item.linkedItemId] || state.ownedP1[item.id]);
       if (item.linkedUpgradeId) return Boolean(state.ownedUpgrades[item.linkedUpgradeId] || state.ownedP1[item.id]);
@@ -3092,8 +3347,11 @@
       const payload = JSON.stringify({
         ownedItems: state.ownedItems,
         ownedUpgrades: state.ownedUpgrades,
+        ownedP1: state.ownedP1 || {},
+        realDeducted: state.realDeducted || {},
         enchantedItems: state.enchantedItems,
         dailyDone: state.dailyDone,
+        dailyBuildFilter: state.dailyBuildFilter || 'all',
         totalRuns: state.totalRuns,
         reals: state.reals
       }, null, 2);
@@ -3142,8 +3400,11 @@
         if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
         state.ownedItems = parsed.ownedItems && typeof parsed.ownedItems === 'object' ? parsed.ownedItems : {};
         state.ownedUpgrades = parsed.ownedUpgrades && typeof parsed.ownedUpgrades === 'object' ? parsed.ownedUpgrades : {};
+        state.ownedP1 = parsed.ownedP1 && typeof parsed.ownedP1 === 'object' ? parsed.ownedP1 : {};
+        state.realDeducted = parsed.realDeducted && typeof parsed.realDeducted === 'object' ? parsed.realDeducted : {};
         state.enchantedItems = parsed.enchantedItems && typeof parsed.enchantedItems === 'object' ? parsed.enchantedItems : {};
         state.dailyDone = parsed.dailyDone && typeof parsed.dailyDone === 'object' ? parsed.dailyDone : {};
+        if (parsed.dailyBuildFilter) state.dailyBuildFilter = parsed.dailyBuildFilter;
         state.totalRuns = parsed.totalRuns && typeof parsed.totalRuns === 'object' ? parsed.totalRuns : {};
         state.reals = Number.isFinite(Number(parsed.reals)) ? Math.max(0, Math.floor(Number(parsed.reals))) : 0;
         saveState();
@@ -3267,7 +3528,8 @@
       const summary = [
         '**WoW Forever · Warlock BiS Durumu**',
         '```',
-        `Toplam BiS     : ${ownedCount}/${ITEMS.length} (${Math.round((ownedCount / ITEMS.length) * 100)}%)`,
+        `Pre-Raid BiS   : ${ownedCount}/${ITEMS.length} (${Math.round((ownedCount / ITEMS.length) * 100)}%)`,
+        (() => { const pb = PHASE1_BUILDS.find(b => b.id === state.selectedP1Build) || PHASE1_BUILDS[0]; const ps = PHASE1_SLOTS[pb.id] || []; const pd = ps.filter(isP1Owned).length; return `Phase 1 Raid   : ${pd}/${ps.length} (${pb.short})`; })(),
         `Bugünkü Zindan : ${dailyCount}/${DUNGEONS.length}`,
         `Enchant        : ${enchCount}/${ENCHANTABLE_ITEMS.length}`,
         `Undermine Real : ${state.reals}`,
@@ -3309,17 +3571,79 @@
       renderCompareTab();
       refreshWowhead();
     });
+    document.getElementById('compare-phase-a').addEventListener('change', (e) => {
+      state.comparePhaseA = e.target.value;
+      saveState();
+      renderCompareTab();
+    });
+    document.getElementById('compare-phase-b').addEventListener('change', (e) => {
+      state.comparePhaseB = e.target.value;
+      saveState();
+      renderCompareTab();
+    });
     document.getElementById('btn-swap-compare').addEventListener('click', () => {
       const tmp = state.compareA;
       state.compareA = state.compareB;
       state.compareB = tmp;
+      const tmpP = state.comparePhaseA;
+      state.comparePhaseA = state.comparePhaseB;
+      state.comparePhaseB = tmpP;
+      saveState();
       renderCompareTab();
-      refreshWowhead();
     });
     document.getElementById('toggle-compare-diff-only').addEventListener('change', (e) => {
       state.compareDiffOnly = e.target.checked;
+      saveState();
       renderCompareTab();
-      refreshWowhead();
+    });
+    document.getElementById('toggle-compare-missing-only').addEventListener('change', (e) => {
+      state.compareMissingOnly = e.target.checked;
+      saveState();
+      renderCompareTab();
+    });
+    document.addEventListener('click', (e) => {
+      const presetBtn = e.target.closest('[data-compare-preset]');
+      if (presetBtn) {
+        const mode = presetBtn.dataset.comparePreset;
+        if (mode === 'pre-vs-pre') {
+          state.comparePhaseA = 'preraid';
+          state.comparePhaseB = 'preraid';
+        } else if (mode === 'p1-vs-p1') {
+          state.comparePhaseA = 'phase1';
+          state.comparePhaseB = 'phase1';
+        } else if (mode === 'upgrade-path') {
+          state.compareB = state.compareA;
+          state.comparePhaseA = 'preraid';
+          state.comparePhaseB = 'phase1';
+        }
+        saveState();
+        renderCompareTab();
+        return;
+      }
+      const enchPhaseBtn = e.target.closest('[data-enchant-phase-pill]');
+      if (enchPhaseBtn) {
+        state.enchantPhase = enchPhaseBtn.dataset.enchantPhasePill;
+        saveState();
+        renderEnchantsTab();
+        return;
+      }
+      const buildPhaseBtn = e.target.closest('[data-build-detail-phase]');
+      if (buildPhaseBtn) {
+        state.buildDetailPhase = buildPhaseBtn.dataset.buildDetailPhase;
+        saveState();
+        renderBuildsTab();
+        return;
+      }
+    });
+    document.addEventListener('change', (e) => {
+      const p1Cb = e.target.closest('[data-toggle-p1-direct]');
+      if (p1Cb) {
+        const p1Id = p1Cb.dataset.toggleP1Direct;
+        const bRef = p1Cb.dataset.p1BuildRef;
+        const list = PHASE1_SLOTS[bRef] || [];
+        const found = list.find(x => x.id === p1Id);
+        if (found) toggleP1Owned(found);
+      }
     });
 
     // Keyboard shortcuts: 1-5 tabs, / search, Esc close modals
