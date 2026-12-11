@@ -401,9 +401,9 @@
     <!-- TAB 1: DAILY 7 DUNGEONS -->
     <section id="panel-daily" class="space-y-4">
       <div id="daily-smart-hint" class="glass-card rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs border-purple-500/25"></div>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
-        <p>Her zindanı döndüğünde <strong class="text-slate-200">Bugün İşaretle</strong> butonuna bas; düşen itemleri doğrudan kart üzerinden tikle.</p>
-        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-300">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs text-slate-400">
+        <div id="daily-build-filter-bar" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Günlük zindan build filtresi"></div>
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-300 shrink-0">
           <input id="toggle-hide-completed-dungeons" type="checkbox" class="rounded border-borderDark bg-obsidian text-purple-500 focus:ring-purple-500/40" />
           <span>Bugün dönülenleri alta al</span>
         </label>
@@ -1532,6 +1532,7 @@
         totalRuns: {},
         reals: 0,
         sortDoneLast: false,
+        dailyBuildFilter: 'all',
         activeTab: 'daily',
         filterCategory: 'all',
         filterBuild: 'all',
@@ -1609,6 +1610,7 @@
           totalRuns: parsed.totalRuns && typeof parsed.totalRuns === 'object' ? parsed.totalRuns : {},
           reals: Number.isFinite(Number(parsed.reals)) ? Math.max(0, Math.floor(Number(parsed.reals))) : 0,
           sortDoneLast: Boolean(parsed.sortDoneLast),
+          dailyBuildFilter: typeof parsed.dailyBuildFilter === 'string' ? parsed.dailyBuildFilter : 'all',
           theme: parsed.theme === 'light' ? 'light' : 'dark'
         };
       } catch (e) {
@@ -1630,6 +1632,7 @@
           totalRuns: state.totalRuns,
           reals: state.reals,
           sortDoneLast: state.sortDoneLast,
+          dailyBuildFilter: state.dailyBuildFilter,
           theme: state.theme
         }));
       } catch (e) {
@@ -1877,35 +1880,75 @@
       document.getElementById('panel-phase1').classList.toggle('hidden', state.activeTab !== 'phase1');
     }
 
+    function getDungeonItemsForFilter(d, buildFilter) {
+      if (!buildFilter || buildFilter === 'all') return d.itemIds;
+      return d.itemIds.filter(id => {
+        const it = ITEM_MAP[id];
+        return it && it.builds.includes(buildFilter);
+      });
+    }
+
     function renderDailyDungeons() {
       const grid = document.getElementById('daily-dungeons-grid');
       const toggle = document.getElementById('toggle-hide-completed-dungeons');
       toggle.checked = state.sortDoneLast;
 
+      const buildFilter = state.dailyBuildFilter || 'all';
+      const filterBar = document.getElementById('daily-build-filter-bar');
+      if (filterBar) {
+        const opts = [
+          { id: 'all', label: `Tümü (${DUNGEONS.length} Zindan)` },
+          ...BUILDS.map(b => {
+            const cnt = DUNGEONS.filter(d => getDungeonItemsForFilter(d, b.id).length > 0).length;
+            return { id: b.id, label: `${b.short} (${cnt})` };
+          })
+        ];
+        filterBar.innerHTML = opts.map(o => {
+          const active = buildFilter === o.id;
+          return `<button type="button" data-daily-build="${o.id}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${active ? 'bg-purple-600/25 border-purple-400/60 text-white shadow-sm' : 'bg-obsidian/70 border-borderDark text-slate-400 hover:text-slate-200 hover:border-slate-600'}">${escapeHtml(o.label)}</button>`;
+        }).join('');
+        filterBar.querySelectorAll('[data-daily-build]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.dailyBuildFilter = btn.dataset.dailyBuild;
+            saveState();
+            renderDailyDungeons();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+            refreshWowhead();
+          });
+        });
+      }
+
+      const visibleDungeons = DUNGEONS
+        .map(d => ({ ...d, filteredItemIds: getDungeonItemsForFilter(d, buildFilter) }))
+        .filter(d => buildFilter === 'all' || d.filteredItemIds.length > 0);
+
+      const activeBuildObj = BUILDS.find(b => b.id === buildFilter);
+      const scopeLabel = activeBuildObj ? `${activeBuildObj.name} için ` : '';
+
       const hintEl = document.getElementById('daily-smart-hint');
       if (hintEl) {
-        const undone = DUNGEONS.filter(d => !state.dailyDone[d.id]);
+        const undone = visibleDungeons.filter(d => !state.dailyDone[d.id]);
         if (undone.length === 0) {
           hintEl.innerHTML = `
             <div class="flex items-center gap-2 text-emerald-300 font-semibold">
               <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
-              <span>Bugünkü 7 zindanın tamamı dönüldü! Yarın için <strong>Yeni Gün</strong> butonunu kullanabilirsin.</span>
+              <span>${escapeHtml(scopeLabel)}Bugünkü ${visibleDungeons.length} zindanın tamamı dönüldü! Yarın için <strong>Yeni Gün</strong> butonunu kullanabilirsin.</span>
             </div>
-            <span class="text-[11px] text-slate-400">7/7 Tamamlandı</span>
+            <span class="text-[11px] text-slate-400">${visibleDungeons.length}/${visibleDungeons.length} Tamamlandı</span>
           `;
         } else {
           const ranked = [...undone].sort((a, b) => {
-            const ma = a.itemIds.filter(id => !state.ownedItems[id]).length;
-            const mb = b.itemIds.filter(id => !state.ownedItems[id]).length;
+            const ma = a.filteredItemIds.filter(id => !state.ownedItems[id]).length;
+            const mb = b.filteredItemIds.filter(id => !state.ownedItems[id]).length;
             if (mb !== ma) return mb - ma;
             return a.priority - b.priority;
           });
           const best = ranked[0];
-          const bestMissing = best.itemIds.filter(id => !state.ownedItems[id]).length;
+          const bestMissing = best.filteredItemIds.filter(id => !state.ownedItems[id]).length;
           hintEl.innerHTML = `
             <div class="flex items-center gap-2 text-slate-200">
               <i data-lucide="compass" class="w-4 h-4 text-purple-400 shrink-0"></i>
-              <span>Önerilen sıradaki zindan: <strong class="text-white">${escapeHtml(best.name)}</strong> ${
+              <span>${escapeHtml(scopeLabel)}Önerilen sıradaki zindan: <strong class="text-white">${escapeHtml(best.name)}</strong> ${
                 bestMissing > 0
                   ? `<span class="text-amber-300">(${bestMissing} eksik BiS düşüyor)</span>`
                   : `<span class="text-emerald-300">(Real farmı için açık)</span>`
@@ -1916,22 +1959,26 @@
         }
       }
 
-      const sorted = [...DUNGEONS].sort((a, b) => {
+      const sorted = [...visibleDungeons].sort((a, b) => {
         if (state.sortDoneLast) {
           const da = state.dailyDone[a.id] ? 1 : 0;
           const db = state.dailyDone[b.id] ? 1 : 0;
           if (da !== db) return da - db;
         }
+        const ma = a.filteredItemIds.filter(id => !state.ownedItems[id]).length;
+        const mb = b.filteredItemIds.filter(id => !state.ownedItems[id]).length;
+        if (buildFilter !== 'all' && mb !== ma) return mb - ma;
         return a.priority - b.priority;
       });
 
-      grid.innerHTML = sorted.map(d => {
+      grid.innerHTML = sorted.map((d, idx) => {
         const doneToday = Boolean(state.dailyDone[d.id]);
         const runs = state.totalRuns[d.id] || 0;
-        const missingCount = d.itemIds.filter(id => !state.ownedItems[id]).length;
+        const missingCount = d.filteredItemIds.filter(id => !state.ownedItems[id]).length;
         const allLootDone = missingCount === 0;
+        const displayOrder = buildFilter === 'all' ? d.priority : (idx + 1);
 
-        const itemsHtml = d.itemIds.map(itemId => {
+        const itemsHtml = d.filteredItemIds.map(itemId => {
           const item = ITEM_MAP[itemId];
           const owned = Boolean(state.ownedItems[itemId]);
           const buildCountLabel = item.builds.length === 5 ? '5/5 Ortak' : `${item.builds.length}/5 Build`;
@@ -1965,7 +2012,7 @@
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold">${d.priority}</span>
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold">${displayOrder}</span>
                     <h3 class="text-base font-bold text-white">${escapeHtml(d.name)}</h3>
                     ${
                       allLootDone
