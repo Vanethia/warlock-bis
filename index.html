@@ -269,7 +269,7 @@
           Warlock Pre-Raid BiS & Günlük Farm Takipçisi
         </h1>
         <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          5 build için 24 Realistic BiS, Max BiS yükseltmeleri, talent ağaçları ve günlük 7 zindan rotası.
+          5 build için 26 Realistic BiS, Max BiS yükseltmeleri, talent ağaçları ve günlük 7 zindan rotası.
         </p>
       </div>
       <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 shrink-0">
@@ -310,7 +310,7 @@
         </div>
         <div class="flex items-baseline gap-2">
           <span id="kpi-items-count" class="text-2xl sm:text-3xl font-bold text-white">0</span>
-          <span class="text-sm text-slate-400">/ 24 tekil item</span>
+          <span class="text-sm text-slate-400">/ 26 tekil item</span>
         </div>
         <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden">
           <div id="kpi-items-bar" class="progress-bar-fill h-full bg-gradient-to-r from-purple-500 to-emerald-400 rounded-full" style="width: 0%"></div>
@@ -370,26 +370,31 @@
 
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-1.5 p-1 rounded-xl bg-surface border border-borderDark overflow-x-auto" role="tablist">
-      <button data-tab="daily" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="daily" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="calendar-check" class="w-4 h-4"></i>
         <span>Günlük 7 Zindan</span>
       </button>
-      <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="list-checks" class="w-4 h-4"></i>
-        <span>24 BiS Item</span>
+        <span>26 BiS Item</span>
       </button>
-      <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="layers" class="w-4 h-4"></i>
         <span>Build & Talentler</span>
       </button>
-      <button data-tab="compare" type="button" role="tab" class="tab-btn flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="compare" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="git-compare-arrows" class="w-4 h-4"></i>
         <span>Karşılaştır</span>
       </button>
-      <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="sparkles" class="w-4 h-4"></i>
         <span>Enchant Takibi</span>
-        <span id="tab-enchant-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black/25">0/13</span>
+        <span id="tab-enchant-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black/25">0/15</span>
+      </button>
+      <button data-tab="phase1" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+        <i data-lucide="crown" class="w-4 h-4"></i>
+        <span>Phase 1 Raid</span>
+        <span id="tab-p1-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300">0/16</span>
       </button>
     </nav>
 
@@ -406,7 +411,7 @@
       <div id="daily-dungeons-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- TAB 2: ALL 24 ITEMS -->
+    <!-- TAB 2: ALL 26 ITEMS -->
     <section id="panel-items" class="hidden space-y-4">
       <div class="glass-card rounded-xl p-3.5 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
@@ -416,7 +421,7 @@
           </div>
           <div class="sm:col-span-4">
             <select id="filter-build" aria-label="Build filtresi" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500/50">
-              <option value="all">Tüm Build'ler (24 Item)</option>
+              <option value="all">Tüm Build'ler (26 Item)</option>
             </select>
           </div>
           <div class="sm:col-span-3">
@@ -483,10 +488,52 @@
       <div id="enchants-list" class="space-y-2"></div>
     </section>
 
+    <!-- TAB 6: PHASE 1 RAID BIS -->
+    <section id="panel-phase1" class="hidden space-y-4" role="tabpanel">
+      <div class="rounded-xl bg-surface border border-amber-500/30 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                <i data-lucide="crown" class="w-3 h-3"></i> Phase 1 Raid BiS
+              </span>
+              <span class="text-xs text-slate-400">Barrow Deeps · Onyxia's Lair · Hyjal Summit</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-1">Phase 1 Raid BiS Takibi (5 Build)</h2>
+          </div>
+          <div id="p1-sync-note" class="text-xs text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-2.5 py-1.5">
+            Pre-Raid ile ortak parçalar (Robe of the Void, Royal Seal, Weakness Analyzer vb.) otomatik senkronize edilir.
+          </div>
+        </div>
+        <div id="p1-builds-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="p1-search" type="text" placeholder="Phase 1 item, boss veya raid ara..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50" />
+        </div>
+        <select id="p1-source-filter" class="px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500/50">
+          <option value="all">Kaynak: Tümü</option>
+          <option value="hyjal">Hyjal Summit</option>
+          <option value="raid">Raid / Onyxia</option>
+          <option value="preraid">Pre-Raid / Craft / Satıcı</option>
+        </select>
+        <select id="p1-status-filter" class="px-3 py-2 rounded-lg bg-obsidian border border-borderDark text-xs sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500/50">
+          <option value="all">Durum: Tümü</option>
+          <option value="missing">Eksik</option>
+          <option value="owned">Elde Edildi</option>
+        </select>
+      </div>
+
+      <div id="p1-build-header" class="flex flex-wrap items-center justify-between gap-2 px-1"></div>
+      <div id="p1-items-list" class="space-y-2"></div>
+    </section>
+
     <!-- Footer -->
     <footer class="pt-4 border-t border-borderDark/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span>Veri kaynağı: <a href="https://xnwlk.github.io/BIS/#all-builds" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline font-medium">XNWLK Pre-Raid BiS</a> &amp; <a href="https://xnwlk.github.io/WarlockSIM/" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline font-medium">WarlockSIM</a> (5 Aralık 2026)</span>
+        <span>Veri kaynağı: <a href="https://xnwlk.github.io/BIS/#all-builds" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline font-medium">XNWLK Pre-Raid BiS</a> &amp; <a href="https://xnwlk.github.io/WarlockSIM/" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline font-medium">WarlockSIM</a> (11 Aralık 2026)</span>
         <span class="hidden sm:inline text-slate-600">·</span>
         <span>Topluluk yapımı takip aracı · Blizzard Entertainment ile resmi bağı yoktur.</span>
       </div>
@@ -548,53 +595,53 @@
 
     const BUILDS = [
       {
-        id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '955.8', talents: '35/11/5', color: 'purple',
+        id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '963.7', p1Dps: '1,040.9', race: 'Orc', talents: '35/11/5', color: 'purple',
         pet: {
           mode: 'sacrifice',
           badge: 'Sac: Imp (+15% Shadow)',
           petOut: 'Yok (Aktif pet yok)',
           sacrificed: 'Imp (+15% Shadow Damage)',
-          breakdown: ['Demonic Sacrifice (1/1) aktif — Pet hasarı: %0']
+          breakdown: ['Demonic Sacrifice (1/1) aktif — Pet hasarı: %0', 'Phase 1 Raid Sim: 1,040.9 DPS (+77.2)']
         }
       },
       {
-        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '942.2', talents: '2/31/18', color: 'orange',
-        pet: {
-          mode: 'both',
-          badge: 'Pet: Imp · Sac: Succubus (+15% Fire)',
-          petOut: 'Imp (Aktif)',
-          sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Firebolt (Imp): %12.4 · 116.8 DPS', 'Demonic Brand (Pet Bonusu): %9.1 · 85.3 DPS']
-        }
-      },
-      {
-        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '931.9', talents: '2/31/18', color: 'violet',
+        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '956.6', p1Dps: '1,058.1', race: 'Orc', talents: '2/31/18', color: 'violet',
         pet: {
           mode: 'both',
           badge: 'Pet: Succubus · Sac: Imp (+15% Shadow)',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Imp (+15% Shadow Damage)',
-          breakdown: ['Demonic Brand (Pet Bonusu): %10.3 · 95.6 DPS', 'Pet Melee: %7.6 · 71.1 DPS', 'Lash of Pain: %1.7 · 15.4 DPS']
+          breakdown: ['Sageblade (Revelation) + Book of the Dead ile +24.7 DPS sıçrama', 'Phase 1 Raid Sim: 1,058.1 DPS (+101.5)']
         }
       },
       {
-        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '904.1', talents: '18/0/33', color: 'amber',
+        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '945.8', p1Dps: '1,038.4', race: 'Orc', talents: '2/31/18', color: 'orange',
+        pet: {
+          mode: 'both',
+          badge: 'Pet: Imp · Sac: Succubus (+15% Fire)',
+          petOut: 'Imp (Aktif)',
+          sacrificed: 'Succubus (+15% Fire Damage)',
+          breakdown: ['Pet: Imp + Sac: Succubus (+15% Fire)', 'Phase 1 Raid Sim: 1,038.4 DPS (+92.6)']
+        }
+      },
+      {
+        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '908.4', p1Dps: '1,008.4', race: 'Orc', talents: '18/0/33', color: 'amber',
         pet: {
           mode: 'active',
           badge: 'Pet: Succubus',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Yok (Demonology 0 puan)',
-          breakdown: ['Pet Melee: %6.8 · 61.8 DPS', 'Lash of Pain: %0.9 · 8.0 DPS']
+          breakdown: ['11 Aralık siminde en iyi ırk Orc oldu', 'Phase 1 Raid Sim: 1,008.4 DPS (+100.0)']
         }
       },
       {
-        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '883.9', talents: '8/11/32', color: 'rose',
+        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '887.3', p1Dps: '989.2', race: 'Gnome', talents: '8/11/32', color: 'rose',
         pet: {
           mode: 'sacrifice',
           badge: 'Sac: Succubus (+15% Fire)',
           petOut: 'Yok (Aktif pet yok)',
           sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Demonic Sacrifice (1/1) aktif — Pet hasarı: %0']
+          breakdown: ['Demonic Sacrifice (1/1) aktif — Pet hasarı: %0', 'Phase 1 Raid Sim: 989.2 DPS (+101.9)']
         }
       }
     ];
@@ -606,7 +653,7 @@
 
     const SLOTS_ORDER = [
       'Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist',
-      'Legs', 'Feet', 'Finger 1', 'Finger 2', 'Trinket 1', 'Trinket 2', 'Main Hand', 'Wand'
+      'Legs', 'Feet', 'Finger 1', 'Finger 2', 'Trinket 1', 'Trinket 2', 'Main Hand', 'Off Hand', 'Wand'
     ];
 
     const ITEMS = [
@@ -688,7 +735,7 @@
         dungeonId: 'dm',
         source: 'Dire Maul — Harnessing Shadows görevi',
         enchant: 'Yok',
-        note: "Fire Demo ve Incin. Pandemic için Max BiS: Zarla's Snack Pouch (+0.6 DPS)",
+        note: "Fire Demo için Max BiS: Zarla's Snack Pouch (+0.6 DPS)",
         builds: ALL_BUILD_IDS
       },
       {
@@ -705,18 +752,48 @@
         builds: ALL_BUILD_IDS
       },
       {
-        id: 'headmasters-charge',
-        itemId: 13937,
+        id: 'sageblade',
+        itemId: 22383,
         quality: 'epic',
-        name: "Headmaster's Charge",
+        name: 'Sageblade',
         slot: 'Main Hand',
-        category: 'dungeon',
-        dungeonId: 'scholo',
-        source: 'Scholomance — Darkmaster Gandling',
-        enchant: '+65 Spell Power',
+        category: 'crafted',
+        dungeonId: null,
+        source: 'Blacksmithing Üretimi (BoE)',
+        enchant: '+30 Spell Power',
         enchantSource: 'enchanting',
-        enchantFormula: 'Enchant 2H Weapon - Spellblasting',
+        enchantFormula: 'Enchant Weapon - Spell Power (Shadow Demo: Revelation)',
+        enchantByBuild: { 'shadow-demo': 'Revelation' },
+        note: "11 Aralık güncellemesi · Shadow Demo: Revelation, diğer 4 build: +30 SP (Headmaster's Charge artık alternatif)",
         builds: ALL_BUILD_IDS
+      },
+      {
+        id: 'book-of-the-dead',
+        itemId: 13353,
+        quality: 'epic',
+        name: 'Book of the Dead',
+        slot: 'Off Hand',
+        category: 'dungeon',
+        dungeonId: 'strat',
+        source: 'Stratholme — Grand Crusader Dathrohan / Balnazzar',
+        enchant: '+6 Intellect and +5 Spirit',
+        enchantSource: 'enchanting',
+        enchantFormula: 'Enchant Off-Hand (+6 Intellect and +5 Spirit)',
+        builds: SHADOW_PAIR_IDS
+      },
+      {
+        id: 'therazanes-touch',
+        itemId: 19315,
+        quality: 'epic',
+        name: "Therazane's Touch",
+        slot: 'Off Hand',
+        category: 'vendor',
+        dungeonId: null,
+        source: 'Alterac Valley Satıcısı (Exalted)',
+        enchant: '+6 Intellect and +5 Spirit',
+        enchantSource: 'enchanting',
+        enchantFormula: 'Enchant Off-Hand (+6 Intellect and +5 Spirit)',
+        builds: FIRE_INCIN_IDS
       },
 
       // 16 Variable Slot Items (8 slots x 2 items)
@@ -938,12 +1015,12 @@
 
     const DUNGEONS = [
       {
-        id: 'scholo',
-        name: 'Scholomance',
+        id: 'strat',
+        name: 'Stratholme',
         priority: 1,
-        bosses: 'Darkmaster Gandling (+ bonus Vectus)',
-        tip: 'Tek boss 3 farklı BiS düşürüyor; en verimli günlük koşu.',
-        itemIds: ['headmasters-charge', 'bonecreeper-stylus', 'don-mauricio']
+        bosses: 'Dathrohan/Balnazzar · Cannon Master Willey · The Unforgiven · Skul',
+        tip: 'Live tarafı Book of the Dead (Off-Hand) + Neck, giriş tarafı Wrist, nadir boss Skul ise Wand düşürür; 4 BiS ile 1 numara.',
+        itemIds: ['book-of-the-dead', 'nacreous-shell', 'tearfall-bracers', 'skuls-ghastly-touch']
       },
       {
         id: 'ubrs',
@@ -954,12 +1031,12 @@
         itemIds: ['spellweavers-turban', 'rune-band', 'leggings-of-torment']
       },
       {
-        id: 'strat',
-        name: 'Stratholme',
+        id: 'scholo',
+        name: 'Scholomance',
         priority: 3,
-        bosses: 'Cannon Master Willey · The Unforgiven · Skul',
-        tip: 'Live tarafı Neck, giriş tarafı Wrist ve nadir boss Skul ise Wand düşürür.',
-        itemIds: ['nacreous-shell', 'tearfall-bracers', 'skuls-ghastly-touch']
+        bosses: 'Darkmaster Gandling (+ bonus Vectus)',
+        tip: "Wand + Ring (Gandling) ve Max BiS Neck (Vectus). Headmaster's Charge artık alternatif.",
+        itemIds: ['bonecreeper-stylus', 'don-mauricio']
       },
       {
         id: 'brd',
@@ -1296,45 +1373,142 @@
         'Neck': { upgradeId: 'dark-advisors-pendant', dps: '+3.4 DPS' },
         'Chest': { upgradeId: 'robe-of-the-void', dps: '+4.0 DPS' },
         'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+2.5 DPS' },
-        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+5.0 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+13.3 DPS' }
-      },
-      'fire-demo': {
-        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.5 DPS' },
-        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.1 DPS' },
-        'Hands': { upgradeId: 'deathmist-wraps', dps: '+0.9 DPS' },
-        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.0 DPS' },
-        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+1.0 DPS' },
-        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.6 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+7.9 DPS' }
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.8 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+5.8 DPS' }
       },
       'shadow-demo': {
-        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.7 DPS' },
-        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+4.7 DPS' },
-        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+6.2 DPS' },
-        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+7.4 DPS' },
-        'Feet': { upgradeId: 'masters-boots', dps: '+1.6 DPS' },
-        'Trinket 1': { upgradeId: 'eye-of-the-beast', dps: '+2.4 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+12.3 DPS' }
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.5 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+4.9 DPS' },
+        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+1.4 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.9 DPS' },
+        'Feet': { upgradeId: 'masters-boots', dps: '+2.1 DPS' }
+      },
+      'fire-demo': {
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.8 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.2 DPS' },
+        'Hands': { upgradeId: 'deathmist-wraps', dps: '+0.5 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+3.9 DPS' },
+        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+0.9 DPS' },
+        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.6 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+2.8 DPS' }
       },
       'incin-pandemic': {
-        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.9 DPS' },
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+4.1 DPS' },
         'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.0 DPS' },
-        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+2.7 DPS' },
+        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+2.8 DPS' },
         'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+5.7 DPS' },
-        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+2.0 DPS' },
-        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.6 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+9.6 DPS' }
+        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+1.1 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+6.5 DPS' }
       },
       'incin-ds': {
-        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.4 DPS' },
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.1 DPS' },
         'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.3 DPS' },
-        'Hands': { upgradeId: 'deathmist-wraps', dps: '+2.1 DPS' },
-        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.7 DPS' },
-        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+2.7 DPS' },
-        'Trinket 1': { upgradeId: 'zarlas-snack-pouch', dps: '+0.8 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+6.7 DPS' }
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.0 DPS' },
+        'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+1.3 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+3.1 DPS' }
       }
+    };
+
+    const PHASE1_BUILDS = [
+      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,058.1', gain: '+101.5', race: 'Orc', talents: '2/31/18' },
+      { id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', p1Dps: '1,040.9', gain: '+77.2', race: 'Orc', talents: '35/11/5' },
+      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,038.4', gain: '+92.6', race: 'Orc', talents: '2/31/18' },
+      { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', p1Dps: '1,008.4', gain: '+100.0', race: 'Orc', talents: '18/0/33' },
+      { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', p1Dps: '989.2', gain: '+101.9', race: 'Gnome', talents: '8/11/32' }
+    ];
+
+    const PHASE1_SLOTS = {
+      'shadow-demo': [
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-channelers-ring', slot: 'Finger 2', name: "Channeler's Ring", quality: 'rare', source: 'Satıcı: Pix Xizzix (75 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'channelers-ring', upgradeNote: "▲ Songstone of Ironforge (BRD Görev · +1.5 DPS)" },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-sageblade', slot: 'Main Hand', name: 'Sageblade', quality: 'epic', source: 'Blacksmithing Üretimi (BoE)', srcCat: 'preraid', enchant: 'Revelation', linkedItemId: 'sageblade' },
+        { id: 'p1-book-dead', slot: 'Off Hand', name: 'Book of the Dead', quality: 'epic', source: 'Stratholme — Grand Crusader Dathrohan', srcCat: 'preraid', enchant: '+6 Intellect and +5 Spirit', linkedItemId: 'book-of-the-dead' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+      ],
+      'wrack-ds': [
+        { id: 'p1-shawl-seventh-vision', slot: 'Head', name: 'Shawl of the Seventh Vision', quality: 'epic', source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-robe-void', slot: 'Chest', name: 'Robe of the Void', quality: 'epic', source: 'Tailoring Üretimi (BoP)', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedUpgradeId: 'robe-of-the-void' },
+        { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-leggings-overwhelming', slot: 'Legs', name: 'Leggings of Overwhelming Power', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-don-mauricio', slot: 'Finger 2', name: "Don Mauricio's Band of Domination", quality: 'rare', source: 'Scholomance — Darkmaster Gandling', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'don-mauricio' },
+        { id: 'p1-royal-seal', slot: 'Trinket 1', name: "Royal Seal of Eldre'Thalas", quality: 'rare', source: 'Dire Maul — Harnessing Shadows Görevi', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'royal-seal' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+      ],
+      'fire-demo': [
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-wildweave-pants', slot: 'Legs', name: 'Wildweave Pants', quality: 'epic', source: 'Hyjal Summit — Tracker Stillwind', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-demonheart-boots', slot: 'Feet', name: 'Demonheart Boots', quality: 'epic', source: 'Hyjal Summit — Tracker Stillwind Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-songstone-ironforge', slot: 'Finger 2', name: 'Songstone of Ironforge', quality: 'rare', source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+      ],
+      'incin-pandemic': [
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Haste +1%' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-omnicast-boots', slot: 'Feet', name: 'Omnicast Boots', quality: 'rare', source: 'BRD — Golem Lord Argelmach', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedItemId: 'omnicast-boots' },
+        { id: 'p1-songstone-ironforge', slot: 'Finger 1', name: 'Songstone of Ironforge', quality: 'rare', source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+      ],
+      'incin-ds': [
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Haste +1%' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-omnicast-boots', slot: 'Feet', name: 'Omnicast Boots', quality: 'rare', source: 'BRD — Golem Lord Argelmach', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedItemId: 'omnicast-boots' },
+        { id: 'p1-songstone-ironforge', slot: 'Finger 1', name: 'Songstone of Ironforge', quality: 'rare', source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+      ]
     };
 
     const ENCHANTABLE_ITEMS = ITEMS.filter(i => i.enchant && i.enchant !== 'Yok');
@@ -1344,6 +1518,11 @@
       return {
         ownedItems: {},
         ownedUpgrades: {},
+        ownedP1: {},
+        selectedP1Build: 'wrack-ds',
+        p1SourceFilter: 'all',
+        p1StatusFilter: 'all',
+        p1Search: '',
         enchantedItems: {},
         dailyDone: {},
         totalRuns: {},
@@ -1419,6 +1598,7 @@
           ...def,
           ownedItems: parsed.ownedItems && typeof parsed.ownedItems === 'object' ? parsed.ownedItems : {},
           ownedUpgrades: parsed.ownedUpgrades && typeof parsed.ownedUpgrades === 'object' ? parsed.ownedUpgrades : {},
+          ownedP1: parsed.ownedP1 && typeof parsed.ownedP1 === 'object' ? parsed.ownedP1 : {},
           enchantedItems: parsed.enchantedItems && typeof parsed.enchantedItems === 'object' ? parsed.enchantedItems : {},
           dailyDone: parsed.dailyDone && typeof parsed.dailyDone === 'object' ? parsed.dailyDone : {},
           totalRuns: parsed.totalRuns && typeof parsed.totalRuns === 'object' ? parsed.totalRuns : {},
@@ -1438,6 +1618,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           ownedItems: state.ownedItems,
           ownedUpgrades: state.ownedUpgrades,
+          ownedP1: state.ownedP1,
           enchantedItems: state.enchantedItems,
           dailyDone: state.dailyDone,
           totalRuns: state.totalRuns,
@@ -1575,7 +1756,7 @@
       document.getElementById('kpi-daily-bar').style.width = `${dailyPct}%`;
       document.getElementById('kpi-total-runs').textContent = `Toplam: ${totalRunsSum} koşu`;
 
-      const vendorItems = ITEMS.filter(i => i.category === 'vendor');
+      const vendorItems = ITEMS.filter(i => i.realCost > 0);
       const totalRealCost = vendorItems.reduce((sum, i) => sum + (i.realCost || 0), 0);
       const remainingRealCost = vendorItems.reduce((sum, i) => sum + (state.ownedItems[i.id] ? 0 : (i.realCost || 0)), 0);
       const vendorCountEl = document.getElementById('kpi-vendor-count');
@@ -1663,6 +1844,7 @@
       document.getElementById('panel-builds').classList.toggle('hidden', state.activeTab !== 'builds');
       document.getElementById('panel-compare').classList.toggle('hidden', state.activeTab !== 'compare');
       document.getElementById('panel-enchants').classList.toggle('hidden', state.activeTab !== 'enchants');
+      document.getElementById('panel-phase1').classList.toggle('hidden', state.activeTab !== 'phase1');
     }
 
     function renderDailyDungeons() {
@@ -2003,7 +2185,7 @@
 
       document.getElementById('build-detail-header').innerHTML = `
         <div>
-          <h3 class="text-base font-bold text-white">${escapeHtml(build.name)} <span class="text-xs font-semibold text-purple-300 ml-1">(${escapeHtml(build.talents)})</span> · 16 Slot Pre-Raid BiS</h3>
+          <h3 class="text-base font-bold text-white">${escapeHtml(build.name)} <span class="text-xs font-semibold text-purple-300 ml-1">(${escapeHtml(build.talents)})</span> · 17 Slot Pre-Raid BiS</h3>
           <p class="text-xs text-slate-400 mt-0.5">
             Sim DPS: <strong class="text-purple-300">${build.dps}</strong> ·
             Realistic Eksik: <strong class="text-white">${st.total - st.owned}</strong> ·
@@ -2365,6 +2547,137 @@
       `).join('');
     }
 
+    function isP1Owned(item) {
+      if (item.linkedItemId) return Boolean(state.ownedItems[item.linkedItemId] || state.ownedP1[item.id]);
+      if (item.linkedUpgradeId) return Boolean(state.ownedUpgrades[item.linkedUpgradeId] || state.ownedP1[item.id]);
+      return Boolean(state.ownedP1[item.id]);
+    }
+
+    function toggleP1Owned(item) {
+      const next = !isP1Owned(item);
+      state.ownedP1[item.id] = next;
+      if (item.linkedItemId) state.ownedItems[item.linkedItemId] = next;
+      if (item.linkedUpgradeId) state.ownedUpgrades[item.linkedUpgradeId] = next;
+      saveState();
+      renderAll();
+    }
+
+    function updateP1Badge() {
+      const badge = document.getElementById('tab-p1-badge');
+      if (!badge) return;
+      const list = PHASE1_SLOTS[state.selectedP1Build] || PHASE1_SLOTS['wrack-ds'];
+      const done = list.filter(isP1Owned).length;
+      badge.textContent = `${done}/${list.length}`;
+    }
+
+    function renderPhase1Tab() {
+      const strip = document.getElementById('p1-builds-strip');
+      if (strip) {
+        strip.innerHTML = PHASE1_BUILDS.map(b => {
+          const slots = PHASE1_SLOTS[b.id] || [];
+          const done = slots.filter(isP1Owned).length;
+          const pct = slots.length ? Math.round((done / slots.length) * 100) : 0;
+          const active = state.selectedP1Build === b.id;
+          return `
+            <button type="button" data-p1-build="${b.id}" class="text-left p-3 rounded-xl border transition ${active ? 'bg-amber-500/15 border-amber-400/60 shadow-sm' : 'bg-obsidian/70 border-borderDark hover:border-slate-600'}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold text-white truncate">${escapeHtml(b.short)}</span>
+                <span class="text-[11px] font-bold text-amber-300 tabular-nums">${escapeHtml(b.p1Dps)}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1">
+                <span>${done}/${slots.length} parça</span>
+                <span class="text-emerald-400 font-semibold">${escapeHtml(b.gain)}</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+                <div class="h-full bg-amber-400 rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        strip.querySelectorAll('[data-p1-build]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedP1Build = btn.dataset.p1Build;
+            renderPhase1Tab();
+            updateP1Badge();
+          });
+        });
+      }
+
+      const activeBuild = PHASE1_BUILDS.find(b => b.id === state.selectedP1Build) || PHASE1_BUILDS[0];
+      const allSlots = PHASE1_SLOTS[activeBuild.id] || [];
+      const doneCount = allSlots.filter(isP1Owned).length;
+      const header = document.getElementById('p1-build-header');
+      if (header) {
+        header.innerHTML = `
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-sm sm:text-base font-bold text-white">${escapeHtml(activeBuild.name)} <span class="text-xs font-normal text-slate-400">(${escapeHtml(activeBuild.race)} · ${escapeHtml(activeBuild.talents)})</span></h3>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(activeBuild.p1Dps)} Sim DPS (${escapeHtml(activeBuild.gain)})</span>
+          </div>
+          <span class="text-xs text-slate-400">${doneCount} / ${allSlots.length} slot tamamlandı</span>
+        `;
+      }
+
+      const q = (state.p1Search || '').trim().toLowerCase();
+      const filtered = allSlots.filter(item => {
+        if (state.p1SourceFilter !== 'all' && item.srcCat !== state.p1SourceFilter) return false;
+        const owned = isP1Owned(item);
+        if (state.p1StatusFilter === 'owned' && !owned) return false;
+        if (state.p1StatusFilter === 'missing' && owned) return false;
+        if (q && !(item.name.toLowerCase().includes(q) || item.source.toLowerCase().includes(q) || item.slot.toLowerCase().includes(q) || (item.enchant || '').toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('p1-items-list');
+      if (!listEl) return;
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="rounded-xl bg-surface border border-borderDark p-6 text-center text-sm text-slate-400">Bu filtreye uyan Phase 1 parçası bulunamadı.</div>`;
+        return;
+      }
+
+      const srcBadge = {
+        hyjal: { label: 'Hyjal Summit', cls: 'bg-purple-500/15 text-purple-300 border-purple-500/30' },
+        raid: { label: 'Raid / Onyxia', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30' },
+        preraid: { label: 'Pre-Raid Ortak', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+      };
+
+      listEl.innerHTML = filtered.map((item, idx) => {
+        const owned = isP1Owned(item);
+        const qColor = item.quality === 'epic' ? 'text-purple-400' : 'text-sky-400';
+        const sb = srcBadge[item.srcCat] || srcBadge.raid;
+        return `
+          <div class="rounded-xl bg-surface border ${owned ? 'border-emerald-500/35 bg-emerald-500/[0.04]' : 'border-borderDark'} p-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <button type="button" data-p1-toggle="${idx}" aria-label="${escapeHtml(item.name)}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${owned ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-600 bg-obsidian hover:border-purple-400'}">
+                ${owned ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </button>
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 w-20 shrink-0">${escapeHtml(item.slot)}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-semibold ${qColor} ${owned ? 'line-through opacity-75' : ''}">${escapeHtml(item.name)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${sb.cls}">${sb.label}</span>
+                  ${item.upgradeNote ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(item.upgradeNote)}</span>` : ''}
+                </div>
+                <div class="text-xs text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                  <span>${escapeHtml(item.source)}</span>
+                  ${item.enchant && item.enchant !== 'Yok' ? `<span class="text-emerald-300/90">✦ ${escapeHtml(item.enchant)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-p1-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.dataset.p1Toggle)];
+          if (item) toggleP1Owned(item);
+        });
+      });
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
     function renderAll() {
       applyTheme();
       renderKPIs();
@@ -2375,6 +2688,8 @@
       if (state.activeTab === 'builds') renderBuildsTab();
       if (state.activeTab === 'compare') renderCompareTab();
       if (state.activeTab === 'enchants') renderEnchantsTab();
+      if (state.activeTab === 'phase1') renderPhase1Tab();
+      updateP1Badge();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
@@ -2808,7 +3123,14 @@
       if (e.key === '/') {
         e.preventDefault();
         state.activeTab = 'items';
-        renderAll();
+        const p1SearchEl = document.getElementById('p1-search');
+      if (p1SearchEl) p1SearchEl.addEventListener('input', e => { state.p1Search = e.target.value; renderPhase1Tab(); });
+      const p1SourceEl = document.getElementById('p1-source-filter');
+      if (p1SourceEl) p1SourceEl.addEventListener('change', e => { state.p1SourceFilter = e.target.value; renderPhase1Tab(); });
+      const p1StatusEl = document.getElementById('p1-status-filter');
+      if (p1StatusEl) p1StatusEl.addEventListener('change', e => { state.p1StatusFilter = e.target.value; renderPhase1Tab(); });
+
+      renderAll();
         const searchEl = document.getElementById('filter-search');
         if (searchEl) searchEl.focus();
       }
