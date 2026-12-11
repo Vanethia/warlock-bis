@@ -48,78 +48,190 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: background 200ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
-    /* Light Theme Overrides */
+    /* Light Theme Overrides — High-Contrast Layered Palette */
     html:not(.dark) body {
-      background-color: #f5f3fa;
+      background-color: #eef1f6;
       background-image:
-        radial-gradient(ellipse 70% 42% at 50% -8%, rgba(147, 51, 234, 0.10), transparent 72%),
-        radial-gradient(ellipse 40% 30% at 88% 4%, rgba(16, 185, 129, 0.08), transparent 65%);
-      color: #181424;
+        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(124, 58, 237, 0.065), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 88% 4%, rgba(16, 185, 129, 0.055), transparent 65%);
+      color: #0f172a;
     }
     html:not(.dark) .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 246, 253, 0.98) 100%);
-      border: 1px solid rgba(203, 195, 227, 0.95);
-      box-shadow: 0 4px 18px rgba(42, 29, 77, 0.06);
+      background: #ffffff;
+      border: 1px solid #d5dce8;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.045);
     }
-    html:not(.dark) .text-white { color: #161124 !important; }
+    /* High-contrast text overrides */
+    html:not(.dark) .text-white { color: #0f172a !important; }
     html:not(.dark) .text-slate-100,
-    html:not(.dark) .text-slate-200 { color: #262038 !important; }
-    html:not(.dark) .text-slate-300 { color: #433b59 !important; }
-    html:not(.dark) .text-slate-400 { color: #645b7d !important; }
+    html:not(.dark) .text-slate-200 { color: #1e293b !important; }
+    html:not(.dark) .text-slate-300 { color: #334155 !important; }
+    html:not(.dark) .text-slate-400 { color: #526075 !important; }
+    html:not(.dark) .text-purple-100,
     html:not(.dark) .text-purple-200,
-    html:not(.dark) .text-purple-300 { color: #6d28d9 !important; }
+    html:not(.dark) .text-purple-300,
+    html:not(.dark) .text-purple-400 { color: #6d28d9 !important; }
+    html:not(.dark) .text-indigo-200,
+    html:not(.dark) .text-indigo-300 { color: #4338ca !important; }
     html:not(.dark) .text-emerald-200,
     html:not(.dark) .text-emerald-300,
     html:not(.dark) .text-emerald-300\/90,
-    html:not(.dark) .text-emerald-300\/75 { color: #047857 !important; }
+    html:not(.dark) .text-emerald-300\/80,
+    html:not(.dark) .text-emerald-300\/75,
+    html:not(.dark) .text-emerald-400 { color: #047857 !important; }
     html:not(.dark) .text-amber-200,
     html:not(.dark) .text-amber-300,
+    html:not(.dark) .text-amber-300\/95,
     html:not(.dark) .text-amber-300\/90,
-    html:not(.dark) .text-amber-300\/85 { color: #b45309 !important; }
+    html:not(.dark) .text-amber-300\/85,
+    html:not(.dark) .text-amber-400 { color: #b45309 !important; }
     html:not(.dark) .text-rose-200,
-    html:not(.dark) .text-rose-300 { color: #be123c !important; }
+    html:not(.dark) .text-rose-300,
+    html:not(.dark) .text-rose-300\/90,
+    html:not(.dark) .text-rose-400 { color: #be123c !important; }
     html:not(.dark) .text-sky-200,
-    html:not(.dark) .text-sky-300 { color: #0369a1 !important; }
+    html:not(.dark) .text-sky-300,
+    html:not(.dark) .text-sky-300\/90,
+    html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
+
+    /* Surface & recessed row backgrounds (eliminate all dark leaks) */
     html:not(.dark) .bg-surface { background-color: #ffffff !important; }
     html:not(.dark) .bg-surfaceHover,
-    html:not(.dark) .hover\:bg-surfaceHover:hover { background-color: #efeaf9 !important; }
+    html:not(.dark) .hover\:bg-surfaceHover:hover { background-color: #eef2f9 !important; }
     html:not(.dark) .bg-obsidian,
+    html:not(.dark) .bg-obsidian\/90,
     html:not(.dark) .bg-obsidian\/80,
     html:not(.dark) .bg-obsidian\/70,
-    html:not(.dark) .bg-obsidian\/60 { background-color: #f1edf9 !important; }
+    html:not(.dark) .bg-obsidian\/65,
+    html:not(.dark) .bg-obsidian\/60,
+    html:not(.dark) .bg-black\/25 { background-color: #f5f7fb !important; }
     html:not(.dark) .bg-slate-800,
     html:not(.dark) .bg-slate-800\/90,
-    html:not(.dark) .bg-slate-800\/80 { background-color: #e5dff2 !important; }
+    html:not(.dark) .bg-slate-800\/80 { background-color: #e2e8f0 !important; }
     html:not(.dark) .bg-slate-900 { background-color: #ffffff !important; }
+
+    /* Borders */
     html:not(.dark) .border-borderDark,
     html:not(.dark) .border-borderDark\/80,
-    html:not(.dark) .border-slate-700 { border-color: #d6cee8 !important; }
+    html:not(.dark) .border-slate-700,
+    html:not(.dark) .border-slate-600 { border-color: #d5dce8 !important; }
+    html:not(.dark) .border-purple-500\/25,
+    html:not(.dark) .border-purple-500\/30,
+    html:not(.dark) .border-purple-500\/35,
+    html:not(.dark) .border-purple-500\/40 { border-color: rgba(124, 58, 237, 0.30) !important; }
+    html:not(.dark) .border-amber-500\/20,
+    html:not(.dark) .border-amber-500\/25,
+    html:not(.dark) .border-amber-500\/30,
+    html:not(.dark) .border-amber-500\/35,
+    html:not(.dark) .border-amber-500\/60,
+    html:not(.dark) .border-amber-400\/60 { border-color: rgba(217, 119, 6, 0.38) !important; }
+    html:not(.dark) .border-emerald-500\/20,
+    html:not(.dark) .border-emerald-500\/25,
+    html:not(.dark) .border-emerald-500\/30,
+    html:not(.dark) .border-emerald-500\/35,
+    html:not(.dark) .border-emerald-500\/40 { border-color: rgba(5, 150, 105, 0.35) !important; }
+    html:not(.dark) .border-rose-500\/25,
+    html:not(.dark) .border-rose-500\/30,
+    html:not(.dark) .border-rose-500\/35 { border-color: rgba(225, 29, 72, 0.30) !important; }
+    html:not(.dark) .border-sky-500\/25,
+    html:not(.dark) .border-sky-500\/30,
+    html:not(.dark) .border-sky-500\/35 { border-color: rgba(2, 132, 199, 0.30) !important; }
+
+    /* Tinted semantic badges & owned row fills */
     html:not(.dark) .bg-emerald-950\/30,
+    html:not(.dark) .bg-emerald-950\/25,
     html:not(.dark) .bg-emerald-950\/15,
-    html:not(.dark) .bg-emerald-950\/10 { background-color: rgba(16, 185, 129, 0.09) !important; }
-    html:not(.dark) .bg-amber-950\/10 { background-color: rgba(245, 158, 11, 0.09) !important; }
-    html:not(.dark) .bg-rose-950\/40 { background-color: rgba(244, 63, 94, 0.09) !important; }
-    html:not(.dark) .bg-purple-600 { color: #ffffff !important; }
+    html:not(.dark) .bg-emerald-950\/10,
+    html:not(.dark) .bg-emerald-500\/15,
+    html:not(.dark) .bg-emerald-500\/10,
+    html:not(.dark) .bg-emerald-500\/\[0\.04\] { background-color: rgba(16, 185, 129, 0.10) !important; }
+    html:not(.dark) .bg-amber-950\/10,
+    html:not(.dark) .bg-amber-500\/15,
+    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217, 119, 6, 0.11) !important; }
+    html:not(.dark) .bg-rose-950\/40,
+    html:not(.dark) .bg-rose-900\/50,
+    html:not(.dark) .bg-rose-500\/15 { background-color: rgba(225, 29, 72, 0.09) !important; }
+    html:not(.dark) .bg-purple-500\/15,
+    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124, 58, 237, 0.10) !important; }
+    html:not(.dark) .bg-sky-500\/15 { background-color: rgba(2, 132, 199, 0.10) !important; }
+
+    /* Solid primary buttons stay crisp white text */
+    html:not(.dark) .bg-purple-600,
     html:not(.dark) .bg-purple-600 *,
     html:not(.dark) .bg-emerald-600,
     html:not(.dark) .bg-emerald-600 *,
+    html:not(.dark) .bg-emerald-500,
+    html:not(.dark) .bg-emerald-500 *,
     html:not(.dark) .bg-rose-600,
     html:not(.dark) .bg-rose-600 * { color: #ffffff !important; }
+
+    /* Form inputs & selects in light mode */
+    html:not(.dark) input[type="text"],
+    html:not(.dark) input[type="search"],
+    html:not(.dark) input[type="number"],
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    /* Item quality colors */
     html:not(.dark) .quality-epic { color: #7e22ce !important; }
     html:not(.dark) .quality-rare { color: #0369a1 !important; }
     html:not(.dark) .quality-uncommon { color: #15803d !important; }
+
+    /* Talent tree & tooltips in light mode */
     html:not(.dark) .talent-tree-box {
-      background: linear-gradient(180deg, #faf8ff 0%, #f1ecf9 100%) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f6fb 100%) !important;
+    }
+    html:not(.dark) .talent-node {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+    }
+    html:not(.dark) .talent-node.talent-max {
+      border-color: #ca8a04 !important;
+      box-shadow: 0 0 0 2px rgba(202, 138, 4, 0.22) !important;
+    }
+    html:not(.dark) .talent-node.talent-partial {
+      border-color: #16a34a !important;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.20) !important;
+    }
+    html:not(.dark) .talent-node.talent-zero img {
+      filter: grayscale(100%) opacity(0.45) !important;
     }
     html:not(.dark) .talent-rank {
-      background: #ffffff;
-      border-color: #cbd5e1;
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #475569 !important;
+    }
+    html:not(.dark) .talent-max .talent-rank {
+      color: #a16207 !important;
+      border-color: #ca8a04 !important;
+      background: #fefce8 !important;
+    }
+    html:not(.dark) .talent-partial .talent-rank {
+      color: #15803d !important;
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+    }
+    html:not(.dark) .talent-zero .talent-rank {
+      color: #64748b !important;
+      border-color: #cbd5e1 !important;
     }
     html:not(.dark) #talent-tooltip {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(247, 244, 253, 0.99) 100%);
-      border-color: #b7a4e6;
-      box-shadow: 0 12px 30px rgba(38, 25, 71, 0.18);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 250, 252, 0.99) 100%) !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14) !important;
     }
+    /* Light scrollbar */
+    html:not(.dark)::-webkit-scrollbar-track,
+    html:not(.dark) ::-webkit-scrollbar-track { background: #eef1f6; }
+    html:not(.dark)::-webkit-scrollbar-thumb,
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+    html:not(.dark)::-webkit-scrollbar-thumb:hover,
+    html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     kbd {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10px;
@@ -1422,95 +1534,95 @@
 
     const PHASE1_SLOTS = {
       'shadow-demo': [
-        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
-        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
-        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-channelers-ring', slot: 'Finger 2', name: "Channeler's Ring", quality: 'rare', source: 'Satıcı: Pix Xizzix (75 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'channelers-ring', upgradeNote: "▲ Songstone of Ironforge (BRD Görev · +1.5 DPS)" },
-        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
-        { id: 'p1-sageblade', slot: 'Main Hand', name: 'Sageblade', quality: 'epic', source: 'Blacksmithing Üretimi (BoE)', srcCat: 'preraid', enchant: 'Revelation', linkedItemId: 'sageblade' },
-        { id: 'p1-book-dead', slot: 'Off Hand', name: 'Book of the Dead', quality: 'epic', source: 'Stratholme — Grand Crusader Dathrohan', srcCat: 'preraid', enchant: '+6 Intellect and +5 Spirit', linkedItemId: 'book-of-the-dead' },
-        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', itemId: 19595, source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', itemId: 280888, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', itemId: 280886, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', itemId: 278463, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-channelers-ring', slot: 'Finger 2', name: "Channeler's Ring", quality: 'rare', itemId: 272406, source: 'Satıcı: Pix Xizzix (75 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'channelers-ring', upgradeNote: "▲ Songstone of Ironforge (BRD Görev · +1.5 DPS)" },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', itemId: 278304, source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-sageblade', slot: 'Main Hand', name: 'Sageblade', quality: 'epic', itemId: 22383, source: 'Blacksmithing Üretimi (BoE)', srcCat: 'preraid', enchant: 'Revelation', linkedItemId: 'sageblade' },
+        { id: 'p1-book-dead', slot: 'Off Hand', name: 'Book of the Dead', quality: 'epic', itemId: 13353, source: 'Stratholme — Grand Crusader Dathrohan', srcCat: 'preraid', enchant: '+6 Intellect and +5 Spirit', linkedItemId: 'book-of-the-dead' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'wrack-ds': [
-        { id: 'p1-shawl-seventh-vision', slot: 'Head', name: 'Shawl of the Seventh Vision', quality: 'epic', source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-robe-void', slot: 'Chest', name: 'Robe of the Void', quality: 'epic', source: 'Tailoring Üretimi (BoP)', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedUpgradeId: 'robe-of-the-void' },
-        { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
-        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
-        { id: 'p1-leggings-overwhelming', slot: 'Legs', name: 'Leggings of Overwhelming Power', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-don-mauricio', slot: 'Finger 2', name: "Don Mauricio's Band of Domination", quality: 'rare', source: 'Scholomance — Darkmaster Gandling', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'don-mauricio' },
-        { id: 'p1-royal-seal', slot: 'Trinket 1', name: "Royal Seal of Eldre'Thalas", quality: 'rare', source: 'Dire Maul — Harnessing Shadows Görevi', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'royal-seal' },
-        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
-        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
-        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+        { id: 'p1-shawl-seventh-vision', slot: 'Head', name: 'Shawl of the Seventh Vision', quality: 'epic', itemId: 279484, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-robe-void', slot: 'Chest', name: 'Robe of the Void', quality: 'epic', itemId: 14153, source: 'Tailoring Üretimi (BoP)', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedUpgradeId: 'robe-of-the-void' },
+        { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', itemId: 19595, source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', itemId: 280888, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-leggings-overwhelming', slot: 'Legs', name: 'Leggings of Overwhelming Power', quality: 'epic', itemId: 279495, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', itemId: 278463, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-don-mauricio', slot: 'Finger 2', name: "Don Mauricio's Band of Domination", quality: 'rare', itemId: 22433, source: 'Scholomance — Darkmaster Gandling', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'don-mauricio' },
+        { id: 'p1-royal-seal', slot: 'Trinket 1', name: "Royal Seal of Eldre'Thalas", quality: 'rare', itemId: 18467, source: 'Dire Maul — Harnessing Shadows Görevi', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'royal-seal' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', itemId: 20220, source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'fire-demo': [
-        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
-        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
-        { id: 'p1-wildweave-pants', slot: 'Legs', name: 'Wildweave Pants', quality: 'epic', source: 'Hyjal Summit — Tracker Stillwind', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-demonheart-boots', slot: 'Feet', name: 'Demonheart Boots', quality: 'epic', source: 'Hyjal Summit — Tracker Stillwind Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-songstone-ironforge', slot: 'Finger 2', name: 'Songstone of Ironforge', quality: 'rare', source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
-        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
-        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
-        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', itemId: 279047, source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', itemId: 280888, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-wildweave-pants', slot: 'Legs', name: 'Wildweave Pants', quality: 'epic', itemId: 278389, source: 'Hyjal Summit — Tracker Stillwind', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-demonheart-boots', slot: 'Feet', name: 'Demonheart Boots', quality: 'epic', itemId: 280889, source: 'Hyjal Summit — Tracker Stillwind Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-songstone-ironforge', slot: 'Finger 2', name: 'Songstone of Ironforge', quality: 'rare', itemId: 12543, source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', itemId: 278304, source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', itemId: 20220, source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'incin-pandemic': [
-        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
-        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Haste +1%' },
-        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
-        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-omnicast-boots', slot: 'Feet', name: 'Omnicast Boots', quality: 'rare', source: 'BRD — Golem Lord Argelmach', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedItemId: 'omnicast-boots' },
-        { id: 'p1-songstone-ironforge', slot: 'Finger 1', name: 'Songstone of Ironforge', quality: 'rare', source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
-        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
-        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', itemId: 279047, source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', itemId: 280888, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Haste +1%' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', itemId: 280886, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-omnicast-boots', slot: 'Feet', name: 'Omnicast Boots', quality: 'rare', itemId: 11822, source: 'BRD — Golem Lord Argelmach', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedItemId: 'omnicast-boots' },
+        { id: 'p1-songstone-ironforge', slot: 'Finger 1', name: 'Songstone of Ironforge', quality: 'rare', itemId: 12543, source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', itemId: 278304, source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', itemId: 20220, source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'incin-ds': [
-        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
-        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Haste +1%' },
-        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
-        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-omnicast-boots', slot: 'Feet', name: 'Omnicast Boots', quality: 'rare', source: 'BRD — Golem Lord Argelmach', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedItemId: 'omnicast-boots' },
-        { id: 'p1-songstone-ironforge', slot: 'Finger 1', name: 'Songstone of Ironforge', quality: 'rare', source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
-        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
-        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
-        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', itemId: 279047, source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
+        { id: 'p1-demonheart-gloves', slot: 'Hands', name: 'Demonheart Gloves', quality: 'epic', itemId: 280888, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Haste +1%' },
+        { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
+        { id: 'p1-demonheart-leggings', slot: 'Legs', name: 'Demonheart Leggings', quality: 'epic', itemId: 280886, source: 'Hyjal Summit (Set)', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-omnicast-boots', slot: 'Feet', name: 'Omnicast Boots', quality: 'rare', itemId: 11822, source: 'BRD — Golem Lord Argelmach', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedItemId: 'omnicast-boots' },
+        { id: 'p1-songstone-ironforge', slot: 'Finger 1', name: 'Songstone of Ironforge', quality: 'rare', itemId: 12543, source: "BRD — The Princess's Surprise Görevi", srcCat: 'preraid', enchant: 'Yok' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', itemId: 278304, source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
+        { id: 'p1-ironbark-staff', slot: 'Main Hand', name: 'Ironbark Staff', quality: 'epic', itemId: 20220, source: 'Satıcı: Rutherford Twing (AB Exalted)', srcCat: 'preraid', enchant: '+65 Spell Power', linkedUpgradeId: 'ironbark-staff' },
+        { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ]
     };
 
@@ -2757,7 +2869,7 @@
               <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 w-20 shrink-0">${escapeHtml(item.slot)}</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-semibold ${qColor} ${owned ? 'line-through opacity-75' : ''}">${escapeHtml(item.name)}</span>
+                  ${item.itemId ? wowItemLinkHtml(item, 'text-sm font-semibold ' + (owned ? 'line-through opacity-75' : '')) : `<span class="text-sm font-semibold ${qColor} ${owned ? 'line-through opacity-75' : ''}">${escapeHtml(item.name)}</span>`}
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${sb.cls}">${sb.label}</span>
                   ${item.upgradeNote ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(item.upgradeNote)}</span>` : ''}
                 </div>
@@ -2780,6 +2892,7 @@
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
+      refreshWowhead();
     }
 
     function renderAll() {
