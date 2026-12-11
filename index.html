@@ -538,7 +538,7 @@
         <span>Topluluk yapımı takip aracı · Blizzard Entertainment ile resmi bağı yoktur.</span>
       </div>
       <div class="hidden md:flex items-center gap-2 text-slate-400 shrink-0">
-        <span>Kısayollar: <kbd>1</kbd>-<kbd>5</kbd> Sekme</span>
+        <span>Kısayollar: <kbd>1</kbd>-<kbd>6</kbd> Sekme</span>
         <span><kbd>/</kbd> Item Ara</span>
       </div>
     </footer>
@@ -707,6 +707,7 @@
         slot: 'Back',
         category: 'vendor',
         realCost: 75,
+        realOrder: 1,
         dungeonId: null,
         source: 'Satıcı: Pix Xizzix (75 Real · Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
@@ -720,6 +721,7 @@
         slot: 'Finger 1',
         category: 'vendor',
         realCost: 75,
+        realOrder: 2,
         dungeonId: null,
         source: 'Satıcı: Pix Xizzix (75 Real · Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
@@ -746,6 +748,7 @@
         slot: 'Trinket 2',
         category: 'vendor',
         realCost: 125,
+        realOrder: 3,
         dungeonId: null,
         source: 'Satıcı: Pix Xizzix (125 Real · Booty Bay 28.4, 75.8)',
         enchant: 'Yok',
@@ -1519,6 +1522,7 @@
         ownedItems: {},
         ownedUpgrades: {},
         ownedP1: {},
+        realDeducted: {},
         selectedP1Build: 'wrack-ds',
         p1SourceFilter: 'all',
         p1StatusFilter: 'all',
@@ -1599,6 +1603,7 @@
           ownedItems: parsed.ownedItems && typeof parsed.ownedItems === 'object' ? parsed.ownedItems : {},
           ownedUpgrades: parsed.ownedUpgrades && typeof parsed.ownedUpgrades === 'object' ? parsed.ownedUpgrades : {},
           ownedP1: parsed.ownedP1 && typeof parsed.ownedP1 === 'object' ? parsed.ownedP1 : {},
+          realDeducted: parsed.realDeducted && typeof parsed.realDeducted === 'object' ? parsed.realDeducted : {},
           enchantedItems: parsed.enchantedItems && typeof parsed.enchantedItems === 'object' ? parsed.enchantedItems : {},
           dailyDone: parsed.dailyDone && typeof parsed.dailyDone === 'object' ? parsed.dailyDone : {},
           totalRuns: parsed.totalRuns && typeof parsed.totalRuns === 'object' ? parsed.totalRuns : {},
@@ -1619,6 +1624,7 @@
           ownedItems: state.ownedItems,
           ownedUpgrades: state.ownedUpgrades,
           ownedP1: state.ownedP1,
+          realDeducted: state.realDeducted,
           enchantedItems: state.enchantedItems,
           dailyDone: state.dailyDone,
           totalRuns: state.totalRuns,
@@ -1756,9 +1762,10 @@
       document.getElementById('kpi-daily-bar').style.width = `${dailyPct}%`;
       document.getElementById('kpi-total-runs').textContent = `Toplam: ${totalRunsSum} koşu`;
 
-      const vendorItems = ITEMS.filter(i => i.realCost > 0);
+      const vendorItems = ITEMS.filter(i => i.realCost > 0).sort((a, b) => (a.realOrder || 99) - (b.realOrder || 99));
       const totalRealCost = vendorItems.reduce((sum, i) => sum + (i.realCost || 0), 0);
       const remainingRealCost = vendorItems.reduce((sum, i) => sum + (state.ownedItems[i.id] ? 0 : (i.realCost || 0)), 0);
+      const nextVendorItem = vendorItems.find(i => !state.ownedItems[i.id]);
       const vendorCountEl = document.getElementById('kpi-vendor-count');
       if (remainingRealCost === 0) {
         vendorCountEl.textContent = `✓ Tamamlandı (${totalRealCost} Real)`;
@@ -1772,12 +1779,35 @@
       }
       const vendorBreakEl = document.getElementById('kpi-vendor-breakdown');
       if (vendorBreakEl) {
-        const parts = vendorItems.map(i => {
+        let nextLine = '';
+        if (!nextVendorItem) {
+          nextLine = `<div class="text-[11px] font-semibold text-emerald-400 mb-1.5">✓ Tüm Pix Xizzix parçaları tamamlandı · Booty Bay (28.4, 75.8)</div>`;
+        } else if (state.reals >= nextVendorItem.realCost) {
+          nextLine = `<div class="text-[11px] font-semibold text-emerald-400 mb-1.5">Sıradaki (#${nextVendorItem.realOrder}): ${escapeHtml(nextVendorItem.name)} (${nextVendorItem.realCost}) · Alınabilir!</div>`;
+        } else {
+          const need = nextVendorItem.realCost - state.reals;
+          nextLine = `<div class="text-[11px] font-semibold text-amber-300 mb-1.5">Sıradaki (#${nextVendorItem.realOrder}): ${escapeHtml(nextVendorItem.name)} (${nextVendorItem.realCost}) · ${need} Real kaldı</div>`;
+        }
+        const chips = vendorItems.map(i => {
           const owned = Boolean(state.ownedItems[i.id]);
-          const cls = owned ? 'line-through opacity-60 text-emerald-300' : 'text-slate-300';
-          return `<span class="${cls}">${escapeHtml(i.name)} (${i.realCost})</span>`;
-        }).join(', ');
-        vendorBreakEl.innerHTML = `Booty Bay (28.4, 75.8) · ${parts}`;
+          const isNext = nextVendorItem && nextVendorItem.id === i.id;
+          const canBuy = isNext && state.reals >= i.realCost;
+          let cls = 'bg-obsidian/70 border-borderDark text-slate-300 hover:border-slate-500';
+          if (owned) cls = 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 line-through opacity-70';
+          else if (canBuy) cls = 'bg-emerald-500/15 border-emerald-400/60 text-emerald-200 ring-1 ring-emerald-400/30';
+          else if (isNext) cls = 'bg-amber-500/10 border-amber-400/50 text-amber-200';
+          const shortName = i.name.replace('Arcanoweave ', 'Arcanoweave ').replace("Channeler's ", "Channeler's ");
+          return `<button type="button" data-quick-vendor="${i.id}" title="Tıklayınca alındı işaretler ve ${i.realCost} Real düşer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold transition cursor-pointer ${cls}"><span>${owned ? '✓' : i.realOrder + '.'}</span><span>${escapeHtml(shortName)} (${i.realCost})</span></button>`;
+        }).join('');
+        vendorBreakEl.innerHTML = `${nextLine}<div class="flex flex-wrap gap-1">${chips}</div>`;
+        vendorBreakEl.querySelectorAll('[data-quick-vendor]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.quickVendor;
+            setItemOwned(id, !state.ownedItems[id]);
+            saveState();
+            renderAll();
+          });
+        });
       }
       const inputReals = document.getElementById('input-reals');
       if (document.activeElement !== inputReals) {
@@ -2553,10 +2583,37 @@
       return Boolean(state.ownedP1[item.id]);
     }
 
+    function setItemOwned(id, nextOwned) {
+      const prev = Boolean(state.ownedItems[id]);
+      const next = Boolean(nextOwned);
+      if (prev === next) return;
+      state.ownedItems[id] = next;
+      const item = ITEM_MAP[id];
+      if (item && item.realCost > 0) {
+        if (next) {
+          const deducted = Math.min(state.reals, item.realCost);
+          if (deducted > 0) {
+            state.reals -= deducted;
+            state.realDeducted[id] = deducted;
+            showToast(`${item.name} alındı (-${deducted} Real)`);
+          } else {
+            state.realDeducted[id] = 0;
+          }
+        } else {
+          const refund = Number(state.realDeducted[id]) || 0;
+          if (refund > 0) {
+            state.reals += refund;
+            showToast(`${item.name} geri alındı (+${refund} Real iade)`);
+          }
+          delete state.realDeducted[id];
+        }
+      }
+    }
+
     function toggleP1Owned(item) {
       const next = !isP1Owned(item);
       state.ownedP1[item.id] = next;
-      if (item.linkedItemId) state.ownedItems[item.linkedItemId] = next;
+      if (item.linkedItemId) setItemOwned(item.linkedItemId, next);
       if (item.linkedUpgradeId) state.ownedUpgrades[item.linkedUpgradeId] = next;
       saveState();
       renderAll();
@@ -2794,7 +2851,7 @@
       const itemCheckbox = e.target.closest('[data-toggle-item]');
       if (itemCheckbox) {
         const id = itemCheckbox.dataset.toggleItem;
-        state.ownedItems[id] = itemCheckbox.checked;
+        setItemOwned(id, itemCheckbox.checked);
         saveState();
         renderAll();
         return;
@@ -3114,7 +3171,7 @@
         return;
       }
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
-      const tabMap = { '1': 'daily', '2': 'items', '3': 'builds', '4': 'compare', '5': 'enchants' };
+      const tabMap = { '1': 'daily', '2': 'items', '3': 'builds', '4': 'compare', '5': 'enchants', '6': 'phase1' };
       if (tabMap[e.key]) {
         state.activeTab = tabMap[e.key];
         renderAll();
@@ -3123,18 +3180,19 @@
       if (e.key === '/') {
         e.preventDefault();
         state.activeTab = 'items';
-        const p1SearchEl = document.getElementById('p1-search');
-      if (p1SearchEl) p1SearchEl.addEventListener('input', e => { state.p1Search = e.target.value; renderPhase1Tab(); });
-      const p1SourceEl = document.getElementById('p1-source-filter');
-      if (p1SourceEl) p1SourceEl.addEventListener('change', e => { state.p1SourceFilter = e.target.value; renderPhase1Tab(); });
-      const p1StatusEl = document.getElementById('p1-status-filter');
-      if (p1StatusEl) p1StatusEl.addEventListener('change', e => { state.p1StatusFilter = e.target.value; renderPhase1Tab(); });
-
-      renderAll();
+        renderAll();
         const searchEl = document.getElementById('filter-search');
         if (searchEl) searchEl.focus();
       }
     });
+
+    // Phase 1 Raid filters
+    const p1SearchEl = document.getElementById('p1-search');
+    if (p1SearchEl) p1SearchEl.addEventListener('input', e => { state.p1Search = e.target.value; renderPhase1Tab(); });
+    const p1SourceEl = document.getElementById('p1-source-filter');
+    if (p1SourceEl) p1SourceEl.addEventListener('change', e => { state.p1SourceFilter = e.target.value; renderPhase1Tab(); });
+    const p1StatusEl = document.getElementById('p1-status-filter');
+    if (p1StatusEl) p1StatusEl.addEventListener('change', e => { state.p1StatusFilter = e.target.value; renderPhase1Tab(); });
 
     // Initial render
     const loadedHash = tryLoadFromHash();
