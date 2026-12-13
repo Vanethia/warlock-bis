@@ -502,12 +502,12 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
       min-width: 0;
       overflow: hidden;
-      padding: 6px 8px;
-      border-radius: 10px;
+      padding: 7px 9px;
+      border-radius: 11px;
       border: 1px solid rgba(51, 46, 74, 0.85);
       background: rgba(11, 10, 20, 0.72);
       text-align: left;
@@ -561,9 +561,9 @@
     }
     .pd-icon-box {
       position: relative;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -578,9 +578,9 @@
     .pd-icon-box.q-rare { border-color: #3b82f6; box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.24); }
     .pd-icon-box.q-uncommon { border-color: #22c55e; box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.24); }
     .pd-icon-img {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
       background-image: url('https://xnwlk.github.io/BIS/icons.jpg');
       background-repeat: no-repeat;
       display: block;
@@ -613,13 +613,13 @@
       position: absolute;
       right: -4px;
       bottom: -4px;
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
       line-height: 1;
       border: 1.5px solid #0b0a14;
@@ -635,8 +635,8 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-100">
-  <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-5 sm:py-7">
-    <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_440px] 2xl:grid-cols-[minmax(0,1fr)_490px] xl:gap-6 xl:items-start">
+  <div class="max-w-[1820px] mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_450px] 2xl:grid-cols-[minmax(0,1fr)_560px] xl:gap-6 xl:items-start">
       <div class="min-w-0 space-y-5">
     <!-- Top Nether Accent Bar -->
     <div class="nether-accent-bar rounded-full"></div>
@@ -2332,11 +2332,11 @@
       return `<span class="wow-sprite-ico ${qClass} ${extraClass}" style="${st}" aria-hidden="true"></span>`;
     }
 
-    function wowItemLinkHtml(item, extraClass = '', iconPx = 18) {
+    function wowItemLinkHtml(item, extraClass = '', iconPx = 24) {
       const url = `https://www.wowhead.com/forever/item=${item.itemId}`;
       const qClass = `quality-${item.quality || 'rare'}`;
       const ico = iconPx > 0 ? itemSpriteHtml(item, iconPx) : '';
-      return `<span class="inline-flex items-center gap-1.5 min-w-0 max-w-full align-middle">${ico}<a href="${url}" target="_blank" rel="noopener noreferrer" data-stop-label="1" class="wow-item-link ${qClass} ${extraClass} truncate">${escapeHtml(item.name)}</a></span>`;
+      return `<span class="inline-flex items-center gap-2 min-w-0 max-w-full align-middle">${ico}<a href="${url}" target="_blank" rel="noopener noreferrer" data-stop-label="1" class="wow-item-link ${qClass} ${extraClass} truncate">${escapeHtml(item.name)}</a></span>`;
     }
 
     function refreshWowhead() {
@@ -2655,10 +2655,11 @@
                 ? (coveringUp ? 'bg-amber-950/20 border-amber-500/35 text-amber-100' : 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200')
                 : 'bg-obsidian/60 border-borderDark/80 hover:border-purple-500/40 text-slate-200'
             }">
-              <div class="flex items-center gap-2.5 min-w-0">
+              <div class="flex items-center gap-3 min-w-0">
                 <input type="checkbox" data-toggle-item="${item.id}" data-covered-by="${coveringUp ? escapeHtml(coveringUp.name) : ''}" ${owned ? 'checked' : ''} class="w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
+                ${itemSpriteHtml(item, 34, 'rounded-md')}
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold truncate">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
+                  <div class="text-[13px] font-semibold truncate leading-snug">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '', 0)}</div>
                   <div class="text-[11px] text-slate-400 truncate">${escapeHtml(item.slot)} · ${escapeHtml(item.source.replace(/^[^—]+—\s*/, ''))}</div>
                 </div>
               </div>
@@ -2686,10 +2687,11 @@
                 ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200'
                 : 'bg-amber-950/15 border-amber-500/30 hover:border-amber-400/55 text-slate-200'
             }">
-              <div class="flex items-center gap-2.5 min-w-0">
+              <div class="flex items-center gap-3 min-w-0">
                 <input type="checkbox" data-toggle-upgrade="${up.id}" ${upOwned ? 'checked' : ''} class="w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
+                ${itemSpriteHtml(up, 34, 'rounded-md')}
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold truncate">${wowItemLinkHtml(up, upOwned ? 'line-through opacity-75' : '')}</div>
+                  <div class="text-[13px] font-semibold truncate leading-snug">${wowItemLinkHtml(up, upOwned ? 'line-through opacity-75' : '', 0)}</div>
                   <div class="text-[11px] text-slate-400 truncate">${escapeHtml(up.slot)} · ${escapeHtml(up.source.replace(/^[^—]+—\s*/, ''))}</div>
                 </div>
               </div>
@@ -3865,7 +3867,7 @@
               : (d.owned ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" title="Enchant bekliyor"></span>' : ''))
           : '';
 
-        const spriteStyle = displayItem ? getItemSpriteStyle(displayItem.name, 30) : null;
+        const spriteStyle = displayItem ? getItemSpriteStyle(displayItem.name, 38) : null;
         const iconInner = spriteStyle
           ? `<span class="pd-icon-img" style="${spriteStyle}" aria-hidden="true"></span>`
           : slotSvgIcon(slot);
@@ -3878,10 +3880,10 @@
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[9px] font-bold tracking-wider ${isSel ? 'text-amber-300' : 'text-slate-400'} truncate">${SLOT_LABELS_TR[slot]}</span>
+                <span class="text-[10px] font-bold tracking-wider ${isSel ? 'text-amber-300' : 'text-slate-400'} truncate">${SLOT_LABELS_TR[slot]}</span>
                 <span class="flex items-center gap-1 shrink-0">${p1PinTag}${upMarker}${enchDot}</span>
               </div>
-              <div class="${isWeapon ? 'text-[10.5px]' : 'text-[11px]'} font-semibold leading-tight truncate ${nameColor}">
+              <div class="${isWeapon ? 'text-[11.5px]' : 'text-[12.5px]'} font-semibold leading-snug truncate ${nameColor}">
                 ${displayItem ? escapeHtml(displayItem.name) : '—'}
               </div>
             </div>
@@ -3927,13 +3929,16 @@
                 <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(sel.upgrade.dps)}</span>
               </div>
             </div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-bold">${wowItemLinkHtml(sel.upgrade, sel.upOwned ? 'line-through opacity-75' : '', 18)}</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(sel.upgrade.source)}</div>
-                <div class="text-[10px] text-amber-300/80 mt-0.5">${escapeHtml(sel.upgrade.reason)}</div>
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                ${itemSpriteHtml(sel.upgrade, 32, 'rounded-md')}
+                <div class="min-w-0 flex-1">
+                  <div class="text-[13px] font-bold leading-snug">${wowItemLinkHtml(sel.upgrade, sel.upOwned ? 'line-through opacity-75' : '', 0)}</div>
+                  <div class="text-[11.5px] text-slate-400 mt-0.5">${escapeHtml(sel.upgrade.source)}</div>
+                  <div class="text-[10.5px] text-amber-300/80 mt-0.5">${escapeHtml(sel.upgrade.reason)}</div>
+                </div>
               </div>
-              <input type="checkbox" data-stop-pick="1" data-toggle-upgrade="${escapeHtml(sel.upgrade.id)}" ${sel.upOwned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="mt-0.5 w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
+              <input type="checkbox" data-stop-pick="1" data-toggle-upgrade="${escapeHtml(sel.upgrade.id)}" ${sel.upOwned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
             </div>
           </div>
         ` : '';
@@ -3949,12 +3954,15 @@
                   <span class="text-[10px] text-slate-400">${p1Owned ? '✓ Var' : 'Raid'}</span>
                 </div>
               </div>
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-semibold">${wowItemLinkHtml(sel.p1Target, p1Owned ? 'line-through opacity-75' : '', 18)}</div>
-                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(sel.p1Target.source)}</div>
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  ${itemSpriteHtml(sel.p1Target, 32, 'rounded-md')}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[13px] font-semibold leading-snug">${wowItemLinkHtml(sel.p1Target, p1Owned ? 'line-through opacity-75' : '', 0)}</div>
+                    <div class="text-[11.5px] text-slate-400 truncate mt-0.5">${escapeHtml(sel.p1Target.source)}</div>
+                  </div>
                 </div>
-                <input type="checkbox" data-stop-pick="1" data-toggle-p1-direct="${escapeHtml(sel.p1Target.id)}" data-p1-build-ref="${escapeHtml(buildId)}" ${p1Owned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="mt-0.5 w-4 h-4 rounded border-purple-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
+                <input type="checkbox" data-stop-pick="1" data-toggle-p1-direct="${escapeHtml(sel.p1Target.id)}" data-p1-build-ref="${escapeHtml(buildId)}" ${p1Owned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="w-4 h-4 rounded border-purple-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
               </div>
             </div>
           `;
@@ -3988,13 +3996,16 @@
                   ${(!sel.isP1 && !sel.directOwned && sel.coveredBy) ? maxBisBadgeHtml(sel.coveredBy) : ''}
                 </div>
               </div>
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-bold">${wowItemLinkHtml(mainItem, mainChecked ? 'line-through opacity-75' : '', 18)}</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(mainItem.source)}</div>
-                  ${mainItem.note ? `<div class="text-[10px] text-amber-300/85 mt-0.5">${escapeHtml(mainItem.note)}</div>` : ''}
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  ${itemSpriteHtml(mainItem, 32, 'rounded-md')}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[13px] font-bold leading-snug">${wowItemLinkHtml(mainItem, mainChecked ? 'line-through opacity-75' : '', 0)}</div>
+                    <div class="text-[11.5px] text-slate-400 mt-0.5">${escapeHtml(mainItem.source)}</div>
+                    ${mainItem.note ? `<div class="text-[10.5px] text-amber-300/85 mt-0.5">${escapeHtml(mainItem.note)}</div>` : ''}
+                  </div>
                 </div>
-                <input type="checkbox" data-stop-pick="1" ${mainToggleAttr} ${mainChecked ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 cursor-pointer shrink-0" />
+                <input type="checkbox" data-stop-pick="1" ${mainToggleAttr} ${mainChecked ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 cursor-pointer shrink-0" />
               </div>
               ${enchantRow}
             </div>
