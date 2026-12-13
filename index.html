@@ -487,10 +487,128 @@
       color: #64748b;
       border-color: #2e2942;
     }
+    /* ===== Character Paperdoll Sidebar ===== */
+    .paperdoll-panel {
+      background:
+        radial-gradient(110% 60% at 50% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+        radial-gradient(80% 50% at 100% 100%, rgba(16, 185, 129, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(20, 17, 36, 0.96) 0%, rgba(12, 11, 22, 0.98) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      box-shadow: 0 22px 54px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    html:not(.dark) .paperdoll-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f8f7fc 100%);
+      border-color: #d8d3ec;
+      box-shadow: 0 14px 36px -18px rgba(88, 28, 135, 0.16);
+    }
+    .paperdoll-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(51, 46, 74, 0.85);
+      background: rgba(11, 10, 20, 0.72);
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .paperdoll-slot:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: rgba(24, 20, 42, 0.92);
+      transform: translateY(-1px);
+    }
+    .paperdoll-slot.is-owned {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.22), rgba(11, 10, 20, 0.78));
+    }
+    .paperdoll-slot.is-maxbis {
+      border-color: rgba(245, 158, 11, 0.48);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.24), rgba(11, 10, 20, 0.78));
+    }
+    .paperdoll-slot.is-selected {
+      border-color: rgba(251, 191, 36, 0.9) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.5), 0 0 22px -6px rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.3), rgba(29, 22, 52, 0.95)) !important;
+    }
+    .paperdoll-slot.is-dimmed {
+      opacity: 0.4;
+    }
+    .paperdoll-slot.is-missing-focus {
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.2);
+    }
+    html:not(.dark) .paperdoll-slot {
+      background: #ffffff;
+      border-color: #e2e0ee;
+    }
+    html:not(.dark) .paperdoll-slot:hover {
+      background: #f6f3ff;
+      border-color: #a855f7;
+    }
+    html:not(.dark) .paperdoll-slot.is-owned {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    html:not(.dark) .paperdoll-slot.is-maxbis {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    html:not(.dark) .paperdoll-slot.is-selected {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.28);
+    }
+    .pd-icon-box {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.08), rgba(7,6,14,0.92));
+      border: 1.5px solid #475569;
+    }
+    html:not(.dark) .pd-icon-box {
+      background: linear-gradient(135deg, #f3f0ff, #e7e3f6);
+    }
+    .pd-icon-box.q-epic { border-color: #a855f7; box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.28); }
+    .pd-icon-box.q-rare { border-color: #3b82f6; box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.24); }
+    .pd-icon-box.q-uncommon { border-color: #22c55e; box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.24); }
+    .pd-status-pip {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      border: 1.5px solid #0b0a14;
+    }
+    .paperdoll-inspector {
+      background: rgba(9, 8, 17, 0.82);
+      border: 1px solid rgba(168, 85, 247, 0.26);
+    }
+    html:not(.dark) .paperdoll-inspector {
+      background: #f5f3ff;
+      border-color: #d8d3ec;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-purple-500/30 selection:text-purple-100">
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5">
+  <div class="max-w-[1680px] mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_440px] 2xl:grid-cols-[minmax(0,1fr)_490px] xl:gap-6 xl:items-start">
+      <div class="min-w-0 space-y-5">
     <!-- Top Nether Accent Bar -->
     <div class="nether-accent-bar rounded-full"></div>
 
@@ -531,10 +649,16 @@
             </p>
           </div>
         </div>
-        <button id="btn-theme" type="button" title="Açık / Koyu Tema Değiştir" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl whitespace-nowrap bg-obsidian/70 hover:bg-surfaceHover border border-borderDark text-xs font-semibold text-slate-200 transition shrink-0">
+        <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+          <button id="btn-jump-paperdoll" type="button" class="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl whitespace-nowrap bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/40 text-xs font-semibold text-purple-100 transition">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-purple-300"></i>
+            <span>Ekipman</span>
+          </button>
+          <button id="btn-theme" type="button" title="Açık / Koyu Tema Değiştir" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl whitespace-nowrap bg-obsidian/70 hover:bg-surfaceHover border border-borderDark text-xs font-semibold text-slate-200 transition shrink-0">
           <i id="icon-theme" data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
           <span id="label-theme">Açık Tema</span>
-        </button>
+          </button>
+        </div>
       </div>
       <div class="pt-3 border-t border-borderDark/70 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
@@ -631,15 +755,15 @@
           </span>
           <span id="kpi-vendor-count" class="font-mono-num text-xs font-semibold text-amber-300">Gereken: 275 Real</span>
         </div>
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <button data-real-delta="-5" type="button" class="font-mono-num px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-borderDark text-xs font-bold text-slate-200 transition">-5</button>
-            <button data-real-delta="-1" type="button" class="font-mono-num px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-borderDark text-xs font-bold text-slate-200 transition">-1</button>
+        <div class="flex items-center justify-between gap-1 min-w-0">
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-real-delta="-5" type="button" class="font-mono-num px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-borderDark text-[11px] font-bold text-slate-200 transition">-5</button>
+            <button data-real-delta="-1" type="button" class="font-mono-num px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-borderDark text-[11px] font-bold text-slate-200 transition">-1</button>
           </div>
-          <input id="input-reals" type="number" min="0" max="99999" value="0" aria-label="Tarnished Undermine Real sayısı" class="font-mono-num w-20 text-center text-xl font-bold text-amber-300 bg-obsidian/80 border border-amber-500/40 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-amber-400/50" />
-          <div class="flex items-center gap-1.5">
-            <button data-real-delta="1" type="button" class="font-mono-num px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs font-bold text-amber-200 transition">+1</button>
-            <button data-real-delta="5" type="button" class="font-mono-num px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs font-bold text-amber-200 transition">+5</button>
+          <input id="input-reals" type="number" min="0" max="99999" value="0" aria-label="Tarnished Undermine Real sayısı" class="font-mono-num min-w-0 flex-1 w-12 text-center text-lg font-bold text-amber-300 bg-obsidian/80 border border-amber-500/40 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-amber-400/50" />
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-real-delta="1" type="button" class="font-mono-num px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[11px] font-bold text-amber-200 transition">+1</button>
+            <button data-real-delta="5" type="button" class="font-mono-num px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[11px] font-bold text-amber-200 transition">+5</button>
           </div>
         </div>
         <div id="kpi-vendor-breakdown" class="text-[11px] text-slate-400 leading-snug">Booty Bay (28.4, 75.8) · Arcanoweave Cloak (75), Channeler's Ring (75), Weakness Analyzer (125)</div>
@@ -657,28 +781,28 @@
 
     <!-- Navigation Tabs -->
     <nav class="nav-dock sticky top-3 z-30 flex items-center gap-1.5 p-1.5 rounded-2xl overflow-x-auto" role="tablist">
-      <button data-tab="daily" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="daily" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1 px-2 2xl:px-2.5 py-2 rounded-lg text-[11px] 2xl:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="calendar-check" class="w-4 h-4"></i>
         <span>Günlük 7 Zindan</span>
       </button>
-      <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="items" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1 px-2 2xl:px-2.5 py-2 rounded-lg text-[11px] 2xl:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="list-checks" class="w-4 h-4"></i>
         <span>26 BiS Item</span>
       </button>
-      <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="builds" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1 px-2 2xl:px-2.5 py-2 rounded-lg text-[11px] 2xl:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="layers" class="w-4 h-4"></i>
         <span>Build & Talentler</span>
       </button>
-      <button data-tab="compare" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="compare" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1 px-2 2xl:px-2.5 py-2 rounded-lg text-[11px] 2xl:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="git-compare-arrows" class="w-4 h-4"></i>
         <span>Karşılaştır</span>
       </button>
-      <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="enchants" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1 px-2 2xl:px-2.5 py-2 rounded-lg text-[11px] 2xl:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="sparkles" class="w-4 h-4"></i>
         <span>Enchant Takibi</span>
         <span id="tab-enchant-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black/25">0/15</span>
       </button>
-      <button data-tab="phase1" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
+      <button data-tab="phase1" type="button" role="tab" class="tab-btn flex-1 min-w-fit whitespace-nowrap inline-flex items-center justify-center gap-1 px-2 2xl:px-2.5 py-2 rounded-lg text-[11px] 2xl:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60">
         <i data-lucide="crown" class="w-4 h-4"></i>
         <span>Phase 1 Raid</span>
         <span id="tab-p1-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300">0/16</span>
@@ -862,6 +986,16 @@
         <span><kbd>/</kbd> Item Ara</span>
       </div>
     </footer>
+      </div>
+
+      <!-- Right Sticky Character Paperdoll & Slot Inspector -->
+      <aside id="character-sheet-aside" class="mt-6 xl:mt-0 xl:sticky xl:top-5">
+        <div class="paperdoll-panel rounded-2xl overflow-hidden">
+          <div class="nether-accent-bar"></div>
+          <div id="paperdoll-root" class="p-3.5 sm:p-4 space-y-3"></div>
+        </div>
+      </aside>
+    </div>
   </div>
 
   <!-- Import Modal -->
@@ -1367,9 +1501,10 @@
         id: 'scholo',
         name: 'Scholomance',
         priority: 3,
-        bosses: 'Darkmaster Gandling · Vectus (Max BiS Neck)',
-        tip: "Wrack DS oynuyorsan Max BiS Neck için Vectus'u atlama.",
-        itemIds: ['bonecreeper-stylus', 'don-mauricio']
+        bosses: 'Darkmaster Gandling · Vectus',
+        tip: '',
+        itemIds: ['bonecreeper-stylus', 'don-mauricio'],
+        upgradeIds: ['dark-advisors-pendant']
       },
       {
         id: 'brd',
@@ -1881,6 +2016,10 @@
         compareMissingOnly: false,
         enchantPhase: 'preraid',
         buildDetailPhase: 'preraid',
+        paperdollBuild: 'wrack-ds',
+        paperdollPhase: 'preraid',
+        paperdollSlot: 'Neck',
+        paperdollMissingOnly: false,
         theme: 'dark'
       };
     }
@@ -2321,9 +2460,21 @@
         });
       }
 
+      const getDungeonUpgradesForFilter = (d, bf) => (d.upgradeIds || []).filter(upId => {
+        if (bf === 'all') return true;
+        return getUpgradeBuildDeltas(upId).some(x => x.build.id === bf);
+      });
+      const countDungeonMissing = (d, bf) =>
+        d.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, bf)).length +
+        d.filteredUpgradeIds.filter(upId => !isUpgradeOwned(upId)).length;
+
       const visibleDungeons = DUNGEONS
-        .map(d => ({ ...d, filteredItemIds: getDungeonItemsForFilter(d, buildFilter) }))
-        .filter(d => buildFilter === 'all' || d.filteredItemIds.length > 0);
+        .map(d => ({
+          ...d,
+          filteredItemIds: getDungeonItemsForFilter(d, buildFilter),
+          filteredUpgradeIds: getDungeonUpgradesForFilter(d, buildFilter)
+        }))
+        .filter(d => buildFilter === 'all' || d.filteredItemIds.length > 0 || d.filteredUpgradeIds.length > 0);
 
       const activeBuildObj = BUILDS.find(b => b.id === buildFilter);
       const scopeLabel = activeBuildObj ? `${activeBuildObj.name} için ` : '';
@@ -2341,13 +2492,13 @@
           `;
         } else {
           const ranked = [...undone].sort((a, b) => {
-            const ma = a.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, buildFilter)).length;
-            const mb = b.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, buildFilter)).length;
+            const ma = countDungeonMissing(a, buildFilter);
+            const mb = countDungeonMissing(b, buildFilter);
             if (mb !== ma) return mb - ma;
             return a.priority - b.priority;
           });
           const best = ranked[0];
-          const bestMissing = best.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, buildFilter)).length;
+          const bestMissing = countDungeonMissing(best, buildFilter);
           hintEl.innerHTML = `
             <div class="flex items-center gap-2 text-slate-200">
               <i data-lucide="compass" class="w-4 h-4 text-purple-400 shrink-0"></i>
@@ -2363,7 +2514,7 @@
       }
 
       const displayDungeons = state.hideLootedDungeons
-        ? visibleDungeons.filter(d => d.filteredItemIds.some(id => !isItemEffectivelyOwned(id, buildFilter)))
+        ? visibleDungeons.filter(d => countDungeonMissing(d, buildFilter) > 0)
         : visibleDungeons;
       const sorted = [...displayDungeons].sort((a, b) => {
         if (state.sortDoneLast) {
@@ -2371,8 +2522,8 @@
           const db = state.dailyDone[b.id] ? 1 : 0;
           if (da !== db) return da - db;
         }
-        const ma = a.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, buildFilter)).length;
-        const mb = b.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, buildFilter)).length;
+        const ma = countDungeonMissing(a, buildFilter);
+        const mb = countDungeonMissing(b, buildFilter);
         if (buildFilter !== 'all' && mb !== ma) return mb - ma;
         return a.priority - b.priority;
       });
@@ -2381,7 +2532,8 @@
         const doneToday = Boolean(state.dailyDone[d.id]);
         const runs = state.totalRuns[d.id] || 0;
         const missingCount = d.filteredItemIds.filter(id => !isItemEffectivelyOwned(id, buildFilter)).length;
-        const allLootDone = missingCount === 0;
+        const missingUpCount = d.filteredUpgradeIds.filter(upId => !isUpgradeOwned(upId)).length;
+        const allLootDone = (missingCount + missingUpCount) === 0;
         const displayOrder = buildFilter === 'all' ? d.priority : (idx + 1);
 
         const itemsHtml = d.filteredItemIds.map(itemId => {
@@ -2414,6 +2566,30 @@
           `;
         }).join('');
 
+        const upgradesHtml = d.filteredUpgradeIds.map(upId => {
+          const up = UPGRADES[upId];
+          if (!up) return '';
+          const upOwned = isUpgradeOwned(up.id);
+          const deltas = getUpgradeBuildDeltas(up.id);
+          const scopeBadge = deltas.length === 1 ? `▲ Max BiS · ${deltas[0].build.short}` : `▲ Max BiS · ${deltas.length}/5`;
+          return `
+            <label class="flex items-center justify-between gap-2.5 p-2 rounded-lg border transition cursor-pointer ${
+              upOwned
+                ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200'
+                : 'bg-amber-950/15 border-amber-500/30 hover:border-amber-400/55 text-slate-200'
+            }">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <input type="checkbox" data-toggle-upgrade="${up.id}" ${upOwned ? 'checked' : ''} class="w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">${wowItemLinkHtml(up, upOwned ? 'line-through opacity-75' : '')}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(up.slot)} · ${escapeHtml(up.source.replace(/^[^—]+—\s*/, ''))}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35 shrink-0">${escapeHtml(scopeBadge)}</span>
+            </label>
+          `;
+        }).join('');
+
         return `
           <article class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3.5 transition ${
             doneToday ? 'border-emerald-500/40 bg-emerald-950/10' : ''
@@ -2427,16 +2603,17 @@
                     ${
                       allLootDone
                         ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Tüm itemler tamam · Real için</span>'
-                        : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${missingCount} eksik BiS</span>`
+                        : `${missingCount > 0 ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${missingCount} eksik BiS</span>` : ''}${missingUpCount > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">▲ ${missingUpCount} Max BiS</span>` : ''}`
                     }
                   </div>
                   <p class="text-xs text-slate-300 mt-1">${escapeHtml(d.bosses)}</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(d.tip)}</p>
+                  ${d.tip ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(d.tip)}</p>` : ''}
                 </div>
               </div>
 
               <div class="space-y-1.5 pt-1">
                 ${itemsHtml}
+                ${upgradesHtml}
               </div>
             </div>
 
@@ -3409,6 +3586,347 @@
       refreshWowhead();
     }
 
+    const PAPERDOLL_LEFT_SLOTS = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands'];
+    const PAPERDOLL_RIGHT_SLOTS = ['Waist', 'Legs', 'Feet', 'Finger 1', 'Finger 2', 'Trinket 1', 'Trinket 2'];
+    const PAPERDOLL_WEAPON_SLOTS = ['Main Hand', 'Off Hand', 'Wand'];
+    const PAPERDOLL_ALL_SLOTS = [...PAPERDOLL_LEFT_SLOTS, ...PAPERDOLL_RIGHT_SLOTS, ...PAPERDOLL_WEAPON_SLOTS];
+
+    const SLOT_LABELS_TR = {
+      'Head': 'HEAD', 'Neck': 'NECK', 'Shoulder': 'SHOULDER', 'Back': 'BACK',
+      'Chest': 'CHEST', 'Wrist': 'WRIST', 'Hands': 'HANDS', 'Waist': 'WAIST',
+      'Legs': 'LEGS', 'Feet': 'FEET', 'Finger 1': 'FINGER 1', 'Finger 2': 'FINGER 2',
+      'Trinket 1': 'TRINKET 1', 'Trinket 2': 'TRINKET 2',
+      'Main Hand': 'MAIN HAND', 'Off Hand': 'OFF HAND', 'Wand': 'WAND'
+    };
+
+    function slotSvgIcon(slot) {
+      const base = slot.replace(/\s+[12]$/, '');
+      const paths = {
+        'Head': '<path d="M5 14a7 7 0 0 1 14 0v3a2 2 0 0 1-2 2h-2l-1-3h-4l-1 3H7a2 2 0 0 1-2-2v-3Z"/><path d="M9 12h6"/>',
+        'Neck': '<path d="M6 5c0 4 2.7 7 6 7s6-3 6-7"/><circle cx="12" cy="15.5" r="3"/>',
+        'Shoulder': '<path d="M4 16c0-5 3.5-9 8-9s8 4 8 9l-3 2-5-2-5 2-3-2Z"/><path d="M8 12l4-2 4 2"/>',
+        'Back': '<path d="M7 4h10l2 15-7-3-7 3 2-15Z"/><path d="M12 4v12"/>',
+        'Chest': '<path d="M8 4 5 7l2 3v9h10v-9l2-3-3-3-4 2-4-2Z"/>',
+        'Wrist': '<rect x="5" y="8" width="14" height="8" rx="3"/><path d="M9 8v8M15 8v8"/>',
+        'Hands': '<path d="M7 11V6a1 1 0 1 1 2 0v4m0-5a1 1 0 1 1 2 0v5m0-4a1 1 0 1 1 2 0v4m0-3a1 1 0 1 1 2 0v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-3a1 1 0 1 1 2 0"/>',
+        'Waist': '<rect x="3" y="9" width="18" height="6" rx="2"/><rect x="9.5" y="8" width="5" height="8" rx="1"/>',
+        'Legs': '<path d="M7 4h10l1 16h-4l-2-8-2 8H6L7 4Z"/>',
+        'Feet': '<path d="M7 5h5v8l5 2a2 2 0 0 1 1.5 2v2H6V5h1Z"/>',
+        'Finger': '<circle cx="12" cy="13.5" r="5.5"/><path d="M9.5 6.5 12 4l2.5 2.5L12 8.5 9.5 6.5Z"/>',
+        'Trinket': '<path d="M12 3 18 9l-6 12L6 9l6-6Z"/><circle cx="12" cy="10.5" r="2"/>',
+        'Main Hand': '<path d="M19 5 9 15m0 0-3-1 1 3-3 2 2-3 3 1-1-3Zm5-10 3-1-1 3"/>',
+        'Off Hand': '<path d="M6 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2Z"/><path d="M9 8h6M9 12h4"/>',
+        'Wand': '<path d="M5 19 15 9"/><path d="m14 5 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/>'
+      };
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[base] || paths['Trinket']}</svg>`;
+    }
+
+    function getPaperdollSlotData(buildId, phase, slot) {
+      if (phase === 'phase1') {
+        const p1List = PHASE1_SLOTS[buildId] || [];
+        const p1Item = p1List.find(x => x.slot === slot) || null;
+        if (!p1Item) {
+          // 2H Staff occupies Off Hand in Phase 1
+          const mh = p1List.find(x => x.slot === 'Main Hand');
+          return { slot, isTwoHandLocked: slot === 'Off Hand' && Boolean(mh), twoHandItem: mh, mainItem: null, upgrade: null, owned: slot === 'Off Hand' && mh ? isP1Owned(mh) : false, coveredBy: null, enchantKey: null, enchanted: false, hasEnchant: false };
+        }
+        const owned = isP1Owned(p1Item);
+        const hasEnchant = Boolean(p1Item.enchant && p1Item.enchant !== 'Yok');
+        const enchantKey = p1Item.linkedItemId || p1Item.id;
+        return {
+          slot, isTwoHandLocked: false, mainItem: p1Item, isP1: true, upgrade: null,
+          owned, coveredBy: null, enchantText: p1Item.enchant || 'Yok',
+          hasEnchant, enchantKey, enchanted: hasEnchant ? Boolean(state.enchantedItems[enchantKey]) : false
+        };
+      }
+      // Pre-Raid mode
+      const mainItem = ITEMS.find(i => i.slot === slot && i.builds.includes(buildId)) || null;
+      const upInfo = (BUILD_UPGRADES[buildId] || {})[slot] || null;
+      const upgrade = upInfo ? { ...UPGRADES[upInfo.upgradeId], dps: upInfo.dps } : null;
+      const coveringUp = mainItem ? getItemCoveringUpgrade(mainItem, buildId) : null;
+      const directOwned = mainItem ? Boolean(state.ownedItems[mainItem.id]) : false;
+      const upOwned = upgrade ? isUpgradeOwned(upgrade.id) : false;
+      const owned = directOwned || Boolean(coveringUp);
+      const enchantText = mainItem ? ((mainItem.enchantByBuild && mainItem.enchantByBuild[buildId]) || mainItem.enchant || 'Yok') : 'Yok';
+      const hasEnchant = Boolean(enchantText && enchantText !== 'Yok');
+      const enchantKey = mainItem ? mainItem.id : null;
+      const p1Target = (PHASE1_SLOTS[buildId] || []).find(x => x.slot === slot) || null;
+      return {
+        slot, isTwoHandLocked: false, mainItem, isP1: false, upgrade, upOwned,
+        directOwned, owned, coveredBy: coveringUp, enchantText, hasEnchant, enchantKey,
+        enchanted: hasEnchant && enchantKey ? Boolean(state.enchantedItems[enchantKey]) : false,
+        p1Target
+      };
+    }
+
+    function renderCharacterPaperdoll() {
+      const root = document.getElementById('paperdoll-root');
+      if (!root) return;
+
+      const buildId = BUILDS.some(b => b.id === state.paperdollBuild) ? state.paperdollBuild : 'wrack-ds';
+      const phase = state.paperdollPhase === 'phase1' ? 'phase1' : 'preraid';
+      const build = BUILDS.find(b => b.id === buildId) || BUILDS[0];
+      const p1Build = PHASE1_BUILDS.find(b => b.id === buildId) || PHASE1_BUILDS[0];
+      const selectedSlot = PAPERDOLL_ALL_SLOTS.includes(state.paperdollSlot) ? state.paperdollSlot : 'Neck';
+
+      const slotMap = {};
+      PAPERDOLL_ALL_SLOTS.forEach(sl => {
+        slotMap[sl] = getPaperdollSlotData(buildId, phase, sl);
+      });
+
+      const countableSlots = PAPERDOLL_ALL_SLOTS.filter(sl => !slotMap[sl].isTwoHandLocked && slotMap[sl].mainItem);
+      const ownedSlotsCount = countableSlots.filter(sl => slotMap[sl].owned).length;
+      const totalSlotsCount = countableSlots.length;
+      const pct = totalSlotsCount > 0 ? Math.round((ownedSlotsCount / totalSlotsCount) * 100) : 0;
+      const missingSlots = countableSlots.filter(sl => !slotMap[sl].owned);
+
+      const dpsVal = phase === 'phase1' ? p1Build.p1Dps : build.dps;
+      const raceVal = phase === 'phase1' ? p1Build.race : build.race;
+      const talentsVal = phase === 'phase1' ? p1Build.talents : build.talents;
+
+      const renderSlotTile = (slot, isWeapon = false) => {
+        const d = slotMap[slot];
+        const isSel = slot === selectedSlot;
+        if (d.isTwoHandLocked) {
+          return `
+            <button type="button" data-paperdoll-slot="Main Hand" class="paperdoll-slot opacity-60 cursor-pointer ${isSel ? 'is-selected' : ''}">
+              <div class="pd-icon-box">${slotSvgIcon(slot)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[9px] font-bold tracking-wider text-slate-500">${SLOT_LABELS_TR[slot]}</div>
+                <div class="text-[11px] font-semibold text-slate-400 truncate">2H Staff</div>
+              </div>
+            </button>
+          `;
+        }
+        const displayItem = (!d.isP1 && d.coveredBy) ? d.coveredBy : d.mainItem;
+        const qClass = displayItem ? `q-${displayItem.quality || 'rare'}` : '';
+        const nameColor = displayItem
+          ? (displayItem.quality === 'epic' ? 'text-purple-300' : (displayItem.quality === 'uncommon' ? 'text-emerald-300' : 'text-sky-300'))
+          : 'text-slate-400';
+
+        const stateCls = d.coveredBy
+          ? 'is-maxbis'
+          : (d.owned ? 'is-owned' : '');
+        const focusCls = state.paperdollMissingOnly
+          ? (d.owned ? 'is-dimmed' : 'is-missing-focus')
+          : '';
+
+        const statusPip = d.coveredBy
+          ? '<span class="pd-status-pip bg-amber-400 text-slate-950" title="Max BiS ile karşılanıyor">⚡</span>'
+          : (d.owned ? '<span class="pd-status-pip bg-emerald-400 text-slate-950" title="Bende var">✓</span>' : '');
+
+        const upMarker = d.upgrade
+          ? `<span class="text-[9px] font-bold ${d.upOwned ? 'text-amber-300' : 'text-amber-400/60'}" title="Max BiS Yükseltmesi: ${escapeHtml(d.upgrade.name)}">▲</span>`
+          : '';
+        const enchDot = d.hasEnchant
+          ? (d.enchanted
+              ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Enchant basıldı"></span>'
+              : (d.owned ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" title="Enchant bekliyor"></span>' : ''))
+          : '';
+
+        return `
+          <button type="button" data-paperdoll-slot="${escapeHtml(slot)}" class="paperdoll-slot ${stateCls} ${focusCls} ${isSel ? 'is-selected' : ''}" title="${displayItem ? escapeHtml(displayItem.name) : escapeHtml(slot)}">
+            <div class="pd-icon-box ${qClass}">
+              ${slotSvgIcon(slot)}
+              ${statusPip}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[9px] font-bold tracking-wider ${isSel ? 'text-amber-300' : 'text-slate-400'} truncate">${SLOT_LABELS_TR[slot]}</span>
+                <span class="flex items-center gap-1 shrink-0">${upMarker}${enchDot}</span>
+              </div>
+              <div class="${isWeapon ? 'text-[10.5px]' : 'text-[11px]'} font-semibold leading-tight truncate ${nameColor}">
+                ${displayItem ? escapeHtml(displayItem.name) : '—'}
+              </div>
+            </div>
+          </button>
+        `;
+      };
+
+      // Build Inspector HTML for selectedSlot
+      const sel = slotMap[selectedSlot];
+      let inspectorHtml = '';
+      if (sel && sel.mainItem) {
+        const mainItem = sel.mainItem;
+        const statusBadge = sel.coveredBy
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">⚡ Max BiS Bende</span>`
+          : (sel.owned
+              ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ Bende Var</span>'
+              : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35">Eksik</span>');
+
+        const mainToggleAttr = sel.isP1
+          ? `data-toggle-p1-direct="${escapeHtml(mainItem.id)}" data-p1-build-ref="${escapeHtml(buildId)}"`
+          : `data-toggle-item="${escapeHtml(mainItem.id)}" data-covered-by="${(!sel.directOwned && sel.coveredBy) ? escapeHtml(sel.coveredBy.name) : ''}"`;
+
+        const enchantRow = sel.hasEnchant ? `
+          <div class="mt-2 pt-2 border-t border-borderDark/60 flex items-center justify-between gap-2">
+            <div class="text-[11px] text-emerald-300/95 truncate">
+              <span class="text-slate-400">Enchant:</span> ${escapeHtml(sel.enchantText)}
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer shrink-0 ${sel.enchanted ? 'text-emerald-300' : 'text-slate-300'}">
+              <input type="checkbox" data-toggle-enchant="${escapeHtml(sel.enchantKey)}" ${sel.enchanted ? 'checked' : ''} class="w-3.5 h-3.5 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40" />
+              <span>${sel.enchanted ? 'Basıldı' : 'Bas'}</span>
+            </label>
+          </div>
+        ` : '';
+
+        const upgradeBlock = (!sel.isP1 && sel.upgrade) ? `
+          <div class="rounded-xl p-2.5 border transition ${sel.upOwned ? 'bg-amber-500/15 border-amber-400/50' : 'bg-obsidian/70 border-amber-500/25'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-bold tracking-wider text-amber-300 uppercase">▲ Max BiS Yükseltme</span>
+              <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(sel.upgrade.dps)}</span>
+            </div>
+            <label class="flex items-start justify-between gap-2 cursor-pointer">
+              <div class="min-w-0">
+                <div class="text-xs font-bold">${wowItemLinkHtml(sel.upgrade, sel.upOwned ? 'line-through opacity-75' : '')}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(sel.upgrade.source)}</div>
+                <div class="text-[10px] text-amber-300/80 mt-0.5">${escapeHtml(sel.upgrade.reason)}</div>
+              </div>
+              <input type="checkbox" data-toggle-upgrade="${escapeHtml(sel.upgrade.id)}" ${sel.upOwned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
+            </label>
+          </div>
+        ` : '';
+
+        const p1TargetBlock = (!sel.isP1 && sel.p1Target) ? (() => {
+          const p1Owned = isP1Owned(sel.p1Target);
+          return `
+            <div class="rounded-xl p-2.5 border border-purple-500/25 bg-purple-950/20">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold tracking-wider text-purple-300 uppercase">Phase 1 Raid Hedefi</span>
+                <span class="text-[10px] text-slate-400">${p1Owned ? '✓ Elde Edildi' : 'Raid'}</span>
+              </div>
+              <label class="flex items-start justify-between gap-2 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold">${wowItemLinkHtml(sel.p1Target, p1Owned ? 'line-through opacity-75' : '')}</div>
+                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(sel.p1Target.source)}</div>
+                </div>
+                <input type="checkbox" data-toggle-p1-direct="${escapeHtml(sel.p1Target.id)}" data-p1-build-ref="${escapeHtml(buildId)}" ${p1Owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-purple-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
+              </label>
+            </div>
+          `;
+        })() : '';
+
+        const sharedBuildsHtml = (!sel.isP1 && mainItem.builds) ? `
+          <div class="flex items-center justify-between gap-2 pt-1 text-[10px] text-slate-400">
+            <span>Kullanılan build:</span>
+            <span class="font-semibold text-purple-200">${mainItem.builds.length === 5 ? '5/5 Ortak' : mainItem.builds.map(bid => (BUILDS.find(b => b.id === bid) || {}).short).join(' · ')}</span>
+          </div>
+        ` : '';
+
+        inspectorHtml = `
+          <div class="paperdoll-inspector rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-display text-xs font-bold tracking-wider text-amber-300 uppercase">${SLOT_LABELS_TR[selectedSlot]}</span>
+                ${statusBadge}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-paperdoll-next-missing="-1" title="Önceki eksik slot" class="w-6 h-6 rounded-md bg-obsidian/80 hover:bg-surfaceHover border border-borderDark text-slate-300 text-xs flex items-center justify-center transition">‹</button>
+                <button type="button" data-paperdoll-next-missing="1" title="Sonraki eksik slot" class="w-6 h-6 rounded-md bg-obsidian/80 hover:bg-surfaceHover border border-borderDark text-slate-300 text-xs flex items-center justify-center transition">›</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl p-2.5 border transition ${sel.owned ? 'bg-emerald-950/20 border-emerald-500/35' : 'bg-obsidian/70 border-borderDark/80'}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">${sel.isP1 ? 'Phase 1 BiS' : 'Ana BiS (Main)'}</span>
+                ${(!sel.directOwned && sel.coveredBy) ? maxBisBadgeHtml(sel.coveredBy) : ''}
+              </div>
+              <label class="flex items-start justify-between gap-2 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold">${wowItemLinkHtml(mainItem, sel.owned ? 'line-through opacity-75' : '')}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(mainItem.source)}</div>
+                  ${mainItem.note ? `<div class="text-[10px] text-amber-300/85 mt-0.5">${escapeHtml(mainItem.note)}</div>` : ''}
+                </div>
+                <input type="checkbox" ${mainToggleAttr} ${sel.owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
+              </label>
+              ${enchantRow}
+            </div>
+
+            ${upgradeBlock}
+            ${p1TargetBlock}
+            ${sharedBuildsHtml}
+          </div>
+        `;
+      }
+
+      const buildPillsHtml = BUILDS.map(b => {
+        const active = b.id === buildId;
+        return `
+          <button type="button" data-paperdoll-build="${b.id}" class="px-2 py-1 rounded-lg text-[10.5px] font-semibold transition border ${
+            active
+              ? 'bg-purple-600 text-white border-purple-400/60 shadow-sm'
+              : 'bg-obsidian/60 text-slate-300 border-borderDark/80 hover:border-purple-500/40 hover:text-white'
+          }">${escapeHtml(b.short)}</button>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <!-- Phase & Missing Filter Row -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="inline-flex p-0.5 rounded-xl bg-obsidian/80 border border-borderDark/90">
+            <button type="button" data-paperdoll-phase="preraid" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+              phase === 'preraid' ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'
+            }">PRE-RAID</button>
+            <button type="button" data-paperdoll-phase="phase1" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+              phase === 'phase1' ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'
+            }">PHASE 1</button>
+          </div>
+          <button type="button" data-paperdoll-missing-toggle="1" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+            state.paperdollMissingOnly
+              ? 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+              : 'bg-obsidian/60 text-slate-300 border-borderDark hover:border-purple-500/40'
+          }">
+            <span>${state.paperdollMissingOnly ? '● Eksikler Vurgulu' : 'Eksikleri Vurgula'}</span>
+          </button>
+        </div>
+
+        <!-- 5 Build Switcher -->
+        <div class="flex flex-wrap gap-1">
+          ${buildPillsHtml}
+        </div>
+
+        <!-- Character Header Telemetry -->
+        <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-obsidian/65 border border-borderDark/80">
+          <div class="min-w-0">
+            <div class="font-display text-sm font-bold text-white leading-tight truncate">${escapeHtml(build.name)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(raceVal)} · <span class="font-mono-num text-purple-300">${escapeHtml(talentsVal)}</span></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="text-right">
+              <div class="font-mono-num text-sm font-bold text-amber-300 leading-none">${escapeHtml(dpsVal)}</div>
+              <div class="text-[9px] tracking-wider text-slate-400 uppercase mt-0.5">SIM DPS</div>
+            </div>
+            <div class="px-2 py-1 rounded-lg text-center border ${
+              missingSlots.length === 0
+                ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                : 'bg-purple-500/15 border-purple-500/35 text-purple-200'
+            }">
+              <div class="font-mono-num text-xs font-bold leading-none">${ownedSlotsCount}/${totalSlotsCount}</div>
+              <div class="text-[9px] text-slate-400 mt-0.5">%${pct}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paperdoll 14 Armor/Accessory Slots -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <div class="space-y-1.5 min-w-0">
+            ${PAPERDOLL_LEFT_SLOTS.map(sl => renderSlotTile(sl)).join('')}
+          </div>
+          <div class="space-y-1.5 min-w-0">
+            ${PAPERDOLL_RIGHT_SLOTS.map(sl => renderSlotTile(sl)).join('')}
+          </div>
+        </div>
+
+        <!-- Bottom Weapon Bar (3 Slots) -->
+        <div class="pt-1.5 border-t border-borderDark/70 grid grid-cols-3 gap-1.5">
+          ${PAPERDOLL_WEAPON_SLOTS.map(sl => renderSlotTile(sl, true)).join('')}
+        </div>
+
+        <!-- Selected Slot Detail Inspector -->
+        ${inspectorHtml}
+      `;
+    }
+
     function renderAll() {
       applyTheme();
       renderKPIs();
@@ -3421,6 +3939,7 @@
       if (state.activeTab === 'enchants') renderEnchantsTab();
       if (state.activeTab === 'phase1') renderPhase1Tab();
       updateP1Badge();
+      renderCharacterPaperdoll();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
@@ -3441,9 +3960,74 @@
         return;
       }
 
+      const pdSlotBtn = e.target.closest('[data-paperdoll-slot]');
+      if (pdSlotBtn) {
+        state.paperdollSlot = pdSlotBtn.dataset.paperdollSlot;
+        saveState();
+        renderCharacterPaperdoll();
+        refreshWowhead();
+        return;
+      }
+
+      const pdBuildBtn = e.target.closest('[data-paperdoll-build]');
+      if (pdBuildBtn) {
+        state.paperdollBuild = pdBuildBtn.dataset.paperdollBuild;
+        saveState();
+        renderCharacterPaperdoll();
+        refreshWowhead();
+        return;
+      }
+
+      const pdPhaseBtn = e.target.closest('[data-paperdoll-phase]');
+      if (pdPhaseBtn) {
+        state.paperdollPhase = pdPhaseBtn.dataset.paperdollPhase;
+        saveState();
+        renderCharacterPaperdoll();
+        refreshWowhead();
+        return;
+      }
+
+      const pdMissingBtn = e.target.closest('[data-paperdoll-missing-toggle]');
+      if (pdMissingBtn) {
+        state.paperdollMissingOnly = !state.paperdollMissingOnly;
+        saveState();
+        renderCharacterPaperdoll();
+        refreshWowhead();
+        return;
+      }
+
+      const pdNavBtn = e.target.closest('[data-paperdoll-next-missing]');
+      if (pdNavBtn) {
+        const dir = Number(pdNavBtn.dataset.paperdollNextMissing) || 1;
+        const buildId = state.paperdollBuild || 'wrack-ds';
+        const phase = state.paperdollPhase || 'preraid';
+        const missing = PAPERDOLL_ALL_SLOTS.filter(sl => {
+          const d = getPaperdollSlotData(buildId, phase, sl);
+          return !d.isTwoHandLocked && d.mainItem && !d.owned;
+        });
+        if (missing.length === 0) {
+          showToast('Bu build için tüm slotlar tamamlandı!');
+        } else {
+          const curIdx = missing.indexOf(state.paperdollSlot);
+          const nextIdx = curIdx === -1 ? 0 : (curIdx + dir + missing.length) % missing.length;
+          state.paperdollSlot = missing[nextIdx];
+          saveState();
+          renderCharacterPaperdoll();
+          refreshWowhead();
+        }
+        return;
+      }
+
+      if (e.target.closest('#btn-jump-paperdoll')) {
+        const el = document.getElementById('character-sheet-aside');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
       const buildCard = e.target.closest('[data-build-card]');
       if (buildCard) {
         const bid = buildCard.dataset.buildCard;
+        state.paperdollBuild = bid;
         if (state.activeTab === 'builds') {
           state.selectedBuildSheet = bid;
         } else {
