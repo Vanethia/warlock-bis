@@ -683,6 +683,10 @@
             <i data-lucide="shield" class="w-3.5 h-3.5 text-purple-300"></i>
             <span>Ekipman</span>
           </button>
+          <div id="lang-toggle" class="inline-flex p-0.5 rounded-xl bg-obsidian/70 border border-borderDark shrink-0" role="group" aria-label="Dil / Language">
+            <button type="button" data-set-lang="tr" class="px-2 py-1 rounded-lg text-[11px] font-bold transition">TR</button>
+            <button type="button" data-set-lang="en" class="px-2 py-1 rounded-lg text-[11px] font-bold transition">EN</button>
+          </div>
           <button id="btn-theme" type="button" title="Açık / Koyu Tema Değiştir" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl whitespace-nowrap bg-obsidian/70 hover:bg-surfaceHover border border-borderDark text-xs font-semibold text-slate-200 transition shrink-0">
           <i id="icon-theme" data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
           <span id="label-theme">Açık Tema</span>
@@ -2050,6 +2054,7 @@
         paperdollSlot: 'Neck',
         paperdollMissingOnly: false,
         paperdollSlotPicks: {},
+        lang: 'tr',
         theme: 'dark'
       };
     }
@@ -2124,6 +2129,7 @@
           hideLootedDungeons: Boolean(parsed.hideLootedDungeons),
           dailyBuildFilter: typeof parsed.dailyBuildFilter === 'string' ? parsed.dailyBuildFilter : 'all',
           paperdollSlotPicks: parsed.paperdollSlotPicks && typeof parsed.paperdollSlotPicks === 'object' ? parsed.paperdollSlotPicks : {},
+          lang: parsed.lang === 'en' ? 'en' : 'tr',
           theme: parsed.theme === 'light' ? 'light' : 'dark'
         };
       } catch (e) {
@@ -2148,6 +2154,7 @@
           hideLootedDungeons: state.hideLootedDungeons,
           dailyBuildFilter: state.dailyBuildFilter,
           paperdollSlotPicks: state.paperdollSlotPicks || {},
+          lang: state.lang === 'en' ? 'en' : 'tr',
           theme: state.theme
         }));
       } catch (e) {
@@ -2155,11 +2162,423 @@
       }
     }
 
+
+    // === TR / EN Localization Engine ===
+    const EN_EXACT = {
+      'Sim v261 · 13 Aralık 2026': 'Sim v261 · Dec 13, 2026',
+      'Warlock Build & BiS Takipçisi': 'Warlock Build & BiS Tracker',
+      "5 Warlock build'i için Pre-Raid & Phase 1 Raid BiS takibi, talent ağaçları, enchantlar ve günlük zindan rotası.": 'Pre-Raid & Phase 1 Raid BiS tracker, talent trees, enchants, and daily dungeon route for 5 Warlock builds.',
+      'Ekipman': 'Gear',
+      'Açık Tema': 'Light Mode',
+      'Koyu Tema': 'Dark Mode',
+      'Açık / Koyu Tema Değiştir': 'Toggle Light / Dark Mode',
+      'Discord Özeti': 'Discord Summary',
+      'İlerlemeni Discord tablosu olarak kopyala': 'Copy your progress as a Discord summary',
+      'Link Paylaş': 'Share Link',
+      'İlerlemeni paylaşılabilir link olarak kopyala': 'Copy your progress as a shareable link',
+      'Yedeği Kopyala': 'Copy Backup',
+      'JSON yedeğini panoya kopyala': 'Copy JSON backup to clipboard',
+      '.JSON İndir': 'Download .JSON',
+      'JSON yedeğini dosya olarak indir': 'Download JSON backup file',
+      'Yedek Yükle': 'Import Backup',
+      'JSON yedeği yükle': 'Import JSON backup',
+      'Sıfırla': 'Reset',
+      'Tüm verileri sıfırla': 'Reset all data',
+      'Toplam BiS İlerleme': 'Total BiS Progress',
+      '/ 26 tekil item': '/ 26 unique items',
+      'Bugünkü Zindanlar': "Today's Dungeons",
+      'Yeni Gün': 'New Day',
+      '5 Build Hazırlık Durumu': '5 Build Readiness',
+      '(Filtrelemek için tıkla)': '(Click to filter)',
+      'Henüz işaretli item yok': 'No items checked yet',
+      'Günlük 7 Zindan': 'Daily 7 Dungeons',
+      '26 BiS Item': '26 BiS Items',
+      'Build & Talentler': 'Builds & Talents',
+      'Karşılaştır': 'Compare',
+      'Enchant Takibi': 'Enchant Tracker',
+      'Phase 1 Raid': 'Phase 1 Raid',
+      "BiS'i bitenleri gizle": 'Hide completed BiS',
+      'Bugün dönülenleri alta al': 'Move done today to bottom',
+      'Item, boss, zindan veya enchant ara...': 'Search item, boss, dungeon, or enchant...',
+      "Tüm Build'ler (26 Item)": 'All Builds (26 Items)',
+      'Durum: Tümü': 'Status: All',
+      'Sadece Eksikler': 'Missing Only',
+      'Sadece Alınanlar': 'Owned Only',
+      'Hızlı Kıyas:': 'Quick Compare:',
+      'Aynı Build: Pre-Raid → Phase 1': 'Same Build: Pre-Raid → Phase 1',
+      'Sadece farklılar': 'Differences only',
+      'Sadece eksiklerim': 'My missing only',
+      'Build ve aşamaları yer değiştir': 'Swap builds and phases',
+      'Item Elimde · Enchant Bekliyor': 'Owned · Needs Enchant',
+      'Enchant Basılmadı': 'Not Enchanted',
+      'Enchant Basıldı': 'Enchanted',
+      'Phase 1 Raid BiS Takibi (5 Build)': 'Phase 1 Raid BiS Tracker (5 Builds)',
+      'Pre-Raid ile ortak parçalar (Robe of the Void, Royal Seal, Weakness Analyzer vb.) otomatik senkronize edilir.': 'Shared Pre-Raid pieces (Robe of the Void, Royal Seal, Weakness Analyzer, etc.) sync automatically.',
+      'Phase 1 item, boss veya raid ara...': 'Search Phase 1 item, boss, or raid...',
+      'Kaynak: Tümü': 'Source: All',
+      'Pre-Raid / Craft / Satıcı': 'Pre-Raid / Craft / Vendor',
+      'Eksik': 'Missing',
+      'Elde Edildi': 'Obtained',
+      'Veri kaynağı:': 'Data source:',
+      'Topluluk yapımı takip aracı · Blizzard Entertainment ile resmi bağı yoktur.': 'Community tracker · Not affiliated with Blizzard Entertainment.',
+      'Kısayollar:': 'Shortcuts:',
+      'Sekme': 'Tabs',
+      'Item Ara': 'Search',
+      'Yedek Yükle (JSON)': 'Import Backup (JSON)',
+      'JSON yedeğini aşağıya yapıştırabilir veya doğrudan .json dosyasını seçerek yükleyebilirsin.': 'Paste your JSON backup below or select a .json file directly.',
+      '.JSON Dosyası Seç': 'Choose .JSON File',
+      'veya aşağıya yapıştır': 'or paste below',
+      'Vazgeç': 'Cancel',
+      'Yükle': 'Import',
+      'Tüm Verileri Sıfırla?': 'Reset All Data?',
+      'İşaretlediğin tüm itemler, enchant tikleri, günlük zindan tikleri, toplam koşu sayıları ve Tarnished Undermine Real sayacı sıfırlanacak.': 'All checked items, enchants, daily dungeon checks, run counts, and Tarnished Undermine Real counter will be reset.',
+      'Evet, Sıfırla': 'Yes, Reset',
+      'Eksikleri Vurgula': 'Highlight Missing',
+      '● Eksikler Vurgulu': '● Missing Highlighted',
+      '✓ Bende Var': '✓ Owned',
+      '⚡ Max BiS Bende': '⚡ Max BiS Owned',
+      'Seçili': 'Selected',
+      '✓ Var': '✓ Owned',
+      'Kullanılan build:': 'Used by builds:',
+      '5/5 Ortak': '5/5 Shared',
+      'Önceki eksik slot': 'Previous missing slot',
+      'Sonraki eksik slot': 'Next missing slot',
+      'Enchant basıldı': 'Enchanted',
+      'Enchant basıldı olarak işaretle': 'Mark as enchanted',
+      'Elde edildi': 'Obtained',
+      'Bende var': 'Owned',
+      'Max BiS bende': 'Max BiS owned',
+      'Phase 1 hedefi seçili': 'Phase 1 target selected',
+      'Enchant bekliyor': 'Needs enchant',
+      'Koşu:': 'Runs:',
+      'Bugün İşaretle': 'Mark Done',
+      'Bugün Döndüm': 'Done Today',
+      'Zindan Dışı Parçalar': 'Non-Dungeon Pieces',
+      'Tamamı alındı': 'All obtained',
+      'Pix Xizzix (Real), Tailoring üretimi, Silithus görevi ve AH parçaları.': 'Pix Xizzix (Real), Tailoring crafts, Silithus quest, and AH pieces.',
+      'Tümü': 'All',
+      'Zindan': 'Dungeon',
+      'Satıcı': 'Vendor',
+      'Üretim (Craft)': 'Crafted',
+      'Üretim': 'Crafted',
+      'Görev': 'Quest',
+      '▲ Max BiS Yükseltmeleri': '▲ Max BiS Upgrades',
+      'Seçili filtrelere uyan Max BiS upgrade bulunamadı.': 'No Max BiS upgrades match the selected filters.',
+      'Seçili filtrelere uyan item bulunamadı.': 'No items match the selected filters.',
+      'Seçili filtreye uyan enchant bulunamadı.': 'No enchants match the selected filter.',
+      'Seçili filtrelere uyan slot farkı bulunamadı.': 'No slot differences match the selected filters.',
+      'Neden Realistic BiS değil:': 'Why not Realistic BiS:',
+      'Talent Ağacı': 'Talent Tree',
+      '· İkonların üzerine gelerek talent adını görebilirsin': '· Hover icons to view talent details',
+      'Gizle': 'Hide',
+      'Göster': 'Show',
+      '✓ Bu slotta en iyi seçenek (ek yükseltme yok)': '✓ Best option in this slot (no further upgrade)',
+      '▲ Max BiS Yükseltmesi': '▲ Max BiS Upgrade',
+      'Sim DPS Farkı': 'Sim DPS Diff',
+      'Eşit Sim DPS': 'Equal Sim DPS',
+      'Build B Geçiş Maliyeti & Pet': 'Build B Swap Cost & Pet',
+      'Bu aşamada boş': 'Empty in this phase',
+      'Aynı Item · Enchant Farkı': 'Same Item · Diff Enchant',
+      'Farklı Seçim': 'Different Choice',
+      'Aynı Parça': 'Same Piece',
+      'Alınmadı': 'Not taken',
+      'Tam puan': 'Maxed',
+      'Kısmi puan': 'Partial',
+      'Yok (Aktif pet yok)': 'None (No active pet)',
+      'Yok (Demonology 0 puan)': 'None (0 pts in Demonology)',
+      'Tailoring Üretimi (BoE)': 'Tailoring Craft (BoE)',
+      'Tailoring Üretimi (BoP)': 'Tailoring Craft (BoP)',
+      'Blacksmithing Üretimi (BoE)': 'Blacksmithing Craft (BoE)',
+      'Dire Maul — Harnessing Shadows görevi': 'Dire Maul — Harnessing Shadows Quest',
+      'Silithus — Armaments of War görevi': 'Silithus — Armaments of War Quest',
+      'UBRS Görev Ödülü': 'UBRS Quest Reward',
+      'Görev ödülü (alternatif seçim)': 'Quest reward (alternative choice)',
+      'Düşürmesi zor (Vectus)': 'Hard to drop (Vectus)',
+      'Pahalı · Tailoring gerektirir (BoP)': 'Expensive · Requires Tailoring (BoP)',
+      'Tier 0.5 görev zinciri · Pahalı': 'Tier 0.5 quest chain · Expensive',
+      'Üretimi ve AH fiyatı pahalı': 'Expensive to craft / AH',
+      'AH fiyatı pahalı': 'Expensive on AH',
+      'Düşürmesi zor (Blazeroar) · Pet çabuk ölüyor': 'Hard to drop (Blazeroar) · Pet dies quickly',
+      'Wrack DS için üretilen Fel Cape ile eşdeğerdir': 'Equivalent to crafted Fel Cape for Wrack DS',
+      'Enchant: Shadow Demo için Revelation, diğer 4 build için +30 Spell Power': 'Enchant: Revelation for Shadow Demo, +30 Spell Power for other 4 builds',
+      'Alternatif: Book of the Dead (Skeleton pet ~+12 DPS sim dışı)': 'Alternative: Book of the Dead (Skeleton pet ~+12 DPS outside sim)',
+      'Fire Demo: +6 SP & +40 Armor · Diğer 3 build: Haste +1%': 'Fire Demo: +6 SP & +40 Armor · Other 3 builds: Haste +1%',
+      'Skul nadir spawn olur; giriş koridorunu mutlaka kontrol et.': 'Skul is a rare spawn; always check the entrance hallway.',
+      'Lord Valthalak çağırmak için grupta Brazier of Beckoning (Tier 0.5) gerekir.': 'Summoning Lord Valthalak requires Brazier of Beckoning (Tier 0.5).',
+      'Arena + Argelmach rotası hızlıdır; tek koşuda ikisi de kesilebilir.': 'Arena + Argelmach route is fast; both can be cleared in one run.',
+      "Imp'ler hayattayken boss az hasar alır; önce imp'leri erit, Shadowbolt'u kes.": 'Boss takes reduced damage while imps are alive; kill imps first and interrupt Shadowbolt.',
+      'İlk boss olduğu için hızlıca kesip çıkılabilir.': 'First boss in the instance — quick kill and reset.',
+      'Görevi bir kez bitirince Royal Seal alınır; sonrasında sadece DM North yeterlidir.': 'Finish the quest once for Royal Seal; afterwards only DM North is needed.',
+      'Dire Maul North · Harnessing Shadows Görevi': 'Dire Maul North · Harnessing Shadows Quest',
+      'Cannon Master Willey (Live) · The Unforgiven (Giriş) · Skul (Nadir)': 'Cannon Master Willey (Live) · The Unforgiven (Entrance) · Skul (Rare)',
+      '✓ Tüm Pix Xizzix parçaları tamamlandı · Booty Bay (28.4, 75.8)': '✓ All Pix Xizzix pieces obtained · Booty Bay (28.4, 75.8)',
+      'Bu build için tüm slotlar tamamlandı!': 'All slots completed for this build!',
+      'Günlük zindan tikleri sıfırlandı — yeni gün hazır!': 'Daily dungeon checks reset — ready for a new day!',
+      'Yedek JSON panoya kopyalandı!': 'Backup JSON copied to clipboard!',
+      'Yedek dosyası indirildi (warlock-bis-yedek.json)': 'Backup file downloaded (warlock-bis-yedek.json)',
+      'Dosya okundu — Yükle butonuna basabilirsin.': 'File loaded — click Import to apply.',
+      'Yedek başarıyla yüklendi!': 'Backup imported successfully!',
+      'Geçersiz JSON formatı.': 'Invalid JSON format.',
+      'Tüm takip verileri sıfırlandı.': 'All tracker data has been reset.',
+      'Açık tema aktif edildi.': 'Light mode enabled.',
+      'Koyu tema aktif edildi.': 'Dark mode enabled.',
+      'Discord özeti panoya kopyalandı!': 'Discord summary copied to clipboard!',
+      'Paylaşım linki panoya kopyalandı!': 'Share link copied to clipboard!',
+      'Paylaşılan ilerleme linki yüklendi!': 'Shared progress link loaded!',
+      'Aktif Pet': 'Active Pet',
+      'Feda (Demonic Sacrifice)': 'Sacrifice (Demonic Sacrifice)',
+      'Oyun Tarzı': 'Playstyle',
+      'Not': 'Note',
+      'Toplam Enchant': 'Total Enchants',
+      'Enchant Hazır': 'Enchanted',
+      'Item Var · Bekleyen': 'Owned · Pending',
+      'Kalan': 'Remaining',
+      'Basıldı': 'Done',
+      'Bekliyor': 'Pending',
+      'Item Eksik': 'Item Missing',
+      'Pre-Raid Enchant': 'Pre-Raid Enchants',
+      'Phase 1 Enchant': 'Phase 1 Enchants',
+      'Pre-Raid BiS': 'Pre-Raid BiS',
+      'Phase 1 BiS': 'Phase 1 BiS',
+      'Yok': 'None'
+    };
+
+    const EN_REGEX = [
+      [/^\/ (\d+) zindan$/, '/ $1 dungeons'],
+      [/^Toplam: (\d+) koşu$/, 'Total: $1 runs'],
+      [/^Gereken: (\d+) Real$/, 'Needed: $1 Real'],
+      [/^✓ Tamamlandı \((\d+) Real\)$/, '✓ Completed ($1 Real)'],
+      [/^Sıradaki \(#(\d+)\): (.+?) · (\d+) Real kaldı$/, 'Next (#$1): $2 · $3 Real left'],
+      [/^Sıradaki \(#(\d+)\): (.+?) · Hazır!$/, 'Next (#$1): $2 · Ready!'],
+      [/^En yakın build: (.+)$/, 'Closest build: $1'],
+      [/^Tümü \((\d+) Zindan\)$/, 'All ($1 Dungeons)'],
+      [/^(\d+) eksik BiS$/, '$1 missing BiS'],
+      [/^(\d+) eksik$/, '$1 missing'],
+      [/^(\d+) eksik BiS düşüyor$/, '$1 missing BiS drops'],
+      [/^\((\d+) eksik BiS düşüyor\)$/, '($1 missing BiS drops)'],
+      [/^\(Real farmı için açık\)$/, '(Open for Real farm)'],
+      [/^Bugün kalan: (\d+) zindan$/, 'Remaining today: $1 dungeons'],
+      [/^(\d+)\/(\d+) Tamamlandı$/, '$1/$2 Completed'],
+      [/^(\d+)\/5 Build$/, '$1/5 Builds'],
+      [/^(\d+)\/(\d+) parça$/, '$1/$2 pieces'],
+      [/^(\d+) \/ (\d+) slot tamamlandı$/, '$1 / $2 slots completed'],
+      [/^Slot & Hazırlık \((\d+) Slot\)$/, 'Slots & Readiness ($1 Slots)'],
+      [/^(.+?) \+([0-9.]+) DPS önde$/, '$1 +$2 DPS ahead'],
+      [/^2H Silah \((.+?)\) — Off Hand boş$/, '2H Weapon ($1) — Off Hand occupied'],
+      [/^(.+?) · Satır (\d+) \((\d+)\+ puan\)$/, '$1 · Row $2 ($3+ pts)'],
+      [/^(.+?) · Satır (\d+)$/, '$1 · Row $2'],
+      [/^(.+?) alındı \(-(\d+) Real\)$/, '$1 obtained (-$2 Real)'],
+      [/^(.+?) geri alındı \(\+(\d+) Real iade\)$/, '$1 unchecked (+$2 Real refunded)'],
+      [/^Bu parça Max BiS \((.+?)\) ile otomatik karşılanıyor\. Kaldırmak için (.+?) tikini kaldır\.$/, 'Automatically covered by Max BiS ($1). Uncheck $2 to remove.'],
+      [/^(.+?) işaretlendi · ilgili normal BiS parçaları otomatik tamamlandı!$/, '$1 checked · corresponding Pre-Raid BiS items auto-completed!'],
+      [/^Satıcı: (.+)$/, 'Vendor: $1'],
+      [/^Satıcı \((.+)\)$/, 'Vendor ($1)'],
+      [/^Alterac Valley Satıcısı \((.+)\)$/, 'Alterac Valley Vendor ($1)'],
+      [/^Phase 1 Raid Drop \(Boss henüz bilinmiyor\)$/, 'Phase 1 Raid Drop (Boss TBD)'],
+      [/^Max BiS: Scholomance Vectus'tan Dark Advisor's Pendant \(\+3\.4 DPS\)$/, "Max BiS: Dark Advisor's Pendant from Scholomance Vectus (+3.4 DPS)"],
+      [/^Önerilen sıradaki zindan:$/, 'Suggested next dungeon:'],
+      [/^(.+?) için Önerilen sıradaki zindan:$/, 'Suggested next dungeon for $1:'],
+      [/^Bugünkü (\d+) zindanın tamamı dönüldü! Yarın için$/, 'All $1 dungeons done today! For tomorrow use'],
+      [/^(.+?) için Bugünkü (\d+) zindanın tamamı dönüldü! Yarın için$/, 'All $2 dungeons for $1 done today! For tomorrow use'],
+      [/^butonunu kullanabilirsin\.$/, 'button.'],
+      [/^Baz (.+)$/, 'Base $1']
+    ];
+
+    const TALENT_NOTES_EN = {
+      'imp-life-tap': 'Increases mana gained from Life Tap, keeping your rotation smooth on long boss fights.',
+      'suppression': 'Increases Affliction spell hit chance; crucial for reaching hit cap with early gear.',
+      'imp-corruption': 'Reduces Corruption cast time to make it instant cast.',
+      'grim-reach': 'Increases the range of your Affliction spells.',
+      'soul-harvesting': 'Utility talent for Soul Shard generation and health sustain.',
+      'imp-drains': 'Improves Drain Life / Drain Soul channeling efficiency.',
+      'imp-agony': 'Boosts Bane of Agony damage for DoT-focused builds.',
+      'fel-concentration': 'Reduces pushback suffered while channeling Drain spells.',
+      'amp-curse': 'Active cooldown that empowers your next Curse.',
+      'pandemic': 'Allows periodic DoT ticks to critically strike and improves DoT crit scaling.',
+      'malevolence': 'Core DPS talent directly increasing Affliction damage and spell power.',
+      'nightfall': 'Gives Corruption and Drain ticks a chance to proc an instant Shadow Bolt.',
+      'curse-of-exhaustion': 'Control curse that slows target movement speed.',
+      'siphon-life': 'Affliction DoT that deals Shadow damage while restoring health.',
+      'soul-siphon': 'Increases damage scaling based on your Affliction effects on the target.',
+      'shadow-mastery': 'Increases damage dealt by all Shadow spells and DoTs.',
+      'wrack': 'Affliction capstone; core finisher and DoT synergy for Wrack DS.',
+      'imp-health-funnel': 'Improves Health Funnel pet healing efficiency.',
+      'imp-imp': 'Empowers Imp abilities and Firebolt damage (core for Fire Demo).',
+      'demonic-embrace': 'Increases Stamina; scales with Demonic Knowledge and survivability.',
+      'unholy-power': 'Increases damage dealt by your active demon pet (Imp, Succubus, etc.).',
+      'demonic-aegis': 'Enhances Demon Armor / Fel Armor for extra Spell Power and survivability.',
+      'imp-voidwalker': 'Improves Voidwalker defensive and threat abilities.',
+      'fel-vitality': 'Increases Intellect and Stamina for both you and your active demon.',
+      'demonic-energies': 'Improves pet energy/mana regeneration and ability uptime.',
+      'imp-sayaad': 'Empowers Succubus (Sayaad) Lash of Pain and melee damage (core for Shadow Demo).',
+      'demonic-sacrifice': 'Sacrifice a demon for a permanent +15% Shadow (Imp) or +15% Fire (Succubus) damage buff.',
+      'master-summoner': 'Reduces demon summon cast time and mana cost.',
+      'decimation': 'Demonology execute talent enabling fast Soul Fire casts.',
+      'fel-domination': 'Makes your next demon summon much faster and cheaper.',
+      'demonic-brand': 'Key WoW Forever Demonology talent triggering bonus damage from pet attacks.',
+      'imp-felhunter': 'Enhances Felhunter abilities and mana/resistance utility.',
+      'soul-link': 'Splits damage taken with your active pet and adds Demonology synergy.',
+      'demonic-knowledge': 'Grants Warlock Spell Power scaling with your active pet Stamina and Intellect.',
+      'master-demo': 'Deep Demonology talent granting bonus damage/crit based on your active demon.',
+      'demonic-pact': 'Demonology capstone; pet crits grant Spell Power to you and your party.',
+      'destructive-reach': 'Increases Destruction spell range and reduces threat.',
+      'imp-sb': 'Shadow Bolt crits apply a bonus Shadow damage debuff on the target.',
+      'bane': 'Core Destruction talent reducing cast time of Shadow Bolt, Immolate, and Soul Fire.',
+      'molten-skin': 'Defensive Destruction talent reducing damage taken.',
+      'cataclysm': 'Reduces mana cost of Destruction spells for sustained fights.',
+      'aftermath': 'Adds extra utility and Fire/Destro rotation synergy to Destruction spells.',
+      'ruin': 'Greatly increases the critical strike damage bonus of Destruction spells.',
+      'shadowburn': 'Instant high-damage Shadow finisher.',
+      'intensity': 'Reduces pushback on Fire and Destruction spells.',
+      'agonizing-flames': 'Empowers Immolate and Fire periodic/direct damage.',
+      'conflagrate': 'Consumes Immolate on the target for instant high Fire burst.',
+      'pyroclasm': 'Opens bonus damage windows from Fire crits/effects.',
+      'bane-of-havoc': 'Multi-target curse duplicating part of your damage onto a second target.',
+      'fire-brimstone': 'Increases Incinerate and Fire damage against targets afflicted by Immolate.',
+      'shadow-flame': 'Deep Destruction talent boosting Spell Power scaling of Shadow and Fire spells.',
+      'incinerate': 'Destruction capstone; main Fire filler dealing heavy damage on Immolate targets.'
+    };
+
+    function trStr(raw) {
+      if (state.lang !== 'en' || !raw) return raw;
+      const trimmed = raw.trim();
+      if (!trimmed) return raw;
+      let out = EN_EXACT[trimmed];
+      if (!out) {
+        for (let i = 0; i < EN_REGEX.length; i++) {
+          const [rx, rep] = EN_REGEX[i];
+          if (rx.test(trimmed)) {
+            out = trimmed.replace(rx, rep);
+            break;
+          }
+        }
+      }
+      if (!out) {
+        // Partial inline phrase replacements for mixed strings
+        let s = trimmed;
+        if (s.includes('Satıcı:')) s = s.replace(/Satıcı:/g, 'Vendor:');
+        if (s.includes('Tailoring Üretimi')) s = s.replace(/Tailoring Üretimi/g, 'Tailoring Craft');
+        if (s.includes('Blacksmithing Üretimi')) s = s.replace(/Blacksmithing Üretimi/g, 'Blacksmithing Craft');
+        if (s.includes('Alterac Valley Satıcısı')) s = s.replace(/Alterac Valley Satıcısı/g, 'Alterac Valley Vendor');
+        if (s.includes('(Boss henüz bilinmiyor)')) s = s.replace(/\(Boss henüz bilinmiyor\)/g, '(Boss TBD)');
+        if (s.includes('görevi')) s = s.replace(/görevi/g, 'quest');
+        if (s.includes('Nadir Boss')) s = s.replace(/Nadir Boss/g, 'Rare Boss');
+        if (s.includes('Ortak')) s = s.replace(/Ortak/g, 'Shared');
+        if (s !== trimmed) out = s;
+      }
+      if (!out) return raw;
+      const lead = raw.match(/^\s*/)[0];
+      const trail = raw.match(/\s*$/)[0];
+      return lead + out + trail;
+    }
+
+    const STATIC_TR_NODES = [];
+    let staticCaptured = false;
+    function captureStaticTurkish() {
+      if (staticCaptured) return;
+      staticCaptured = true;
+      const staticRoots = [
+        document.querySelector('header'),
+        document.querySelector('nav.nav-dock'),
+        document.querySelector('footer'),
+        document.getElementById('modal-import'),
+        document.getElementById('modal-reset'),
+        document.getElementById('panel-daily'),
+        document.getElementById('panel-items'),
+        document.getElementById('panel-compare'),
+        document.getElementById('panel-enchants'),
+        document.getElementById('panel-phase1'),
+        ...document.querySelectorAll('section')
+      ].filter(Boolean);
+      const seenNodes = new Set();
+      const seenEls = new Set();
+      staticRoots.forEach(root => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+          if (seenNodes.has(n)) continue;
+          if (n.parentElement && n.parentElement.closest('#daily-dungeons-grid, #items-list, #builds-strip, #paperdoll-root, #build-slots-grid, #build-talent-card, #build-pet-card, #build-detail-header, #compare-slots-list, #compare-summary-banner, #enchants-list, #enchant-summary-strip, #p1-items-list, #p1-builds-strip, #daily-smart-hint, #daily-build-filter-bar, #category-pills, #enchant-source-pills, #enchant-phase-pills')) continue;
+          const v = n.nodeValue;
+          if (v && v.trim()) {
+            seenNodes.add(n);
+            STATIC_TR_NODES.push({ type: 'text', node: n, tr: v });
+          }
+        }
+        root.querySelectorAll('[title],[placeholder]').forEach(el => {
+          if (seenEls.has(el)) return;
+          if (el.closest('#daily-dungeons-grid, #items-list, #builds-strip, #paperdoll-root')) return;
+          seenEls.add(el);
+          if (el.hasAttribute('title')) STATIC_TR_NODES.push({ type: 'attr', el, attr: 'title', tr: el.getAttribute('title') });
+          if (el.hasAttribute('placeholder')) STATIC_TR_NODES.push({ type: 'attr', el, attr: 'placeholder', tr: el.getAttribute('placeholder') });
+        });
+      });
+    }
+
+    function translateSubtreeToEn(root) {
+      if (!root || state.lang !== 'en') return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.nodeValue || !n.nodeValue.trim()) continue;
+        const p = n.parentElement;
+        if (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'CODE')) continue;
+        const next = trStr(n.nodeValue);
+        if (next !== n.nodeValue) n.nodeValue = next;
+      }
+      root.querySelectorAll('[title],[placeholder]').forEach(el => {
+        if (el.hasAttribute('title')) {
+          const v = el.getAttribute('title');
+          const next = trStr(v);
+          if (next !== v) el.setAttribute('title', next);
+        }
+        if (el.hasAttribute('placeholder')) {
+          const v = el.getAttribute('placeholder');
+          const next = trStr(v);
+          if (next !== v) el.setAttribute('placeholder', next);
+        }
+      });
+    }
+
+    function updateLangToggleUI() {
+      document.documentElement.lang = state.lang === 'en' ? 'en' : 'tr';
+      document.title = state.lang === 'en'
+        ? 'WoW Forever — Warlock Build & BiS Tracker'
+        : 'WoW Forever — Warlock Build & BiS Takipçisi';
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const active = btn.dataset.setLang === (state.lang || 'tr');
+        btn.className = `px-2 py-1 rounded-lg text-[11px] font-bold transition ${
+          active
+            ? 'bg-purple-600 text-white shadow-sm'
+            : 'text-slate-300 hover:text-white'
+        }`;
+      });
+    }
+
+    function applyLanguage() {
+      captureStaticTurkish();
+      updateLangToggleUI();
+      // Always restore static nodes to canonical Turkish first
+      STATIC_TR_NODES.forEach(rec => {
+        if (rec.type === 'text') {
+          if (rec.node.nodeValue !== rec.tr) rec.node.nodeValue = rec.tr;
+        } else {
+          if (rec.el.getAttribute(rec.attr) !== rec.tr) rec.el.setAttribute(rec.attr, rec.tr);
+        }
+      });
+      // Re-apply theme button label after static restore
+      const isDark = state.theme !== 'light';
+      const lbl = document.getElementById('label-theme');
+      if (lbl) lbl.textContent = isDark ? (state.lang === 'en' ? 'Light Mode' : 'Açık Tema') : (state.lang === 'en' ? 'Dark Mode' : 'Koyu Tema');
+      if (state.lang === 'en') {
+        translateSubtreeToEn(document.body);
+      }
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = msg;
+      toastMsg.textContent = trStr(msg);
       toast.classList.remove('opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
       if (toastTimer) clearTimeout(toastTimer);
@@ -4156,6 +4575,7 @@
         <!-- Selected Slot Detail Inspector -->
         ${inspectorHtml}
       `;
+      if (state.lang === 'en') translateSubtreeToEn(root);
     }
 
     function renderAll() {
@@ -4171,6 +4591,7 @@
       if (state.activeTab === 'phase1') renderPhase1Tab();
       updateP1Badge();
       renderCharacterPaperdoll();
+      applyLanguage();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
@@ -4181,6 +4602,17 @@
     document.addEventListener('click', (e) => {
       if (e.target.closest('[data-stop-label]')) {
         e.stopPropagation();
+        return;
+      }
+      const langBtn = e.target.closest('[data-set-lang]');
+      if (langBtn) {
+        const nextLang = langBtn.dataset.setLang === 'en' ? 'en' : 'tr';
+        if (state.lang !== nextLang) {
+          state.lang = nextLang;
+          saveState();
+          renderAll();
+          showToast(nextLang === 'en' ? 'Language switched to English.' : 'Dil Türkçe olarak değiştirildi.');
+        }
         return;
       }
       const tabBtn = e.target.closest('[data-tab]');
@@ -4611,7 +5043,7 @@
       const reqPts = (row - 1) * 5;
       const rankColor = pts === 0 ? 'text-slate-400' : (pts >= max ? 'text-amber-300' : 'text-emerald-400');
       const statusText = pts === 0 ? 'Alınmadı' : (pts >= max ? 'Tam puan' : 'Kısmi puan');
-      const note = TALENT_NOTES[id] || '';
+      const note = (state.lang === 'en' ? TALENT_NOTES_EN[id] : TALENT_NOTES[id]) || TALENT_NOTES[id] || '';
       const usedBy = BUILDS
         .map(b => ({ short: b.short, p: (BUILD_TALENTS[b.id] || {})[id] || 0 }))
         .filter(x => x.p > 0)
