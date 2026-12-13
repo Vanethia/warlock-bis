@@ -3820,7 +3820,40 @@
       const pct = totalSlotsCount > 0 ? Math.round((ownedSlotsCount / totalSlotsCount) * 100) : 0;
       const missingSlots = countableSlots.filter(sl => !slotMap[sl].owned);
 
-      const dpsVal = phase === 'phase1' ? p1Build.p1Dps : build.dps;
+      const parseDpsNumber = (str) => {
+        if (!str) return 0;
+        const m = String(str).replace(/,/g, '').match(/([+-]?\d+(?:\.\d+)?)/);
+        return m ? parseFloat(m[1]) : 0;
+      };
+      const formatSimDps = (num) => {
+        const fixed = num.toFixed(1);
+        return num >= 1000 ? fixed.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : fixed;
+      };
+
+      let bonusDps = 0;
+      const bonusSources = [];
+      if (phase === 'preraid') {
+        PAPERDOLL_ALL_SLOTS.forEach(sl => {
+          const d = slotMap[sl];
+          if (!d || !d.upgrade) return;
+          const isUpActive = d.activePick === 'upgrade' || (d.activePick === 'phase1' && d.p1Target && d.p1Target.name === d.upgrade.name);
+          if (isUpActive) {
+            const delta = parseDpsNumber(d.upgrade.dps);
+            if (delta > 0) {
+              bonusDps += delta;
+              bonusSources.push(`${d.upgrade.name} (+${delta.toFixed(1)})`);
+            }
+          }
+        });
+      }
+
+      const baseDpsNum = parseDpsNumber(phase === 'phase1' ? p1Build.p1Dps : build.dps);
+      const dpsVal = (phase === 'preraid' && bonusDps > 0)
+        ? formatSimDps(baseDpsNum + bonusDps)
+        : (phase === 'phase1' ? p1Build.p1Dps : build.dps);
+      const dpsBonusBadge = (phase === 'preraid' && bonusDps > 0)
+        ? ` <span class="text-emerald-300 font-bold" title="Baz ${escapeHtml(build.dps)} + ${escapeHtml(bonusSources.join(', '))}">+${bonusDps.toFixed(1)}</span>`
+        : '';
       const raceVal = phase === 'phase1' ? p1Build.race : build.race;
       const talentsVal = phase === 'phase1' ? p1Build.talents : build.talents;
 
@@ -4061,8 +4094,8 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <div class="text-right">
-              <div class="font-mono-num text-sm font-bold text-amber-300 leading-none">${escapeHtml(dpsVal)}</div>
-              <div class="text-[9px] tracking-wider text-slate-400 uppercase mt-0.5">SIM DPS</div>
+              <div class="font-mono-num text-sm font-bold ${bonusDps > 0 ? 'text-emerald-300' : 'text-amber-300'} leading-none">${escapeHtml(dpsVal)}</div>
+              <div class="text-[9px] tracking-wider text-slate-400 uppercase mt-0.5">SIM DPS${dpsBonusBadge}</div>
             </div>
             <div class="px-2 py-1 rounded-lg text-center border ${
               missingSlots.length === 0
