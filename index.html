@@ -3789,13 +3789,35 @@
       const enchantText = mainItem ? ((mainItem.enchantByBuild && mainItem.enchantByBuild[buildId]) || mainItem.enchant || 'Yok') : 'Yok';
       const hasEnchant = Boolean(enchantText && enchantText !== 'Yok');
       const enchantKey = mainItem ? mainItem.id : null;
+      const mainEnchanted = hasEnchant && enchantKey ? Boolean(state.enchantedItems[enchantKey]) : false;
+
+      const upEnchantKey = upgrade ? (upgrade.linkedItemId || `up:${upgrade.id}`) : null;
+      const upEnchanted = hasEnchant && upEnchantKey ? Boolean(state.enchantedItems[upEnchantKey]) : false;
+
+      const p1EnchantText = p1Target ? (p1Target.enchant || 'Yok') : 'Yok';
+      const p1HasEnchant = Boolean(p1EnchantText && p1EnchantText !== 'Yok');
+      const p1EnchantKey = p1Target ? (p1Target.linkedItemId || p1Target.id) : null;
+      const p1Enchanted = p1HasEnchant && p1EnchantKey ? Boolean(state.enchantedItems[p1EnchantKey]) : false;
+
+      let activeHasEnchant = hasEnchant;
+      let activeEnchanted = mainEnchanted;
+      if (activePick === 'phase1' && p1Target) {
+        activeHasEnchant = p1HasEnchant;
+        activeEnchanted = p1Enchanted;
+      } else if (activePick === 'upgrade' && upgrade) {
+        activeHasEnchant = hasEnchant;
+        activeEnchanted = upEnchanted;
+      }
 
       return {
         slot, isTwoHandLocked: false, mainItem, displayItem, activePick, isP1: false,
         upgrade, upOwned, p1Target, p1Owned,
         directOwned, owned, isCoveredDisplay, coveredBy: coveringUp,
-        enchantText, hasEnchant, enchantKey,
-        enchanted: hasEnchant && enchantKey ? Boolean(state.enchantedItems[enchantKey]) : false
+        enchantText, hasEnchant: activeHasEnchant, mainHasEnchant: hasEnchant,
+        enchantKey, mainEnchanted,
+        upEnchantKey, upEnchanted,
+        p1EnchantText, p1HasEnchant, p1EnchantKey, p1Enchanted,
+        enchanted: activeEnchanted
       };
     }
 
@@ -3944,14 +3966,20 @@
         const upPicked = !sel.isP1 && sel.activePick === 'upgrade';
         const p1Picked = !sel.isP1 && sel.activePick === 'phase1';
 
-        const enchantRow = sel.hasEnchant ? `
+        const renderEnchantRow = (text, key, isChecked) => `
           <div class="mt-2 pt-2 border-t border-borderDark/60 flex items-center justify-between gap-2" data-stop-pick="1">
             <div class="text-[11px] text-emerald-300/95 truncate">
-              <span class="text-slate-400">Enchant:</span> ${escapeHtml(sel.enchantText)}
+              <span class="text-slate-400">Enchant:</span> ${escapeHtml(text)}
             </div>
-            <input type="checkbox" data-toggle-enchant="${escapeHtml(sel.enchantKey)}" ${sel.enchanted ? 'checked' : ''} title="${sel.enchanted ? 'Enchant basıldı' : 'Enchant basıldı olarak işaretle'}" aria-label="Enchant basıldı" class="w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 cursor-pointer shrink-0" />
+            <input type="checkbox" data-toggle-enchant="${escapeHtml(key)}" ${isChecked ? 'checked' : ''} title="${isChecked ? 'Enchant basıldı' : 'Enchant basıldı olarak işaretle'}" aria-label="Enchant basıldı" class="w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 cursor-pointer shrink-0" />
           </div>
-        ` : '';
+        `;
+
+        const mainHasEnch = sel.isP1 ? sel.hasEnchant : sel.mainHasEnchant;
+        const mainEnchChecked = sel.isP1 ? sel.enchanted : sel.mainEnchanted;
+        const enchantRow = (mainHasEnch && sel.enchantKey) ? renderEnchantRow(sel.enchantText, sel.enchantKey, mainEnchChecked) : '';
+        const upEnchantRow = (!sel.isP1 && sel.upgrade && sel.mainHasEnchant && sel.upEnchantKey) ? renderEnchantRow(sel.enchantText, sel.upEnchantKey, sel.upEnchanted) : '';
+        const p1EnchantRow = (!sel.isP1 && sel.p1Target && sel.p1HasEnchant && sel.p1EnchantKey) ? renderEnchantRow(sel.p1EnchantText, sel.p1EnchantKey, sel.p1Enchanted) : '';
 
         const upgradeBlock = (!sel.isP1 && sel.upgrade) ? `
           <div data-paperdoll-pick="upgrade" data-pick-slot="${escapeHtml(selectedSlot)}" class="inspector-option-card rounded-xl p-2.5 border ${upPicked ? 'is-picked' : ''} ${sel.upOwned ? 'bg-amber-500/15 border-amber-400/50' : 'bg-obsidian/70 border-amber-500/25'}">
@@ -3973,6 +4001,7 @@
               </div>
               <input type="checkbox" data-stop-pick="1" data-toggle-upgrade="${escapeHtml(sel.upgrade.id)}" ${sel.upOwned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
             </div>
+            ${upEnchantRow}
           </div>
         ` : '';
 
@@ -3997,6 +4026,7 @@
                 </div>
                 <input type="checkbox" data-stop-pick="1" data-toggle-p1-direct="${escapeHtml(sel.p1Target.id)}" data-p1-build-ref="${escapeHtml(buildId)}" ${p1Owned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="w-4 h-4 rounded border-purple-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
               </div>
+              ${p1EnchantRow}
             </div>
           `;
         })() : '';
