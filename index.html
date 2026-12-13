@@ -9,10 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    window.whTooltips = { colorLinks: true, iconizeLinks: true, renameLinks: false, iconSize: 'medium' };
-  </script>
-  <script src="https://wow.zamimg.com/js/tooltips.js"></script>
+  <!-- Item icons loaded via VPN-free GitHub Pages sprite sheet (xnwlk.github.io/BIS/icons.jpg) -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -580,6 +577,38 @@
     .pd-icon-box.q-epic { border-color: #a855f7; box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.28); }
     .pd-icon-box.q-rare { border-color: #3b82f6; box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.24); }
     .pd-icon-box.q-uncommon { border-color: #22c55e; box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.24); }
+    .pd-icon-img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background-image: url('https://xnwlk.github.io/BIS/icons.jpg');
+      background-repeat: no-repeat;
+      display: block;
+    }
+    .wow-sprite-ico {
+      display: inline-block;
+      box-sizing: content-box;
+      flex-shrink: 0;
+      background-image: url('https://xnwlk.github.io/BIS/icons.jpg');
+      background-repeat: no-repeat;
+      border-radius: 4px;
+      border: 1.5px solid #475569;
+      vertical-align: middle;
+    }
+    .wow-sprite-ico.q-epic { border-color: #a855f7; }
+    .wow-sprite-ico.q-rare { border-color: #3b82f6; }
+    .wow-sprite-ico.q-uncommon { border-color: #22c55e; }
+    .inspector-option-card {
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .inspector-option-card:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+    }
+    .inspector-option-card.is-picked {
+      box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.55);
+      border-color: rgba(251, 191, 36, 0.85) !important;
+    }
     .pd-status-pip {
       position: absolute;
       right: -4px;
@@ -2020,6 +2049,7 @@
         paperdollPhase: 'preraid',
         paperdollSlot: 'Neck',
         paperdollMissingOnly: false,
+        paperdollSlotPicks: {},
         theme: 'dark'
       };
     }
@@ -2093,6 +2123,7 @@
           sortDoneLast: Boolean(parsed.sortDoneLast),
           hideLootedDungeons: Boolean(parsed.hideLootedDungeons),
           dailyBuildFilter: typeof parsed.dailyBuildFilter === 'string' ? parsed.dailyBuildFilter : 'all',
+          paperdollSlotPicks: parsed.paperdollSlotPicks && typeof parsed.paperdollSlotPicks === 'object' ? parsed.paperdollSlotPicks : {},
           theme: parsed.theme === 'light' ? 'light' : 'dark'
         };
       } catch (e) {
@@ -2116,6 +2147,7 @@
           sortDoneLast: state.sortDoneLast,
           hideLootedDungeons: state.hideLootedDungeons,
           dailyBuildFilter: state.dailyBuildFilter,
+          paperdollSlotPicks: state.paperdollSlotPicks || {},
           theme: state.theme
         }));
       } catch (e) {
@@ -2225,10 +2257,86 @@
         .replace(/"/g, '&quot;');
     }
 
-    function wowItemLinkHtml(item, extraClass = '') {
+    const ITEM_SPRITE_COLS = 24;
+    const ITEM_SPRITE_ROWS = 29;
+    const ITEM_ICON_INDEX = {
+      "Arcanoweave Cloak": 191,
+      "Astral Veil": 668,
+      "Ban'thok Sash": 16,
+      "Band of the Bound Wyrm": 412,
+      "Belt of the Archmage": 21,
+      "Black Court Bindings": 673,
+      "Bonecreeper Stylus": 330,
+      "Channeler's Ring": 417,
+      "Dark Advisor's Pendant": 378,
+      "Deathmist Wraps": 287,
+      "Demonheart Boots": 652,
+      "Demonheart Gloves": 650,
+      "Demonheart Leggings": 649,
+      "Demonheart Robes": 675,
+      "Demonheart Skullcap": 676,
+      "Demonheart Spaulders": 651,
+      "Don Mauricio's Band of Domination": 318,
+      "Dryad's Wrist Bindings": 242,
+      "Eye of the Beast": 284,
+      "Felcloth Gloves": 140,
+      "Gloves of Spell Mastery": 116,
+      "Ironbark Staff": 27,
+      "Key to the Kingdom": 655,
+      "King's Covenant": 684,
+      "Leggings of Overwhelming Power": 600,
+      "Leggings of Torment": 256,
+      "Mantle of the Timbermaw": 374,
+      "Master's Belt of Shadow Wrath": 78,
+      "Master's Boots of Shadow Wrath": 55,
+      "Nacreous Shell Necklace": 35,
+      "Omnicast Boots": 55,
+      "Outrider's Silk Leggings": 438,
+      "Prism of Duality": 660,
+      "Robe of Winter Night": 338,
+      "Robe of the Void": 340,
+      "Robes of Dark Summons": 54,
+      "Royal Seal of Eldre'Thalas": 389,
+      "Rune Band of Wizardry": 398,
+      "Sageblade": 454,
+      "Sandworm Skin Gloves": 133,
+      "Shawl of the Seventh Vision": 268,
+      "Shriekstep Slippers": 664,
+      "Skul's Ghastly Touch": 163,
+      "Skyshroud Leggings": 124,
+      "Songstone of Ironforge": 82,
+      "Spellweaver's Turban": 469,
+      "Sublime Wristguards": 242,
+      "Tearfall Bracers of Shadow Wrath": 242,
+      "Therazane's Touch": 407,
+      "Tome of Shadow Force": 319,
+      "Wand of Forgotten Wails": 657,
+      "Weakness Analyzer": 562,
+      "Wildweave Pants": 131,
+      "Zarla's Snack Pouch": 584
+    };
+
+    function getItemSpriteStyle(itemName, px) {
+      const idx = ITEM_ICON_INDEX[itemName];
+      if (idx === undefined) return null;
+      const col = idx % ITEM_SPRITE_COLS;
+      const row = Math.floor(idx / ITEM_SPRITE_COLS);
+      return `width:${px}px;height:${px}px;background-size:${ITEM_SPRITE_COLS * px}px ${ITEM_SPRITE_ROWS * px}px;background-position:-${col * px}px -${row * px}px;`;
+    }
+
+    function itemSpriteHtml(item, px = 18, extraClass = '') {
+      if (!item || !item.name) return '';
+      const st = getItemSpriteStyle(item.name, px);
+      if (!st) return '';
+      const qClass = `q-${item.quality || 'rare'}`;
+      return `<span class="wow-sprite-ico ${qClass} ${extraClass}" style="${st}" aria-hidden="true"></span>`;
+    }
+
+    function wowItemLinkHtml(item, extraClass = '', iconPx = 18) {
       const url = `https://www.wowhead.com/forever/item=${item.itemId}`;
       const qClass = `quality-${item.quality || 'rare'}`;
-      return `<a href="${url}" target="_blank" rel="noopener noreferrer" data-wowhead="item=${item.itemId}&domain=forever" data-stop-label="1" class="wow-item-link ${qClass} ${extraClass}">${escapeHtml(item.name)}</a>`;
+      const ico = iconPx > 0 ? itemSpriteHtml(item, iconPx) : '';
+      return `<span class="inline-flex items-center gap-1.5 min-w-0 max-w-full align-middle">${ico}<a href="${url}" target="_blank" rel="noopener noreferrer" data-stop-label="1" class="wow-item-link ${qClass} ${extraClass} truncate">${escapeHtml(item.name)}</a></span>`;
     }
 
     function refreshWowhead() {
@@ -3621,41 +3729,71 @@
       return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[base] || paths['Trinket']}</svg>`;
     }
 
+    function getPaperdollSlotPick(buildId, slot) {
+      const picks = state.paperdollSlotPicks || {};
+      return picks[`${buildId}::${slot}`] || null;
+    }
+
     function getPaperdollSlotData(buildId, phase, slot) {
       if (phase === 'phase1') {
         const p1List = PHASE1_SLOTS[buildId] || [];
         const p1Item = p1List.find(x => x.slot === slot) || null;
         if (!p1Item) {
-          // 2H Staff occupies Off Hand in Phase 1
           const mh = p1List.find(x => x.slot === 'Main Hand');
-          return { slot, isTwoHandLocked: slot === 'Off Hand' && Boolean(mh), twoHandItem: mh, mainItem: null, upgrade: null, owned: slot === 'Off Hand' && mh ? isP1Owned(mh) : false, coveredBy: null, enchantKey: null, enchanted: false, hasEnchant: false };
+          return { slot, isTwoHandLocked: slot === 'Off Hand' && Boolean(mh), twoHandItem: mh, mainItem: null, displayItem: null, activePick: 'phase1', upgrade: null, owned: slot === 'Off Hand' && mh ? isP1Owned(mh) : false, coveredBy: null, enchantKey: null, enchanted: false, hasEnchant: false };
         }
         const owned = isP1Owned(p1Item);
         const hasEnchant = Boolean(p1Item.enchant && p1Item.enchant !== 'Yok');
         const enchantKey = p1Item.linkedItemId || p1Item.id;
         return {
-          slot, isTwoHandLocked: false, mainItem: p1Item, isP1: true, upgrade: null,
+          slot, isTwoHandLocked: false, mainItem: p1Item, displayItem: p1Item, activePick: 'phase1', isP1: true, upgrade: null,
           owned, coveredBy: null, enchantText: p1Item.enchant || 'Yok',
           hasEnchant, enchantKey, enchanted: hasEnchant ? Boolean(state.enchantedItems[enchantKey]) : false
         };
       }
-      // Pre-Raid mode
+      // Pre-Raid mode (supports user-selected slot target: 'main' | 'upgrade' | 'phase1')
       const mainItem = ITEMS.find(i => i.slot === slot && i.builds.includes(buildId)) || null;
       const upInfo = (BUILD_UPGRADES[buildId] || {})[slot] || null;
       const upgrade = upInfo ? { ...UPGRADES[upInfo.upgradeId], dps: upInfo.dps } : null;
       const coveringUp = mainItem ? getItemCoveringUpgrade(mainItem, buildId) : null;
       const directOwned = mainItem ? Boolean(state.ownedItems[mainItem.id]) : false;
       const upOwned = upgrade ? isUpgradeOwned(upgrade.id) : false;
-      const owned = directOwned || Boolean(coveringUp);
+      const p1Target = (PHASE1_SLOTS[buildId] || []).find(x => x.slot === slot) || null;
+      const p1Owned = p1Target ? isP1Owned(p1Target) : false;
+
+      // Resolve active pick for this slot
+      let rawPick = getPaperdollSlotPick(buildId, slot);
+      if (rawPick === 'upgrade' && !upgrade) rawPick = null;
+      if (rawPick === 'phase1' && !p1Target) rawPick = null;
+      const activePick = rawPick || (coveringUp && upgrade ? 'upgrade' : 'main');
+
+      let displayItem = mainItem;
+      let owned = directOwned || Boolean(coveringUp);
+      let isCoveredDisplay = Boolean(coveringUp);
+      if (activePick === 'phase1' && p1Target) {
+        displayItem = p1Target;
+        owned = p1Owned;
+        isCoveredDisplay = false;
+      } else if (activePick === 'upgrade' && upgrade) {
+        displayItem = upgrade;
+        owned = upOwned;
+        isCoveredDisplay = upOwned;
+      } else if (!rawPick && coveringUp) {
+        displayItem = coveringUp;
+        owned = true;
+        isCoveredDisplay = true;
+      }
+
       const enchantText = mainItem ? ((mainItem.enchantByBuild && mainItem.enchantByBuild[buildId]) || mainItem.enchant || 'Yok') : 'Yok';
       const hasEnchant = Boolean(enchantText && enchantText !== 'Yok');
       const enchantKey = mainItem ? mainItem.id : null;
-      const p1Target = (PHASE1_SLOTS[buildId] || []).find(x => x.slot === slot) || null;
+
       return {
-        slot, isTwoHandLocked: false, mainItem, isP1: false, upgrade, upOwned,
-        directOwned, owned, coveredBy: coveringUp, enchantText, hasEnchant, enchantKey,
-        enchanted: hasEnchant && enchantKey ? Boolean(state.enchantedItems[enchantKey]) : false,
-        p1Target
+        slot, isTwoHandLocked: false, mainItem, displayItem, activePick, isP1: false,
+        upgrade, upOwned, p1Target, p1Owned,
+        directOwned, owned, isCoveredDisplay, coveredBy: coveringUp,
+        enchantText, hasEnchant, enchantKey,
+        enchanted: hasEnchant && enchantKey ? Boolean(state.enchantedItems[enchantKey]) : false
       };
     }
 
@@ -3698,25 +3836,28 @@
             </button>
           `;
         }
-        const displayItem = (!d.isP1 && d.coveredBy) ? d.coveredBy : d.mainItem;
+        const displayItem = d.displayItem || d.mainItem;
         const qClass = displayItem ? `q-${displayItem.quality || 'rare'}` : '';
         const nameColor = displayItem
           ? (displayItem.quality === 'epic' ? 'text-purple-300' : (displayItem.quality === 'uncommon' ? 'text-emerald-300' : 'text-sky-300'))
           : 'text-slate-400';
 
-        const stateCls = d.coveredBy
+        const stateCls = d.isCoveredDisplay
           ? 'is-maxbis'
           : (d.owned ? 'is-owned' : '');
         const focusCls = state.paperdollMissingOnly
           ? (d.owned ? 'is-dimmed' : 'is-missing-focus')
           : '';
 
-        const statusPip = d.coveredBy
-          ? '<span class="pd-status-pip bg-amber-400 text-slate-950" title="Max BiS ile karşılanıyor">⚡</span>'
+        const statusPip = d.isCoveredDisplay
+          ? '<span class="pd-status-pip bg-amber-400 text-slate-950" title="Max BiS bende">⚡</span>'
           : (d.owned ? '<span class="pd-status-pip bg-emerald-400 text-slate-950" title="Bende var">✓</span>' : '');
 
-        const upMarker = d.upgrade
-          ? `<span class="text-[9px] font-bold ${d.upOwned ? 'text-amber-300' : 'text-amber-400/60'}" title="Max BiS Yükseltmesi: ${escapeHtml(d.upgrade.name)}">▲</span>`
+        const p1PinTag = (!d.isP1 && d.activePick === 'phase1')
+          ? '<span class="text-[8.5px] font-bold px-1 rounded bg-purple-500/25 text-purple-200 border border-purple-400/40 leading-tight" title="Phase 1 hedefi seçili">P1</span>'
+          : '';
+        const upMarker = (!d.isP1 && d.upgrade && d.activePick !== 'phase1')
+          ? `<span class="text-[9px] font-bold ${(d.upOwned || d.activePick === 'upgrade') ? 'text-amber-300' : 'text-amber-400/60'}" title="Max BiS: ${escapeHtml(d.upgrade.name)}">▲</span>`
           : '';
         const enchDot = d.hasEnchant
           ? (d.enchanted
@@ -3724,16 +3865,21 @@
               : (d.owned ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" title="Enchant bekliyor"></span>' : ''))
           : '';
 
+        const spriteStyle = displayItem ? getItemSpriteStyle(displayItem.name, 30) : null;
+        const iconInner = spriteStyle
+          ? `<span class="pd-icon-img" style="${spriteStyle}" aria-hidden="true"></span>`
+          : slotSvgIcon(slot);
+
         return `
           <button type="button" data-paperdoll-slot="${escapeHtml(slot)}" class="paperdoll-slot ${stateCls} ${focusCls} ${isSel ? 'is-selected' : ''}" title="${displayItem ? escapeHtml(displayItem.name) : escapeHtml(slot)}">
             <div class="pd-icon-box ${qClass}">
-              ${slotSvgIcon(slot)}
+              ${iconInner}
               ${statusPip}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-[9px] font-bold tracking-wider ${isSel ? 'text-amber-300' : 'text-slate-400'} truncate">${SLOT_LABELS_TR[slot]}</span>
-                <span class="flex items-center gap-1 shrink-0">${upMarker}${enchDot}</span>
+                <span class="flex items-center gap-1 shrink-0">${p1PinTag}${upMarker}${enchDot}</span>
               </div>
               <div class="${isWeapon ? 'text-[10.5px]' : 'text-[11px]'} font-semibold leading-tight truncate ${nameColor}">
                 ${displayItem ? escapeHtml(displayItem.name) : '—'}
@@ -3748,7 +3894,7 @@
       let inspectorHtml = '';
       if (sel && sel.mainItem) {
         const mainItem = sel.mainItem;
-        const statusBadge = sel.coveredBy
+        const statusBadge = sel.isCoveredDisplay
           ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">⚡ Max BiS Bende</span>`
           : (sel.owned
               ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ Bende Var</span>'
@@ -3758,50 +3904,58 @@
           ? `data-toggle-p1-direct="${escapeHtml(mainItem.id)}" data-p1-build-ref="${escapeHtml(buildId)}"`
           : `data-toggle-item="${escapeHtml(mainItem.id)}" data-covered-by="${(!sel.directOwned && sel.coveredBy) ? escapeHtml(sel.coveredBy.name) : ''}"`;
 
+        const mainChecked = sel.isP1 ? sel.owned : (sel.directOwned || Boolean(sel.coveredBy));
+        const mainPicked = !sel.isP1 && sel.activePick === 'main';
+        const upPicked = !sel.isP1 && sel.activePick === 'upgrade';
+        const p1Picked = !sel.isP1 && sel.activePick === 'phase1';
+
         const enchantRow = sel.hasEnchant ? `
-          <div class="mt-2 pt-2 border-t border-borderDark/60 flex items-center justify-between gap-2">
+          <div class="mt-2 pt-2 border-t border-borderDark/60 flex items-center justify-between gap-2" data-stop-pick="1">
             <div class="text-[11px] text-emerald-300/95 truncate">
               <span class="text-slate-400">Enchant:</span> ${escapeHtml(sel.enchantText)}
             </div>
-            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer shrink-0 ${sel.enchanted ? 'text-emerald-300' : 'text-slate-300'}">
-              <input type="checkbox" data-toggle-enchant="${escapeHtml(sel.enchantKey)}" ${sel.enchanted ? 'checked' : ''} class="w-3.5 h-3.5 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40" />
-              <span>${sel.enchanted ? 'Basıldı' : 'Bas'}</span>
-            </label>
+            <input type="checkbox" data-toggle-enchant="${escapeHtml(sel.enchantKey)}" ${sel.enchanted ? 'checked' : ''} title="${sel.enchanted ? 'Enchant basıldı' : 'Enchant basıldı olarak işaretle'}" aria-label="Enchant basıldı" class="w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 cursor-pointer shrink-0" />
           </div>
         ` : '';
 
         const upgradeBlock = (!sel.isP1 && sel.upgrade) ? `
-          <div class="rounded-xl p-2.5 border transition ${sel.upOwned ? 'bg-amber-500/15 border-amber-400/50' : 'bg-obsidian/70 border-amber-500/25'}">
+          <div data-paperdoll-pick="upgrade" data-pick-slot="${escapeHtml(selectedSlot)}" class="inspector-option-card rounded-xl p-2.5 border ${upPicked ? 'is-picked' : ''} ${sel.upOwned ? 'bg-amber-500/15 border-amber-400/50' : 'bg-obsidian/70 border-amber-500/25'}">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[10px] font-bold tracking-wider text-amber-300 uppercase">▲ Max BiS Yükseltme</span>
-              <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(sel.upgrade.dps)}</span>
+              <span class="text-[10px] font-bold tracking-wider text-amber-300 uppercase">▲ MAX BiS</span>
+              <div class="flex items-center gap-1.5">
+                ${upPicked ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-400/40">Seçili</span>' : ''}
+                <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(sel.upgrade.dps)}</span>
+              </div>
             </div>
-            <label class="flex items-start justify-between gap-2 cursor-pointer">
-              <div class="min-w-0">
-                <div class="text-xs font-bold">${wowItemLinkHtml(sel.upgrade, sel.upOwned ? 'line-through opacity-75' : '')}</div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold">${wowItemLinkHtml(sel.upgrade, sel.upOwned ? 'line-through opacity-75' : '', 18)}</div>
                 <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(sel.upgrade.source)}</div>
                 <div class="text-[10px] text-amber-300/80 mt-0.5">${escapeHtml(sel.upgrade.reason)}</div>
               </div>
-              <input type="checkbox" data-toggle-upgrade="${escapeHtml(sel.upgrade.id)}" ${sel.upOwned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
-            </label>
+              <input type="checkbox" data-stop-pick="1" data-toggle-upgrade="${escapeHtml(sel.upgrade.id)}" ${sel.upOwned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="mt-0.5 w-4 h-4 rounded border-amber-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
+            </div>
           </div>
         ` : '';
 
         const p1TargetBlock = (!sel.isP1 && sel.p1Target) ? (() => {
-          const p1Owned = isP1Owned(sel.p1Target);
+          const p1Owned = sel.p1Owned;
           return `
-            <div class="rounded-xl p-2.5 border border-purple-500/25 bg-purple-950/20">
+            <div data-paperdoll-pick="phase1" data-pick-slot="${escapeHtml(selectedSlot)}" class="inspector-option-card rounded-xl p-2.5 border ${p1Picked ? 'is-picked' : ''} ${p1Owned ? 'border-emerald-500/45 bg-emerald-950/20' : 'border-purple-500/25 bg-purple-950/20'}">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[10px] font-bold tracking-wider text-purple-300 uppercase">Phase 1 Raid Hedefi</span>
-                <span class="text-[10px] text-slate-400">${p1Owned ? '✓ Elde Edildi' : 'Raid'}</span>
+                <span class="text-[10px] font-bold tracking-wider text-purple-300 uppercase">PHASE 1</span>
+                <div class="flex items-center gap-1.5">
+                  ${p1Picked ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-400/40">Seçili</span>' : ''}
+                  <span class="text-[10px] text-slate-400">${p1Owned ? '✓ Var' : 'Raid'}</span>
+                </div>
               </div>
-              <label class="flex items-start justify-between gap-2 cursor-pointer">
-                <div class="min-w-0">
-                  <div class="text-xs font-semibold">${wowItemLinkHtml(sel.p1Target, p1Owned ? 'line-through opacity-75' : '')}</div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-semibold">${wowItemLinkHtml(sel.p1Target, p1Owned ? 'line-through opacity-75' : '', 18)}</div>
                   <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(sel.p1Target.source)}</div>
                 </div>
-                <input type="checkbox" data-toggle-p1-direct="${escapeHtml(sel.p1Target.id)}" data-p1-build-ref="${escapeHtml(buildId)}" ${p1Owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-purple-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 shrink-0" />
-              </label>
+                <input type="checkbox" data-stop-pick="1" data-toggle-p1-direct="${escapeHtml(sel.p1Target.id)}" data-p1-build-ref="${escapeHtml(buildId)}" ${p1Owned ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="mt-0.5 w-4 h-4 rounded border-purple-500/60 bg-obsidian text-amber-400 focus:ring-amber-400/40 cursor-pointer shrink-0" />
+              </div>
             </div>
           `;
         })() : '';
@@ -3826,19 +3980,22 @@
               </div>
             </div>
 
-            <div class="rounded-xl p-2.5 border transition ${sel.owned ? 'bg-emerald-950/20 border-emerald-500/35' : 'bg-obsidian/70 border-borderDark/80'}">
+            <div ${!sel.isP1 ? `data-paperdoll-pick="main" data-pick-slot="${escapeHtml(selectedSlot)}"` : ''} class="${!sel.isP1 ? 'inspector-option-card' : ''} rounded-xl p-2.5 border ${mainPicked ? 'is-picked' : ''} ${mainChecked ? 'bg-emerald-950/20 border-emerald-500/35' : 'bg-obsidian/70 border-borderDark/80'}">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">${sel.isP1 ? 'Phase 1 BiS' : 'Ana BiS (Main)'}</span>
-                ${(!sel.directOwned && sel.coveredBy) ? maxBisBadgeHtml(sel.coveredBy) : ''}
+                <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">${sel.isP1 ? 'PHASE 1 BiS' : 'MAIN BiS'}</span>
+                <div class="flex items-center gap-1.5">
+                  ${mainPicked ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-400/40">Seçili</span>' : ''}
+                  ${(!sel.isP1 && !sel.directOwned && sel.coveredBy) ? maxBisBadgeHtml(sel.coveredBy) : ''}
+                </div>
               </div>
-              <label class="flex items-start justify-between gap-2 cursor-pointer">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold">${wowItemLinkHtml(mainItem, sel.owned ? 'line-through opacity-75' : '')}</div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold">${wowItemLinkHtml(mainItem, mainChecked ? 'line-through opacity-75' : '', 18)}</div>
                   <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(mainItem.source)}</div>
                   ${mainItem.note ? `<div class="text-[10px] text-amber-300/85 mt-0.5">${escapeHtml(mainItem.note)}</div>` : ''}
                 </div>
-                <input type="checkbox" ${mainToggleAttr} ${sel.owned ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 shrink-0" />
-              </label>
+                <input type="checkbox" data-stop-pick="1" ${mainToggleAttr} ${mainChecked ? 'checked' : ''} title="Elde edildi" aria-label="Elde edildi" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-obsidian text-emerald-500 focus:ring-emerald-500/40 cursor-pointer shrink-0" />
+              </div>
               ${enchantRow}
             </div>
 
@@ -3966,6 +4123,20 @@
         saveState();
         renderCharacterPaperdoll();
         refreshWowhead();
+        return;
+      }
+
+      const pdPickCard = e.target.closest('[data-paperdoll-pick]');
+      if (pdPickCard && !e.target.closest('[data-stop-pick]') && !e.target.closest('a') && !e.target.closest('input')) {
+        const pickType = pdPickCard.dataset.paperdollPick;
+        const pickSlot = pdPickCard.dataset.pickSlot;
+        const bid = state.paperdollBuild || 'wrack-ds';
+        if (!state.paperdollSlotPicks || typeof state.paperdollSlotPicks !== 'object') {
+          state.paperdollSlotPicks = {};
+        }
+        state.paperdollSlotPicks[`${bid}::${pickSlot}`] = pickType;
+        saveState();
+        renderCharacterPaperdoll();
         return;
       }
 
