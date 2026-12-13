@@ -2956,6 +2956,7 @@
       let bestBuild = null;
       const cardsHtml = BUILDS.map(b => {
         const st = getBuildStats(b.id);
+        const liveDps = getBuildLivePreRaidDps(b.id);
         if (!bestBuild || st.owned > bestBuild.owned) {
           bestBuild = { name: b.name, owned: st.owned, total: st.total };
         }
