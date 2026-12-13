@@ -1576,7 +1576,7 @@
     const CATEGORIES = [
       { id: 'all', label: 'Tümü' },
       { id: 'dungeon', label: 'Zindan' },
-      { id: 'vendor', label: 'Pix Xizzix' },
+      { id: 'vendor', label: 'Satıcı (Vendor)' },
       { id: 'crafted', label: 'Üretim (Craft)' },
       { id: 'quest', label: 'Görev' },
       { id: 'ah', label: 'AH / World Drop' },
@@ -2255,7 +2255,8 @@
       'Bugün Döndüm': 'Done Today',
       'Zindan Dışı Parçalar': 'Non-Dungeon Pieces',
       'Tamamı alındı': 'All obtained',
-      'Pix Xizzix (Real), Tailoring üretimi, Silithus görevi ve AH parçaları.': 'Pix Xizzix (Real), Tailoring crafts, Silithus quest, and AH pieces.',
+      'Pix Xizzix (Real), AV Exalted, Tailoring üretimi, Silithus görevi ve AH parçaları.': 'Pix Xizzix (Real), AV Exalted, Tailoring crafts, Silithus quest, and AH pieces.',
+      'Satıcı (Vendor)': 'Vendor',
       'Tümü': 'All',
       'Zindan': 'Dungeon',
       'Satıcı': 'Vendor',
@@ -2770,7 +2771,10 @@
       }
     }
 
-    function categoryBadgeHtml(cat) {
+    function categoryBadgeHtml(cat, item = null) {
+      if (cat === 'vendor' && item && item.source && item.source.includes('Alterac Valley')) {
+        return `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-indigo-500/15 text-indigo-300 border-indigo-500/30">AV Exalted</span>`;
+      }
       const styles = {
         dungeon: 'bg-purple-500/15 text-purple-300 border-purple-500/25',
         vendor: 'bg-amber-500/15 text-amber-300 border-amber-500/25',
@@ -2780,7 +2784,7 @@
       };
       const labels = {
         dungeon: 'Zindan',
-        vendor: 'Pix Xizzix',
+        vendor: (item && item.realCost) ? 'Pix Xizzix' : 'Satıcı',
         crafted: 'Üretim',
         quest: 'Görev',
         ah: 'AH / World'
@@ -3186,7 +3190,7 @@
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${maxBisBadgeHtml(coveringUp)}
-              ${categoryBadgeHtml(item.category)}
+              ${categoryBadgeHtml(item.category, item)}
             </div>
           </label>
         `;
@@ -3206,7 +3210,7 @@
                   : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${nonMissing} / ${nonDungeonItems.length} eksik</span>`
               }
             </div>
-            <p class="text-[11px] text-slate-400">Pix Xizzix (Real), Tailoring üretimi, Silithus görevi ve AH parçaları.</p>
+            <p class="text-[11px] text-slate-400">Pix Xizzix (Real), AV Exalted, Tailoring üretimi, Silithus görevi ve AH parçaları.</p>
             <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
               ${nonItemsHtml}
             </div>
@@ -3341,7 +3345,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   ${wowItemLinkHtml(item, 'text-sm font-bold' + (owned ? ' line-through opacity-75' : ''))}
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${escapeHtml(item.slot)}</span>
-                  ${categoryBadgeHtml(item.category)}
+                  ${categoryBadgeHtml(item.category, item)}
                   ${maxBisBadgeHtml(coveringUp)}
                 </div>
                 <div class="text-xs text-slate-300">
@@ -3574,7 +3578,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[11px] font-bold tracking-wide text-purple-300">${escapeHtml(item.slot)}</span>
-                  ${categoryBadgeHtml(item.category)}
+                  ${categoryBadgeHtml(item.category, item)}
                   ${maxBisBadgeHtml(coveringUp)}
                 </div>
                 <div class="text-sm font-semibold mt-0.5">${wowItemLinkHtml(item, owned ? 'line-through opacity-75' : '')}</div>
@@ -3909,7 +3913,7 @@
         const owned = item.owned;
         const badgeHtml = item.isP1
           ? (p1SrcBadge[item.srcCat] || p1SrcBadge.raid)
-          : categoryBadgeHtml(item.category);
+          : categoryBadgeHtml(item.category, item);
         const upInfo = !item.isP1 ? (BUILD_UPGRADES[side.build.id] || {})[item.slot] : null;
         const up = upInfo ? UPGRADES[upInfo.upgradeId] : null;
         const checkboxAttr = item.isP1
