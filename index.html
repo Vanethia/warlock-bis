@@ -667,7 +667,7 @@
               </span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold font-mono-num">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Sim v270 · 17 Aralık 2026</span>
+                <span>Sim v271 · 18 Aralık 2026</span>
               </span>
             </div>
             <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-white leading-tight">
@@ -1100,23 +1100,23 @@
         }
       },
       {
-        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '951.4', p1Dps: '1,113.4', race: 'Orc', talents: '2/31/18', color: 'violet',
+        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '951.4', p1Dps: '1,118.4', race: 'Orc', talents: '2/31/18', color: 'violet',
         pet: {
           mode: 'both',
           badge: 'Pet: Succubus · Sac: Imp (+15% Shadow)',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Imp (+15% Shadow Damage)',
-          breakdown: ['Aktif pet: Succubus · Feda edilen: Imp (+%15 Shadow)', 'Phase 1 Raid: 1,113.4 DPS (+161.9)']
+          breakdown: ['Aktif pet: Succubus · Feda edilen: Imp (+%15 Shadow)', 'Phase 1 Raid: 1,118.4 DPS (+167.0)']
         }
       },
       {
-        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '946.0', p1Dps: '1,094.0', race: 'Orc', talents: '2/31/18', color: 'orange',
+        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '946.0', p1Dps: '1,093.3', race: 'Orc', talents: '2/31/18', color: 'orange',
         pet: {
           mode: 'both',
           badge: 'Pet: Imp · Sac: Succubus (+15% Fire)',
           petOut: 'Imp (Aktif)',
           sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Aktif pet: Imp · Feda edilen: Succubus (+%15 Fire)', 'Phase 1 Raid: 1,094.0 DPS (+148.1)']
+          breakdown: ['Aktif pet: Imp · Feda edilen: Succubus (+%15 Fire)', 'Phase 1 Raid: 1,093.3 DPS (+147.4)']
         }
       },
       {
@@ -1911,9 +1911,9 @@
     };
 
     const PHASE1_BUILDS = [
-      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,113.4', gain: '+161.9', race: 'Orc', talents: '2/31/18' },
+      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,118.4', gain: '+167.0', race: 'Orc', talents: '2/31/18' },
       { id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', p1Dps: '1,101.1', gain: '+142.9', race: 'Orc', talents: '35/11/5' },
-      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,094.0', gain: '+148.1', race: 'Orc', talents: '2/31/18' },
+      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,093.3', gain: '+147.4', race: 'Orc', talents: '2/31/18' },
       { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', p1Dps: '1,063.3', gain: '+154.9', race: 'Orc', talents: '18/0/33' },
       { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', p1Dps: '1,048.7', gain: '+161.4', race: 'Gnome', talents: '8/11/32' }
     ];
@@ -1921,8 +1921,8 @@
     const PHASE1_SLOTS = {
       'shadow-demo': [
         { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Son Üç Bosstan Biri', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
+        { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Umbrinoth', srcCat: 'raid', enchant: 'Yok' },
         { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit — Vaelorian', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit — The Wild King Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
         { id: 'p1-moonwake-bands', slot: 'Wrist', name: 'Moonwake Bands', quality: 'epic', itemId: 278210, source: 'Hyjal Summit — Bandalar, Summit Guardian', srcCat: 'hyjal', enchant: '+16 Spell Power' },
@@ -1930,17 +1930,17 @@
         { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
         { id: 'p1-leggings-overwhelming', slot: 'Legs', name: 'Leggings of Overwhelming Power', quality: 'epic', itemId: 279495, source: 'Barrow Deeps — Well of Sorrow', srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
         { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', itemId: 278463, source: 'Hyjal Summit — Kathris', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 1', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Hyjal Summit — Dreambound Cache', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-signet-darkhallow', slot: 'Finger 2', name: 'Signet of Darkhallow', quality: 'epic', itemId: 278981, source: 'Barrow Deeps — Sonya Darkhallow', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-royal-seal', slot: 'Trinket 1', name: "Royal Seal of Eldre'Thalas", quality: 'rare', itemId: 18467, source: 'Dire Maul — Harnessing Shadows Görevi', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'royal-seal' },
+        { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', itemId: 278304, source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
         { id: 'p1-soulrip-staff', slot: 'Main Hand', name: 'Soulrip Staff', quality: 'epic', itemId: 278229, source: 'Hyjal Summit — Kathris', srcCat: 'hyjal', enchant: '+65 Spell Power' },
         { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'wrack-ds': [
         { id: 'p1-tempestwing-circlet', slot: 'Head', name: 'Tempestwing Circlet', quality: 'epic', itemId: 278280, source: 'Hyjal Summit — Sylvestris Dusksong', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Son Üç Bosstan Biri', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
+        { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Umbrinoth', srcCat: 'raid', enchant: 'Yok' },
         { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit — Vaelorian', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-robe-void', slot: 'Chest', name: 'Robe of the Void', quality: 'epic', itemId: 14153, source: 'Tailoring Üretimi (BoP)', srcCat: 'preraid', enchant: 'Spell Power +6 and Armor +40', linkedUpgradeId: 'robe-of-the-void' },
         { id: 'p1-dryads-wrist', slot: 'Wrist', name: "Dryad's Wrist Bindings", quality: 'epic', itemId: 19595, source: 'Satıcı (Warsong Gulch Exalted)', srcCat: 'preraid', enchant: '+16 Spell Power', linkedUpgradeId: 'dryads-wrist-bindings' },
@@ -1956,18 +1956,18 @@
         { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'fire-demo': [
-        { id: 'p1-crown-hollow-queen', slot: 'Head', name: 'Crown of the Hollow Queen', quality: 'epic', itemId: 278615, source: 'Phase 1 Raid — Chillhowl', srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: '+6 Spell Power' },
-        { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Son Üç Bosstan Biri', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
+        { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Umbrinoth', srcCat: 'raid', enchant: 'Yok' },
         { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit — Vaelorian', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-robe-withered-boughs', slot: 'Chest', name: 'Robe of Withered Boughs', quality: 'epic', itemId: 278236, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
         { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', itemId: 279047, source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
         { id: 'p1-gloves-distant-self', slot: 'Hands', name: 'Gloves of Distant Self', quality: 'epic', itemId: 278971, source: 'Barrow Deeps — Son Üç Bosstan Biri', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
         { id: 'p1-belt-archmage', slot: 'Waist', name: 'Belt of the Archmage', quality: 'epic', itemId: 18405, source: 'Tailoring Üretimi (BoE)', srcCat: 'preraid', enchant: 'Yok', linkedUpgradeId: 'belt-of-the-archmage' },
         { id: 'p1-wildweave-pants', slot: 'Legs', name: 'Wildweave Pants', quality: 'epic', itemId: 278389, source: 'Hyjal Summit — Tracker Stillwind', srcCat: 'hyjal', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-shriekstep-slippers', slot: 'Feet', name: 'Shriekstep Slippers', quality: 'epic', itemId: 278463, source: 'Hyjal Summit — Kathris', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
+        { id: 'p1-demonheart-boots', slot: 'Feet', name: 'Demonheart Boots', quality: 'epic', itemId: 280889, source: 'Hyjal Summit — Tracker Stillwind Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
         { id: 'p1-signet-darkhallow', slot: 'Finger 1', name: 'Signet of Darkhallow', quality: 'epic', itemId: 278981, source: 'Barrow Deeps — Sonya Darkhallow', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: 'Yok' },
+        { id: 'p1-band-bound-wyrm', slot: 'Finger 2', name: 'Band of the Bound Wyrm', quality: 'epic', itemId: 278395, source: 'Hyjal Summit — Dreambound Cache', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-prism-duality', slot: 'Trinket 1', name: 'Prism of Duality', quality: 'epic', itemId: 278304, source: 'Hyjal Summit — Anara Chillwind', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-weakness-analyzer', slot: 'Trinket 2', name: 'Weakness Analyzer', quality: 'rare', itemId: 272438, source: 'Satıcı: Pix Xizzix (125 Real)', srcCat: 'preraid', enchant: 'Yok', linkedItemId: 'weakness-analyzer' },
         { id: 'p1-soulrip-staff', slot: 'Main Hand', name: 'Soulrip Staff', quality: 'epic', itemId: 278229, source: 'Hyjal Summit — Kathris', srcCat: 'hyjal', enchant: '+65 Spell Power' },
@@ -1975,7 +1975,7 @@
       ],
       'incin-pandemic': [
         { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
         { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-decayers-drape', slot: 'Back', name: "Decayer's Drape", quality: 'epic', itemId: 278270, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit — The Wild King Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
@@ -1993,7 +1993,7 @@
       ],
       'incin-ds': [
         { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
-        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Phase 1 Raid Drop (Boss henüz bilinmiyor)', srcCat: 'raid', enchant: '+6 Spell Power' },
+        { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
         { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-decayers-drape', slot: 'Back', name: "Decayer's Drape", quality: 'epic', itemId: 278270, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-demonheart-robes', slot: 'Chest', name: 'Demonheart Robes', quality: 'epic', itemId: 280883, source: 'Hyjal Summit — The Wild King Token', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
@@ -2164,7 +2164,7 @@
 
     // === TR / EN Localization Engine ===
     const EN_EXACT = {
-      'Sim v270 · 17 Aralık 2026': 'Sim v270 · Dec 17, 2026',
+      'Sim v271 · 18 Aralık 2026': 'Sim v271 · Dec 18, 2026',
       'Barrow Deeps — Son Üç Bosstan Biri': 'Barrow Deeps — One of the Last Three Bosses',
       'Warlock Build & BiS Takipçisi': 'Warlock Build & BiS Tracker',
       "5 Warlock build'i için Pre-Raid & Phase 1 Raid BiS takibi, talent ağaçları, enchantlar ve günlük zindan rotası.": 'Pre-Raid & Phase 1 Raid BiS tracker, talent trees, enchants, and daily dungeon route for 5 Warlock builds.',
