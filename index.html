@@ -667,7 +667,7 @@
               </span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold font-mono-num">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Sim v271 · 18 Aralık 2026</span>
+                <span>Sim v275 · 19 Aralık 2026</span>
               </span>
             </div>
             <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-white leading-tight">
@@ -1090,53 +1090,53 @@
 
     const BUILDS = [
       {
-        id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '958.2', p1Dps: '1,101.1', race: 'Orc', talents: '35/11/5', color: 'purple',
+        id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '958.2', p1Dps: '1,102.0', race: 'Orc', talents: '35/11/5', color: 'purple',
         pet: {
           mode: 'sacrifice',
           badge: 'Sac: Imp (+15% Shadow)',
           petOut: 'Yok (Aktif pet yok)',
           sacrificed: 'Imp (+15% Shadow Damage)',
-          breakdown: ['Demonic Sacrifice (1/1) · Imp feda edilir (+%15 Shadow)', 'Phase 1 Raid: 1,101.1 DPS (+142.9)']
+          breakdown: ['Demonic Sacrifice (1/1) · Imp feda edilir (+%15 Shadow)', 'Phase 1 Raid: 1,102.0 DPS (+143.8)']
         }
       },
       {
-        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '951.4', p1Dps: '1,118.4', race: 'Orc', talents: '2/31/18', color: 'violet',
+        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '950.8', p1Dps: '1,120.1', race: 'Orc', talents: '2/31/18', color: 'violet',
         pet: {
           mode: 'both',
           badge: 'Pet: Succubus · Sac: Imp (+15% Shadow)',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Imp (+15% Shadow Damage)',
-          breakdown: ['Aktif pet: Succubus · Feda edilen: Imp (+%15 Shadow)', 'Phase 1 Raid: 1,118.4 DPS (+167.0)']
+          breakdown: ['Aktif pet: Succubus · Feda edilen: Imp (+%15 Shadow)', 'Phase 1 Raid: 1,120.1 DPS (+169.3)']
         }
       },
       {
-        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '946.0', p1Dps: '1,093.3', race: 'Orc', talents: '2/31/18', color: 'orange',
+        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '946.1', p1Dps: '1,094.7', race: 'Orc', talents: '2/31/18', color: 'orange',
         pet: {
           mode: 'both',
           badge: 'Pet: Imp · Sac: Succubus (+15% Fire)',
           petOut: 'Imp (Aktif)',
           sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Aktif pet: Imp · Feda edilen: Succubus (+%15 Fire)', 'Phase 1 Raid: 1,093.3 DPS (+147.4)']
+          breakdown: ['Aktif pet: Imp · Feda edilen: Succubus (+%15 Fire)', 'Phase 1 Raid: 1,094.7 DPS (+148.7)']
         }
       },
       {
-        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '908.4', p1Dps: '1,063.3', race: 'Orc', talents: '18/0/33', color: 'amber',
+        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '908.4', p1Dps: '1,066.4', race: 'Orc', talents: '18/0/33', color: 'amber',
         pet: {
           mode: 'active',
           badge: 'Pet: Succubus',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Yok (Demonology 0 puan)',
-          breakdown: ['Aktif pet: Succubus · Demonic Sacrifice yok', 'Phase 1 Raid: 1,063.3 DPS (+154.9)']
+          breakdown: ['Aktif pet: Succubus · Demonic Sacrifice yok', 'Phase 1 Raid: 1,066.4 DPS (+158.0)']
         }
       },
       {
-        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '887.3', p1Dps: '1,048.7', race: 'Gnome', talents: '8/11/32', color: 'rose',
+        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '887.3', p1Dps: '1,052.2', race: 'Gnome', talents: '8/11/32', color: 'rose',
         pet: {
           mode: 'sacrifice',
           badge: 'Sac: Succubus (+15% Fire)',
           petOut: 'Yok (Aktif pet yok)',
           sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Demonic Sacrifice (1/1) · Succubus feda edilir (+%15 Fire)', 'Phase 1 Raid: 1,048.7 DPS (Gnome · +161.4)']
+          breakdown: ['Demonic Sacrifice (1/1) · Succubus feda edilir (+%15 Fire)', 'Phase 1 Raid: 1,052.2 DPS (Gnome · +165.0)']
         }
       }
     ];
@@ -1683,16 +1683,16 @@
       },
       'fire-demo': {
         'suppression': 1, 'imp-corruption': 1,
-        'imp-imp': 3, 'demonic-embrace': 2, 'unholy-power': 5, 'fel-vitality': 3, 'demonic-energies': 2,
-        'demonic-sacrifice': 1, 'decimation': 2, 'demonic-brand': 3, 'soul-link': 1,
-        'demonic-knowledge': 3, 'master-demo': 5, 'demonic-pact': 1,
+        'imp-imp': 3, 'unholy-power': 5, 'fel-vitality': 3, 'demonic-energies': 2,
+        'demonic-sacrifice': 1, 'master-summoner': 2, 'decimation': 2, 'fel-domination': 1,
+        'demonic-brand': 2, 'soul-link': 1, 'demonic-knowledge': 3, 'master-demo': 5, 'demonic-pact': 1,
         'bane': 5, 'cataclysm': 3, 'aftermath': 2, 'ruin': 5, 'agonizing-flames': 3
       },
       'shadow-demo': {
         'suppression': 1, 'imp-corruption': 1,
-        'demonic-embrace': 3, 'unholy-power': 5, 'fel-vitality': 3, 'demonic-energies': 1,
-        'imp-sayaad': 3, 'demonic-sacrifice': 1, 'decimation': 2, 'demonic-brand': 3,
-        'soul-link': 1, 'demonic-knowledge': 3, 'master-demo': 5, 'demonic-pact': 1,
+        'unholy-power': 5, 'fel-vitality': 3, 'demonic-energies': 2, 'imp-sayaad': 2,
+        'demonic-sacrifice': 1, 'master-summoner': 2, 'decimation': 2, 'fel-domination': 1,
+        'demonic-brand': 3, 'soul-link': 1, 'demonic-knowledge': 3, 'master-demo': 5, 'demonic-pact': 1,
         'imp-sb': 5, 'bane': 5, 'ruin': 5, 'agonizing-flames': 3
       },
       'incin-pandemic': {
@@ -1911,11 +1911,11 @@
     };
 
     const PHASE1_BUILDS = [
-      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,118.4', gain: '+167.0', race: 'Orc', talents: '2/31/18' },
-      { id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', p1Dps: '1,101.1', gain: '+142.9', race: 'Orc', talents: '35/11/5' },
-      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,093.3', gain: '+147.4', race: 'Orc', talents: '2/31/18' },
-      { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', p1Dps: '1,063.3', gain: '+154.9', race: 'Orc', talents: '18/0/33' },
-      { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', p1Dps: '1,048.7', gain: '+161.4', race: 'Gnome', talents: '8/11/32' }
+      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,120.1', gain: '+169.3', race: 'Orc', talents: '2/31/18' },
+      { id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', p1Dps: '1,102.0', gain: '+143.8', race: 'Orc', talents: '35/11/5' },
+      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,094.7', gain: '+148.7', race: 'Orc', talents: '2/31/18' },
+      { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', p1Dps: '1,066.4', gain: '+158.0', race: 'Orc', talents: '18/0/33' },
+      { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', p1Dps: '1,052.2', gain: '+165.0', race: 'Gnome', talents: '8/11/32' }
     ];
 
     const PHASE1_SLOTS = {
@@ -1959,7 +1959,7 @@
         { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
         { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
         { id: 'p1-deepburn-mantle', slot: 'Shoulder', name: 'Deepburn Mantle', quality: 'epic', itemId: 278946, source: 'Barrow Deeps — Umbrinoth', srcCat: 'raid', enchant: 'Yok' },
-        { id: 'p1-astral-veil', slot: 'Back', name: 'Astral Veil', quality: 'epic', itemId: 278539, source: 'Hyjal Summit — Vaelorian', srcCat: 'hyjal', enchant: 'Yok' },
+        { id: 'p1-decayers-drape', slot: 'Back', name: "Decayer's Drape", quality: 'epic', itemId: 278270, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-robe-withered-boughs', slot: 'Chest', name: 'Robe of Withered Boughs', quality: 'epic', itemId: 278236, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Spell Power +6 and Armor +40' },
         { id: 'p1-black-court-bindings', slot: 'Wrist', name: 'Black Court Bindings', quality: 'epic', itemId: 279047, source: "Onyxia's Lair — Onyxia", srcCat: 'raid', enchant: '+16 Spell Power' },
         { id: 'p1-gloves-distant-self', slot: 'Hands', name: 'Gloves of Distant Self', quality: 'epic', itemId: 278971, source: 'Barrow Deeps — Son Üç Bosstan Biri', srcCat: 'raid', enchant: 'Spell Power +6 and Armor +40' },
@@ -2164,7 +2164,7 @@
 
     // === TR / EN Localization Engine ===
     const EN_EXACT = {
-      'Sim v271 · 18 Aralık 2026': 'Sim v271 · Dec 18, 2026',
+      'Sim v275 · 19 Aralık 2026': 'Sim v275 · Dec 19, 2026',
       'Barrow Deeps — Son Üç Bosstan Biri': 'Barrow Deeps — One of the Last Three Bosses',
       'Warlock Build & BiS Takipçisi': 'Warlock Build & BiS Tracker',
       "5 Warlock build'i için Pre-Raid & Phase 1 Raid BiS takibi, talent ağaçları, enchantlar ve günlük zindan rotası.": 'Pre-Raid & Phase 1 Raid BiS tracker, talent trees, enchants, and daily dungeon route for 5 Warlock builds.',
