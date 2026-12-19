@@ -2698,7 +2698,7 @@
     }
 
     const ITEM_SPRITE_COLS = 24;
-    const ITEM_SPRITE_ROWS = 29;
+    const ITEM_SPRITE_ROWS = 30;
     const ITEM_ICON_INDEX = {
       "Arcanoweave Cloak": 191,
       "Astral Veil": 668,
@@ -2780,7 +2780,7 @@
       if (idx === undefined) return null;
       const col = idx % ITEM_SPRITE_COLS;
       const row = Math.floor(idx / ITEM_SPRITE_COLS);
-      return `width:${px}px;height:${px}px;background-size:${ITEM_SPRITE_COLS * px}px ${ITEM_SPRITE_ROWS * px}px;background-position:-${col * px}px -${row * px}px;`;
+      return `width:${px}px;height:${px}px;background-size:${ITEM_SPRITE_COLS * px}px auto;background-position:-${col * px}px -${row * px}px;`;
     }
 
     function itemSpriteHtml(item, px = 18, extraClass = '') {
