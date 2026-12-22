@@ -674,7 +674,7 @@
               </span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold font-mono-num">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Sim v286 · 22 Aralık 2026</span>
+                <span>Sim v292 · 23 Aralık 2026</span>
               </span>
             </div>
             <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-white leading-tight">
@@ -1097,6 +1097,16 @@
 
     const BUILDS = [
       {
+        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '981.6', p1Dps: '1,190.5', race: 'Orc', talents: '2/31/18', color: 'violet',
+        pet: {
+          mode: 'both',
+          badge: 'Pet: Succubus · Sac: Imp (+15% Shadow)',
+          petOut: 'Succubus (Aktif)',
+          sacrificed: 'Imp (+15% Shadow Damage)',
+          breakdown: ['Aktif pet: Succubus · Feda edilen: Imp (+%15 Shadow)', 'Phase 1 Raid: 1,190.5 DPS (+208.9)']
+        }
+      },
+      {
         id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', dps: '958.2', p1Dps: '1,102.0', race: 'Orc', talents: '35/11/5', color: 'purple',
         pet: {
           mode: 'sacrifice',
@@ -1107,43 +1117,33 @@
         }
       },
       {
-        id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', dps: '950.8', p1Dps: '1,120.1', race: 'Orc', talents: '2/31/18', color: 'violet',
-        pet: {
-          mode: 'both',
-          badge: 'Pet: Succubus · Sac: Imp (+15% Shadow)',
-          petOut: 'Succubus (Aktif)',
-          sacrificed: 'Imp (+15% Shadow Damage)',
-          breakdown: ['Aktif pet: Succubus · Feda edilen: Imp (+%15 Shadow)', 'Phase 1 Raid: 1,120.1 DPS (+169.3)']
-        }
-      },
-      {
-        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '946.1', p1Dps: '1,094.7', race: 'Orc', talents: '2/31/18', color: 'orange',
+        id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', dps: '946.1', p1Dps: '1,095.7', race: 'Orc', talents: '2/31/18', color: 'orange',
         pet: {
           mode: 'both',
           badge: 'Pet: Imp · Sac: Succubus (+15% Fire)',
           petOut: 'Imp (Aktif)',
           sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Aktif pet: Imp · Feda edilen: Succubus (+%15 Fire)', 'Phase 1 Raid: 1,094.7 DPS (+148.7)']
+          breakdown: ['Aktif pet: Imp · Feda edilen: Succubus (+%15 Fire)', 'Phase 1 Raid: 1,095.7 DPS (+149.6)']
         }
       },
       {
-        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '908.4', p1Dps: '1,066.4', race: 'Orc', talents: '18/0/33', color: 'amber',
+        id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', dps: '908.4', p1Dps: '1,068.5', race: 'Orc', talents: '18/0/33', color: 'amber',
         pet: {
           mode: 'active',
           badge: 'Pet: Succubus',
           petOut: 'Succubus (Aktif)',
           sacrificed: 'Yok (Demonology 0 puan)',
-          breakdown: ['Aktif pet: Succubus · Demonic Sacrifice yok', 'Phase 1 Raid: 1,066.4 DPS (+158.0)']
+          breakdown: ['Aktif pet: Succubus · Demonic Sacrifice yok', 'Phase 1 Raid: 1,068.5 DPS (+160.1)']
         }
       },
       {
-        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '887.3', p1Dps: '1,052.2', race: 'Gnome', talents: '8/11/32', color: 'rose',
+        id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', dps: '887.3', p1Dps: '1,054.6', race: 'Gnome', talents: '8/11/32', color: 'rose',
         pet: {
           mode: 'sacrifice',
           badge: 'Sac: Succubus (+15% Fire)',
           petOut: 'Yok (Aktif pet yok)',
           sacrificed: 'Succubus (+15% Fire Damage)',
-          breakdown: ['Demonic Sacrifice (1/1) · Succubus feda edilir (+%15 Fire)', 'Phase 1 Raid: 1,052.2 DPS (Gnome · +165.0)']
+          breakdown: ['Demonic Sacrifice (1/1) · Succubus feda edilir (+%15 Fire)', 'Phase 1 Raid: 1,054.6 DPS (Undead · +169.2)']
         }
       }
     ];
@@ -1268,9 +1268,8 @@
         source: 'Blacksmithing Üretimi (BoE)',
         enchant: '+30 Spell Power',
         enchantSource: 'enchanting',
-        enchantFormula: 'Enchant Weapon - Spell Power (Shadow Demo: Revelation)',
-        enchantByBuild: { 'shadow-demo': 'Revelation' },
-        note: "Enchant: Shadow Demo için Revelation, diğer 4 build için +30 Spell Power",
+        enchantFormula: 'Enchant Weapon - Spell Power',
+        note: "Enchant: Tüm 5 build için +30 Spell Power (v292: Shadow Demo Rank 2 Shadow Bolt kullandığından Revelation yerine +30 SP)",
         builds: ALL_BUILD_IDS
       },
       {
@@ -1894,12 +1893,13 @@
         'Main Hand': { upgradeId: 'ironbark-staff', dps: '+11.0 DPS' }
       },
       'shadow-demo': {
-        'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.5 DPS' },
-        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+4.9 DPS' },
-        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+1.4 DPS' },
-        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.9 DPS' },
-        'Feet': { upgradeId: 'masters-boots', dps: '+2.1 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: 'Max Pre-BiS' }
+        'Chest': { upgradeId: 'robe-of-the-void', dps: '+5.2 DPS' },
+        'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+3.8 DPS' },
+        'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+6.2 DPS' },
+        'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+8.5 DPS' },
+        'Feet': { upgradeId: 'masters-boots', dps: '+2.8 DPS' },
+        'Trinket 1': { upgradeId: 'eye-of-the-beast', dps: '+1.7 DPS' },
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+10.8 DPS' }
       },
       'fire-demo': {
         'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.8 DPS' },
@@ -1927,11 +1927,11 @@
     };
 
     const PHASE1_BUILDS = [
-      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,120.1', gain: '+169.3', race: 'Orc', talents: '2/31/18' },
+      { id: 'shadow-demo', name: 'Shadow Demo', short: 'Shadow Demo', p1Dps: '1,190.5', gain: '+208.9', race: 'Orc', talents: '2/31/18' },
       { id: 'wrack-ds', name: 'Wrack DS', short: 'Wrack DS', p1Dps: '1,102.0', gain: '+143.8', race: 'Orc', talents: '35/11/5' },
-      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,094.7', gain: '+148.7', race: 'Orc', talents: '2/31/18' },
-      { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', p1Dps: '1,066.4', gain: '+158.0', race: 'Orc', talents: '18/0/33' },
-      { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', p1Dps: '1,052.2', gain: '+165.0', race: 'Gnome', talents: '8/11/32' }
+      { id: 'fire-demo', name: 'Fire Demo', short: 'Fire Demo', p1Dps: '1,095.7', gain: '+149.6', race: 'Orc', talents: '2/31/18' },
+      { id: 'incin-pandemic', name: 'Incinerate Pandemic', short: 'Incin. Pand.', p1Dps: '1,068.5', gain: '+160.1', race: 'Orc', talents: '18/0/33' },
+      { id: 'incin-ds', name: 'Incinerate DS', short: 'Incin. DS', p1Dps: '1,054.6', gain: '+169.2', race: 'Undead', talents: '8/11/32' }
     ];
 
     const PHASE1_SLOTS = {
@@ -1990,7 +1990,7 @@
         { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'incin-pandemic': [
-        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Arcanum of Rapidity (Haste +1%)' },
         { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
         { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-decayers-drape', slot: 'Back', name: "Decayer's Drape", quality: 'epic', itemId: 278270, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Yok' },
@@ -2008,7 +2008,7 @@
         { id: 'p1-wand-forgotten-wails', slot: 'Wand', name: 'Wand of Forgotten Wails', quality: 'epic', itemId: 278226, source: 'Hyjal Summit — Old Gloomlurker', srcCat: 'hyjal', enchant: 'Yok' }
       ],
       'incin-ds': [
-        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Healing and Spell Damage +8' },
+        { id: 'p1-demonheart-skullcap', slot: 'Head', name: 'Demonheart Skullcap', quality: 'epic', itemId: 280887, source: "Onyxia's Lair — Onyxia Token", srcCat: 'raid', enchant: 'Arcanum of Rapidity (Haste +1% · Gnome: +8 SP)' },
         { id: 'p1-kings-covenant', slot: 'Neck', name: "King's Covenant", quality: 'epic', itemId: 278495, source: 'Hyjal Summit — Valdrus Blackthorne', srcCat: 'hyjal', enchant: '+6 Spell Power' },
         { id: 'p1-demonheart-spaulders', slot: 'Shoulder', name: 'Demonheart Spaulders', quality: 'epic', itemId: 280882, source: 'Hyjal Summit — Kathris Token', srcCat: 'hyjal', enchant: 'Yok' },
         { id: 'p1-decayers-drape', slot: 'Back', name: "Decayer's Drape", quality: 'epic', itemId: 278270, source: 'Hyjal Summit — Ancient of Decay', srcCat: 'hyjal', enchant: 'Yok' },
@@ -2180,7 +2180,7 @@
 
     // === TR / EN Localization Engine ===
     const EN_EXACT = {
-      'Sim v286 · 22 Aralık 2026': 'Sim v286 · Dec 22, 2026',
+      'Sim v292 · 23 Aralık 2026': 'Sim v292 · Dec 23, 2026',
       'Satıcı: PvP Rank 14 (Premier PvP)': 'Vendor: PvP Rank 14 (Premier PvP)',
       'Epic Premier PvP silahı (+65 Spell Power enchant ile)': 'Epic Premier PvP weapon (with +65 Spell Power enchant)',
       'Barrow Deeps — Son Üç Bosstan Biri': 'Barrow Deeps — One of the Last Three Bosses',
@@ -2319,7 +2319,7 @@
       'AH fiyatı pahalı': 'Expensive on AH',
       'Düşürmesi zor (Blazeroar) · Pet çabuk ölüyor': 'Hard to drop (Blazeroar) · Pet dies quickly',
       'Wrack DS için üretilen Fel Cape ile eşdeğerdir': 'Equivalent to crafted Fel Cape for Wrack DS',
-      'Enchant: Shadow Demo için Revelation, diğer 4 build için +30 Spell Power': 'Enchant: Revelation for Shadow Demo, +30 Spell Power for other 4 builds',
+      'Enchant: Tüm 5 build için +30 Spell Power (v292: Shadow Demo Rank 2 Shadow Bolt kullandığından Revelation yerine +30 SP)': 'Enchant: +30 Spell Power for all 5 builds (v292: Shadow Demo uses Rank 2 Shadow Bolt, so +30 SP beats Revelation)',
       'Alternatif: Book of the Dead (Skeleton pet ~+12 DPS sim dışı)': 'Alternative: Book of the Dead (Skeleton pet ~+12 DPS outside sim)',
       'Fire Demo: +6 SP & +40 Armor · Diğer 3 build: Haste +1%': 'Fire Demo: +6 SP & +40 Armor · Other 3 builds: Haste +1%',
       'Skul nadir spawn olur; giriş koridorunu mutlaka kontrol et.': 'Skul is a rare spawn; always check the entrance hallway.',
