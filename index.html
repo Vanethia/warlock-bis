@@ -674,7 +674,7 @@
               </span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold font-mono-num">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Sim v282 · 21 Aralık 2026</span>
+                <span>Sim v286 · 22 Aralık 2026</span>
               </span>
             </div>
             <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-white leading-tight">
@@ -1873,6 +1873,15 @@
         slot: 'Main Hand',
         source: 'Satıcı: Rutherford Twing (Arathi Basin)',
         reason: 'Arathi Basin Exalted rep gerektirir'
+      },
+      'premier-hwl-war-staff': {
+        id: 'premier-hwl-war-staff',
+        itemId: 0,
+        quality: 'epic',
+        name: "Premier High Warlord's War Staff",
+        slot: 'Main Hand',
+        source: 'Satıcı: PvP Rank 14 (Premier PvP)',
+        reason: 'Epic Premier PvP silahı (+65 Spell Power enchant ile)'
       }
     };
 
@@ -1882,7 +1891,7 @@
         'Chest': { upgradeId: 'robe-of-the-void', dps: '+4.0 DPS' },
         'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+2.5 DPS' },
         'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.8 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+5.8 DPS' }
+        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+11.0 DPS' }
       },
       'shadow-demo': {
         'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.5 DPS' },
@@ -1898,7 +1907,7 @@
         'Hands': { upgradeId: 'deathmist-wraps', dps: '+0.5 DPS' },
         'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+3.9 DPS' },
         'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+0.9 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+2.8 DPS' }
+        'Main Hand': { upgradeId: 'premier-hwl-war-staff', dps: '+9.0 DPS' }
       },
       'incin-pandemic': {
         'Chest': { upgradeId: 'robe-of-the-void', dps: '+4.1 DPS' },
@@ -1906,14 +1915,14 @@
         'Hands': { upgradeId: 'gloves-of-spell-mastery', dps: '+2.8 DPS' },
         'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+5.7 DPS' },
         'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+1.1 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+6.5 DPS' }
+        'Main Hand': { upgradeId: 'premier-hwl-war-staff', dps: '+18.0 DPS' }
       },
       'incin-ds': {
         'Chest': { upgradeId: 'robe-of-the-void', dps: '+3.1 DPS' },
         'Wrist': { upgradeId: 'dryads-wrist-bindings', dps: '+7.3 DPS' },
         'Waist': { upgradeId: 'belt-of-the-archmage', dps: '+4.0 DPS' },
         'Legs': { upgradeId: 'outriders-silk-leggings', dps: '+1.3 DPS' },
-        'Main Hand': { upgradeId: 'ironbark-staff', dps: '+3.1 DPS' }
+        'Main Hand': { upgradeId: 'premier-hwl-war-staff', dps: '+20.0 DPS' }
       }
     };
 
@@ -2171,7 +2180,9 @@
 
     // === TR / EN Localization Engine ===
     const EN_EXACT = {
-      'Sim v282 · 21 Aralık 2026': 'Sim v282 · Dec 21, 2026',
+      'Sim v286 · 22 Aralık 2026': 'Sim v286 · Dec 22, 2026',
+      'Satıcı: PvP Rank 14 (Premier PvP)': 'Vendor: PvP Rank 14 (Premier PvP)',
+      'Epic Premier PvP silahı (+65 Spell Power enchant ile)': 'Epic Premier PvP weapon (with +65 Spell Power enchant)',
       'Barrow Deeps — Son Üç Bosstan Biri': 'Barrow Deeps — One of the Last Three Bosses',
       'Warlock Build & BiS Takipçisi': 'Warlock Build & BiS Tracker',
       "5 Warlock build'i için Pre-Raid & Phase 1 Raid BiS takibi, talent ağaçları, enchantlar ve günlük zindan rotası.": 'Pre-Raid & Phase 1 Raid BiS tracker, talent trees, enchants, and daily dungeon route for 5 Warlock builds.',
@@ -2695,8 +2706,8 @@
       }
       if (slot === 'Off Hand') {
         const mh = map['Main Hand'];
-        if (mh && mh.upgradeId === 'ironbark-staff' && isUpgradeOwned('ironbark-staff')) {
-          return UPGRADES['ironbark-staff'] || null;
+        if (mh && (mh.upgradeId === 'ironbark-staff' || mh.upgradeId === 'premier-hwl-war-staff') && isUpgradeOwned(mh.upgradeId)) {
+          return UPGRADES[mh.upgradeId] || null;
         }
       }
       return null;
@@ -2779,6 +2790,7 @@
       "Hunter's Trophy": 378,
       "Inverted Stopwatch": 690,
       "Ironbark Staff": 27,
+      "Premier High Warlord's War Staff": 27,
       "Key to the Kingdom": 655,
       "King's Covenant": 684,
       "Leggings of Overwhelming Power": 600,
